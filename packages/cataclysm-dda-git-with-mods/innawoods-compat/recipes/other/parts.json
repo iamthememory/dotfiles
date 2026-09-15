@@ -50,7 +50,7 @@
     "skills_required": [ "electronics", 1 ],
     "time": "20 m 30 s",
     "autolearn": true,
-    "using": [ [ "blacksmithing_standard", 8 ], [ "steel_standard", 2 ] ],
+    "using": [ [ "blacksmithing_standard", 1 ], [ "steel_chunk_any", 1 ] ],
     "components": [ [ [ "cable", 7 ] ] ]
   },
   {

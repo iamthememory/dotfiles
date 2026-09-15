@@ -13,16 +13,15 @@ Average amount per rock wall mined:
  0.3   chunk_cassiterite
  0.25  rock_flaking
  0.25  flint
+ 0.25  material_shrd_limestone
+ 0.25  chunk_sulfur
  0.225 chunk_copper
  0.2   material_rocksalt
  0.2   chunk_magnetite
  0.2   chunk_hematite
  0.15  chunk_caco3
  0.125 material_zincite
- 0.125 iron_ore
- 0.125 chunk_sulfur
  0.1   material_niter
- 0.1   material_shrd_limestone
  0.1   chunk_borax
  0.05  chunk_silver
  0.045 chunk_aluminum
@@ -46,7 +45,7 @@ Average amount per rock wall mined:
  0.005 amethyst
  0.005 alexandrite
 
-Average items: 130.205
+Average items: 130.355
 
 
 Normalized (x200):
@@ -64,16 +63,15 @@ Normalized (x200):
 60   chunk_cassiterite
 50   rock_flaking
 50   flint
+50   material_shrd_limestone
+50   chunk_sulfur
 45   chunk_copper
 40   material_rocksalt
 40   chunk_magnetite
 40   chunk_hematite
 30   chunk_caco3
 25   material_zincite
-25   iron_ore
-25   chunk_sulfur
 20   material_niter
-20   material_shrd_limestone
 20   chunk_borax
 10   chunk_silver
 9    chunk_aluminum

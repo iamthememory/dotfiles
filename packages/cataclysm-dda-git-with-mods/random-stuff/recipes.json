@@ -215,5 +215,21 @@
     "components": [ [ [ "plant_stalk", 1 ] ] ],
     "qualities": [ { "id": "CUT", "level": 1 }, { "id": "COOK", "level": 1 } ],
     "tools": [ [ [ "surface_heat", 2, "LIST" ] ] ]
+  },
+  {
+    "type": "recipe",
+    "result": "nuts_bolts",
+    "copy-from": "nuts_bolts",
+    "charges": 100,
+    "using": [ [ "blacksmithing_standard", 1 ], [ "steel_chunk_any", 2 ] ],
+    "qualities": [
+      { "id": "ANVIL", "level": 3 },
+      { "id": "HAMMER", "level": 3 },
+      { "id": "SAW_M", "level": 2 },
+      { "id": "DRILL", "level": 2 },
+      { "id": "THREAD_CUT", "level": 2 },
+      { "id": "THREAD_TAP", "level": 2 }
+    ],
+    "tools": [ [ [ "swage", -1 ] ], [ [ "hotcut_any", 1, "LIST" ] ] ]
   }
 ]
