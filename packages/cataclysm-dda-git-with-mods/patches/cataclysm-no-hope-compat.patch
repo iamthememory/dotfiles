@@ -1,5 +1,5 @@
 diff --git a/data/mods/Backrooms/modinfo.json b/data/mods/Backrooms/modinfo.json
-index db644a675a9a..2bdce5df94c8 100644
+index 49f68695c4db..f1478fc95a13 100644
 --- a/data/mods/Backrooms/modinfo.json
 +++ b/data/mods/Backrooms/modinfo.json
 @@ -7,7 +7,7 @@
@@ -10,9 +10,9 @@ index db644a675a9a..2bdce5df94c8 100644
 +    "conflicts": [ "aftershock_exoplanet", "desertpack", "tropicata", "classic_zombies", "innawood", "Isolation_Protocol" ],
      "dependencies": [ "dda" ],
      "version": "0.1"
-   },
+   }
 diff --git a/data/mods/No_Hope/modinfo.json b/data/mods/No_Hope/modinfo.json
-index f3559660e170..00803976aff0 100644
+index a25fda44fa67..747ed7ea10f7 100644
 --- a/data/mods/No_Hope/modinfo.json
 +++ b/data/mods/No_Hope/modinfo.json
 @@ -10,7 +10,6 @@
@@ -23,15 +23,120 @@ index f3559660e170..00803976aff0 100644
        "desertpack",
        "tropicata",
        "classic_zombies",
-diff --git a/data/mods/No_Hope/region_overlay.json b/data/mods/No_Hope/region_overlay.json
-index 9419fd4a9176..9cf290a7b38a 100644
---- a/data/mods/No_Hope/region_overlay.json
-+++ b/data/mods/No_Hope/region_overlay.json
-@@ -110,7 +110,6 @@
-     "type": "region_settings_map_extras",
-     "id": "default_nohope",
-     "copy-from": "default",
--    "delete": { "extras": [ "forest", "forest_thick", "forest_water", "field", "road", "build", "subway" ] },
+diff --git a/data/mods/No_Hope/region_settings/dimensions.json b/data/mods/No_Hope/region_settings/dimensions.json
+deleted file mode 100644
+index bb19e6c3feec..000000000000
+--- a/data/mods/No_Hope/region_settings/dimensions.json
++++ /dev/null
+@@ -1,13 +0,0 @@
+-[
+-  {
+-    "type": "dimension_region_layout",
+-    "id": "default_nohope",
+-    "generation_mode": "UNIFORM",
+-    "uniform_region": "default_nohope"
+-  },
+-  {
+-    "type": "dimension",
+-    "id": "default",
+-    "region_layout": "default_nohope"
+-  }
+-]
+diff --git a/data/mods/No_Hope/region_settings/region_settings/region_settings.json b/data/mods/No_Hope/region_settings/region_settings/region_settings.json
+index 9419fd4a9176..181b678b1be4 100644
+--- a/data/mods/No_Hope/region_settings/region_settings/region_settings.json
++++ b/data/mods/No_Hope/region_settings/region_settings/region_settings.json
+@@ -1,14 +1,7 @@
+ [
+-  {
+-    "type": "region_settings",
+-    "id": "default_nohope",
+-    "copy-from": "default",
+-    "map_extras": "default_nohope",
+-    "weather": "default_nohope"
+-  },
+   {
+     "type": "map_extra_collection",
+-    "id": "forest_nohope",
++    "id": "forest",
+     "copy-from": "forest",
      "extend": {
        "extras": [
-         "forest_nohope",
+@@ -24,7 +17,7 @@
+   },
+   {
+     "type": "map_extra_collection",
+-    "id": "forest_thick_nohope",
++    "id": "forest_thick",
+     "copy-from": "forest_thick",
+     "extend": {
+       "extras": [
+@@ -40,7 +33,7 @@
+   },
+   {
+     "type": "map_extra_collection",
+-    "id": "forest_water_nohope",
++    "id": "forest_water",
+     "copy-from": "forest_water",
+     "extend": {
+       "extras": [
+@@ -56,7 +49,7 @@
+   },
+   {
+     "type": "map_extra_collection",
+-    "id": "field_nohope",
++    "id": "field",
+     "copy-from": "field",
+     "extend": {
+       "extras": [
+@@ -71,7 +64,7 @@
+   },
+   {
+     "type": "map_extra_collection",
+-    "id": "road_nohope",
++    "id": "road",
+     "copy-from": "road",
+     "extend": {
+       "extras": [
+@@ -88,7 +81,7 @@
+   },
+   {
+     "type": "map_extra_collection",
+-    "id": "build_nohope",
++    "id": "build",
+     "copy-from": "build",
+     "extend": {
+       "extras": [
+@@ -102,30 +95,13 @@
+   },
+   {
+     "type": "map_extra_collection",
+-    "id": "subway_nohope",
++    "id": "subway",
+     "copy-from": "subway",
+     "extend": { "extras": [ [ "mx_casings", 10 ], [ "mx_bandits_ambush", 5 ] ] }
+   },
+-  {
+-    "type": "region_settings_map_extras",
+-    "id": "default_nohope",
+-    "copy-from": "default",
+-    "delete": { "extras": [ "forest", "forest_thick", "forest_water", "field", "road", "build", "subway" ] },
+-    "extend": {
+-      "extras": [
+-        "forest_nohope",
+-        "forest_thick_nohope",
+-        "forest_water_nohope",
+-        "field_nohope",
+-        "road_nohope",
+-        "build_nohope",
+-        "subway_nohope"
+-      ]
+-    }
+-  },
+   {
+     "type": "weather_generator",
+-    "id": "default_nohope",
++    "id": "default",
+     "copy-from": "default",
+     "base_humidity": 90.0
+   }
