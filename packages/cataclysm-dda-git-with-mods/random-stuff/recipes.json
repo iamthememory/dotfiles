@@ -231,5 +231,18 @@
       { "id": "THREAD_TAP", "level": 2 }
     ],
     "tools": [ [ [ "swage", -1 ] ], [ [ "hotcut_any", 1, "LIST" ] ] ]
+  },
+  {
+    "type": "recipe",
+    "result": "glass_tube_small",
+    "copy-from": "flask_glass",
+    "qualities": [ { "id": "CHISEL", "level": 2 } ],
+    "tools": [
+      [ [ "metalworking_tongs_any", 1, "LIST" ] ],
+      [ [ "pipe", -1 ] ],
+      [ [ "crucible", -1 ], [ "crucible_clay", -1 ] ],
+      [ [ "forge", 25 ] ]
+    ],
+    "components": [ [ [ "glass_shard", 1 ], [ "test_tube", 2 ], [ "marble", 25 ] ] ]
   }
 ]
