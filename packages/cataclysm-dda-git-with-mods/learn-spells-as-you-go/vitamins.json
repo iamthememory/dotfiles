@@ -4,8 +4,8 @@
     "type": "vitamin",
     "vit_type": "counter",
     "name": { "str": "Magically Exhaustion" },
-    "min": -1000,
-    "max": 1000,
-    "rate": "8 h"
+    "min": -10000,
+    "max": 10000,
+    "rate": "1 h"
   }
 ]

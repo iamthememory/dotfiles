@@ -74,7 +74,8 @@ with open('/tmp/output.json', 'w') as f:
             print('          {', file=f)
             print('            "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_', spellclass, '_', spelllevel, '",', sep='', file=f)
             print('            "effect": [', file=f)
-            print('              { "math": [ "u_vitamin(\'learn_as_you_go_exhaustion\') += 24 * ', spelllevel + 1, '" ] }', sep='', file=f)
+            # Four days base, two more per level.
+            print('              { "math": [ "u_vitamin(\'learn_as_you_go_exhaustion\') += 24 * ( 2 * ', spelllevel, ' + 4 )" ] }', sep='', file=f)
             print('            ]', file=f)
             print('          }', file=f)
             print('        ]', file=f)
