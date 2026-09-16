@@ -84,6 +84,7 @@ let
       name = "${oldAttrs.pname}-${oldAttrs.version}-patched";
       patches = [
         ./patches/cataclysm-88292-performance-regression-revert.patch
+        ./patches/cataclysm-allow-big-charged-crafts.patch
         ./patches/cataclysm-backrooms-extend-vending.patch
         ./patches/cataclysm-big-tiles.patch
         ./patches/cataclysm-bionics-lower-saving.patch
