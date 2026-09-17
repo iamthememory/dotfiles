@@ -178,6 +178,13 @@
   },
   {
     "type": "EXTERNAL_OPTION",
+    "name": "BASE_BIONIC_MANA_PENALTY_PER_KILOJOULE",
+    "//": "How much mana capacity is lost per kilojoule of bionic energy.",
+    "stype": "float",
+    "value": 1.0
+  },
+  {
+    "type": "EXTERNAL_OPTION",
     "name": "BASE_MANA_REGEN_TIME",
     "//": "How many hours it should take to regenerate all mana at base mana regen.",
     "stype": "float",

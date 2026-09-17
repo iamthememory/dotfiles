@@ -113,12 +113,14 @@ let
         ./patches/cataclysm-mindovermatter-contemplation.patch
         ./patches/cataclysm-mindovermatter-sidebar-fix.patch
         ./patches/cataclysm-mom-defense.patch
+        ./patches/cataclysm-mom-no-countup.patch
         ./patches/cataclysm-more-engines.patch
         ./patches/cataclysm-multiple-thresholds.patch
         ./patches/cataclysm-my-sweet-cataclysm-chance.patch
         ./patches/cataclysm-no-banned-ports.patch
         ./patches/cataclysm-no-hope-books.json
         ./patches/cataclysm-no-hope-compat.patch
+        ./patches/cataclysm-only-inventory-seasonings.patch
         ./patches/cataclysm-perks-fix.patch
         ./patches/cataclysm-roll-remainder-spell-tweak.patch
         ./patches/cataclysm-seedbearer-fix.patch

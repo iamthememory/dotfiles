@@ -1,0 +1,13 @@
+diff --git a/data/mods/MindOverMatter/effectoncondition/eoc_game_initialization.json b/data/mods/MindOverMatter/effectoncondition/eoc_game_initialization.json
+index 6411a73dc8f1..1c6b4ee6a115 100644
+--- a/data/mods/MindOverMatter/effectoncondition/eoc_game_initialization.json
++++ b/data/mods/MindOverMatter/effectoncondition/eoc_game_initialization.json
+@@ -52,7 +52,7 @@
+         }
+       ]
+     },
+-    "effect": [ { "math": [ "u_awakening_countup += rand(8) + 1" ] }, { "math": [ "u_has_initial_awakening_countup_set = 1" ] } ],
++    "effect": [ { "math": [ "u_awakening_countup += 0" ] }, { "math": [ "u_has_initial_awakening_countup_set = 1" ] } ],
+     "false_effect": [ { "math": [ "u_has_initial_awakening_countup_set = 1" ] } ]
+   },
+   {

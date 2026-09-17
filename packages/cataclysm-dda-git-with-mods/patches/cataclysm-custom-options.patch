@@ -1,8 +1,8 @@
 diff --git a/data/core/external_options.json b/data/core/external_options.json
-index d90ad04923e1..a4347ab0afe1 100644
+index 42cfdd9b02df..8db7989f5ccd 100644
 --- a/data/core/external_options.json
 +++ b/data/core/external_options.json
-@@ -527,5 +527,257 @@
+@@ -520,5 +520,257 @@
      "//": "The maximum number of overmaps that an intersection can deviate from its gridded position. Cannot be greater than or equal to row / 2 or column / 2, may cause bugs for > row / 4, column / 4.",
      "stype": "int",
      "value": 2
@@ -23,10 +23,10 @@ index d90ad04923e1..a4347ab0afe1 100644
 +  },
 +  {
 +    "type": "EXTERNAL_OPTION",
-+    "name": "BASE_MANA_REGEN_TIME",
-+    "//": "How many hours it should take to regenerate all mana at base mana regen.",
++    "name": "BASE_BIONIC_MANA_PENALTY_PER_KILOJOULE",
++    "//": "How much mana capacity is lost per kilojoule of bionic energy.",
 +    "stype": "float",
-+    "value": 8.0
++    "value": 1.0
 +  },
 +  {
 +    "type": "EXTERNAL_OPTION",
@@ -483,7 +483,7 @@ index 0ab8460d624b..e8e94e033a05 100644
      if( !vp_there ) {
          return false;
 diff --git a/src/iexamine.cpp b/src/iexamine.cpp
-index 42c1bf4d7f0d..f1e5e1fc1a60 100644
+index b701ee629135..f7942f5ff3e3 100644
 --- a/src/iexamine.cpp
 +++ b/src/iexamine.cpp
 @@ -2826,11 +2826,16 @@ void iexamine::harvest_plant( Character &you, const tripoint_bub_ms &examp, bool
@@ -506,7 +506,7 @@ index 42c1bf4d7f0d..f1e5e1fc1a60 100644
              for( item &i : get_harvest_items( type, plant_count, seedCount, true ) ) {
                  if( from_activity ) {
                      i.set_var( "activity_var", you.name );
-@@ -7624,7 +7629,10 @@ iexamine_functions iexamine_functions_from_string( const std::string &function_n
+@@ -7585,7 +7590,10 @@ iexamine_functions iexamine_functions_from_string( const std::string &function_n
  void iexamine::practice_survival_while_foraging( Character &who )
  {
      ///\EFFECT_INT Intelligence caps survival skill gains from foraging
@@ -590,10 +590,21 @@ index 667e70d9b65a..fa6b770e9ff3 100644
      optional( jo, was_loaded, "byproducts", byproducts );
      optional( jo, was_loaded, "required_terrain_flag", required_terrain_flag,
 diff --git a/src/magic.cpp b/src/magic.cpp
-index 9adb38fa0a07..aa5fe41fc673 100644
+index 9fe0e7ba243a..316bdbae267c 100644
 --- a/src/magic.cpp
 +++ b/src/magic.cpp
-@@ -2620,7 +2620,8 @@ int known_magic::max_mana( const Character &guy ) const
+@@ -2611,8 +2611,9 @@ void known_magic::mod_mana( const Character &guy, int add_mana )
+ int known_magic::max_mana( const Character &guy ) const
+ {
+     const float int_bonus = ( ( 0.2f + guy.get_int() * 0.1f ) - 1.0f ) * mana_base;
++    const float penalty_per_kj = ::get_option<float>( "BASE_BIONIC_MANA_PENALTY_PER_KILOJOULE" );
+     int penalty_calc = std::round( std::max<int64_t>( 0,
+-                                   units::to_kilojoule( guy.get_power_level() ) ) );
++                                   penalty_per_kj * units::to_kilojoule( guy.get_power_level() ) ) );
+ 
+     const int bionic_penalty = guy.enchantment_cache->modify_value(
+                                    enchant_vals::mod::BIONIC_MANA_PENALTY, penalty_calc );
+@@ -2625,7 +2626,8 @@ int known_magic::max_mana( const Character &guy ) const
  void known_magic::update_mana( const Character &guy, float turns )
  {
      // mana should replenish in 8 hours.
@@ -604,7 +615,7 @@ index 9adb38fa0a07..aa5fe41fc673 100644
      mod_mana( guy, std::floor( ratio * std::max( 0.0,
                                 guy.calculate_by_enchantment( static_cast<double>( max_mana(
 diff --git a/src/map.cpp b/src/map.cpp
-index 22a427c0c4a6..f47dab890e3c 100644
+index 1145f1b2b7b3..3577c94a26e2 100644
 --- a/src/map.cpp
 +++ b/src/map.cpp
 @@ -9488,7 +9488,7 @@ void map::grow_plant( const tripoint_bub_ms &p )
@@ -757,7 +768,7 @@ index 5b48b89393cf..60ead9db3fed 100644
 -
 -
 diff --git a/src/recipe.cpp b/src/recipe.cpp
-index 27b0f325000a..863637057971 100644
+index a2647217f89d..3ae9421d6a60 100644
 --- a/src/recipe.cpp
 +++ b/src/recipe.cpp
 @@ -42,6 +42,7 @@
