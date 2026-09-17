@@ -293,7 +293,7 @@
     "name": "DEFAULT_SEED_GROWTH_TEMP",
     "//": "The default temperature required to grow for plants, in Celsius.",
     "stype": "int",
-    "value": 4
+    "value": 0
   },
   {
     "type": "EXTERNAL_OPTION",

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "quiver_of_holding_plus_one",
+    "copy-from": "quiver_of_holding_plus_one",
+    "type": "ITEM",
+    "extend": { "flags": [ "PALS_LARGE" ] }
+  },
+  {
+    "id": "quiver_of_holding_plus_two",
+    "copy-from": "quiver_of_holding_plus_two",
+    "type": "ITEM",
+    "extend": { "flags": [ "PALS_LARGE" ] }
+  }
+]

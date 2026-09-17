@@ -234,5 +234,23 @@
     "name": { "str": "basecamp charcoal smoker" },
     "sub": "char_smoker",
     "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "charcoal": 2000000 } } ]
+  },
+  {
+    "id": "quiver",
+    "copy-from": "quiver",
+    "type": "ITEM",
+    "extend": { "flags": [ "PALS_LARGE" ] }
+  },
+  {
+    "id": "quiver_birchbark",
+    "copy-from": "quiver_birchbark",
+    "type": "ITEM",
+    "extend": { "flags": [ "PALS_LARGE" ] }
+  },
+  {
+    "id": "quiver_takedown_bow",
+    "copy-from": "quiver_takedown_bow",
+    "type": "ITEM",
+    "extend": { "flags": [ "PALS_LARGE" ] }
   }
 ]

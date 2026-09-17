@@ -1,0 +1,12 @@
+[
+  {
+    "id": "rune_druid_weapon",
+    "copy-from": "rune_druid_weapon",
+    "type": "ITEM",
+    "extend": {
+      "valid_mod_locations": [
+        [ "arrow rest", 1 ]
+      ]
+    }
+  }
+]

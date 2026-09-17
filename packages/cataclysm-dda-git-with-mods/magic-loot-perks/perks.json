@@ -109,5 +109,15 @@
     "deactivated_eocs": [ "EOC_magic_loot_seeds_off" ],
     "processed_eocs": [ "EOC_magic_loot_seeds_find" ],
     "time": "1 hour"
+  },
+  {
+    "type": "mutation",
+    "id": "perk_magic_loot_compatible",
+    "name": { "str": "Magically Compatible" },
+    "points": 0,
+    "purifiable": false,
+    "valid": false,
+    "description": "Your mana is less affected by bionics.",
+    "enchantments": [ { "values": [ { "value": "BIONIC_MANA_PENALTY", "multiply": -0.5 } ] } ]
   }
 ]

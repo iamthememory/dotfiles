@@ -148,5 +148,35 @@
     "//": "One liter, roughly 8.1 grams per cubic centimeter.",
     "weight": "8100 g",
     "melee_damage": { "bash": 2 }
+  },
+  {
+    "type": "ITEM",
+    "id": "chunk_trona",
+    "category": "spare_parts",
+    "price": "2 USD 50 cent",
+    "name": { "str": "chunk of trona", "str_pl": "chunks of trona" },
+    "symbol": "*",
+    "color": "brown",
+    "description": "A large chunk of trona, a source of sodium carbonate.",
+    "material": "stone",
+    "volume": "500 ml",
+    "//": "Roughly 2.13 grams per cubic centimeter.",
+    "weight": "1066 g",
+    "melee_damage": { "bash": 2 }
+  },
+  {
+    "type": "ITEM",
+    "id": "chunk_nahcolite",
+    "category": "spare_parts",
+    "price": "2 USD 50 cent",
+    "name": { "str": "chunk of nahcolite", "str_pl": "chunks of nahcolite" },
+    "symbol": "*",
+    "color": "white",
+    "description": "A large chunk of nahcolite, a source of sodium bicarbonate.",
+    "material": "stone",
+    "volume": "500 ml",
+    "//": "Roughly 2.20 grams per cubic centimeter.",
+    "weight": "1100 g",
+    "melee_damage": { "bash": 2 }
   }
 ]

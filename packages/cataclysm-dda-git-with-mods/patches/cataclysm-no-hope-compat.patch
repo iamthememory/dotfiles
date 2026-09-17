@@ -11,6 +11,47 @@ index 49f68695c4db..f1478fc95a13 100644
      "dependencies": [ "dda" ],
      "version": "0.1"
    }
+diff --git a/data/mods/No_Hope/blacklist.json b/data/mods/No_Hope/blacklist.json
+deleted file mode 100644
+index de14a5b1b316..000000000000
+--- a/data/mods/No_Hope/blacklist.json
++++ /dev/null
+@@ -1,7 +0,0 @@
+-[
+-  {
+-    "type": "ITEM_BLACKLIST",
+-    "whitelist": false,
+-    "items": [ "iv_purifier", "purifier" ]
+-  }
+-]
+diff --git a/data/mods/No_Hope/migrations.json b/data/mods/No_Hope/migrations.json
+deleted file mode 100644
+index fdf5b902456d..000000000000
+--- a/data/mods/No_Hope/migrations.json
++++ /dev/null
+@@ -1,22 +0,0 @@
+-[
+-  {
+-    "type": "MIGRATION",
+-    "id": "mutagen",
+-    "replace": "purifier"
+-  },
+-  {
+-    "type": "MIGRATION",
+-    "id": "mutagen",
+-    "replace": "iv_purifier"
+-  },
+-  {
+-    "type": "recipe",
+-    "result": "purifier",
+-    "obsolete": true
+-  },
+-  {
+-    "type": "recipe",
+-    "result": "iv_purifier",
+-    "obsolete": true
+-  }
+-]
 diff --git a/data/mods/No_Hope/modinfo.json b/data/mods/No_Hope/modinfo.json
 index a25fda44fa67..747ed7ea10f7 100644
 --- a/data/mods/No_Hope/modinfo.json

@@ -263,5 +263,59 @@
     "qualities": [ { "id": "CHEM", "level": 2 }, { "id": "DISTILL", "level": 1 } ],
     "tools": [ [ [ "crucible", -1 ], [ "crucible_clay", -1 ] ], [ [ "forge", 250 ] ] ],
     "components": [ [ [ "chunk_cinnabar", 1 ] ] ]
+  },
+  {
+    "result": "chem_washing_soda",
+    "type": "recipe",
+    "activity_level": "LIGHT_EXERCISE",
+    "id_suffix": "from_trona",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_MATERIALS",
+    "skill_used": "chemistry",
+    "difficulty": 6,
+    "time": "2 h",
+    "batch_time_factors": [ 50, 2 ],
+    "charges": 300,
+    "//": "Crush it, heat it in a kiln, dissolve it in water, filter it, evaporate and crystallize it.",
+    "//2": "Washing soda is sodium carbonate decahydrate.  Assuming the sodium in the start and finish is the same, one kilogram of trona should make about 1.8989 kg of washing soda.",
+    "//3": "A 533 g piece of trona would ideally make about 1000 g / 400 charges of washing soda, but assume enough loss to account for me having no idea what I'm doing.",
+    "//4": "There's a lot of handwaving in here.",
+    "autolearn": true,
+    "qualities": [
+      { "id": "CHEM", "level": 2 },
+      { "id": "STRAIN", "level": 2 },
+      { "id": "BOIL", "level": 1 }
+    ],
+    "tools": [
+      [ [ "crucible", -1 ], [ "crucible_clay", -1 ] ],
+      [ [ "forge", 250 ] ],
+      [ [ "water_clean", 2 ] ],
+      [ [ "water_boiling_heat", 7, "LIST" ] ]
+    ],
+    "components": [ [ [ "chunk_trona", 1 ] ] ]
+  },
+  {
+    "result": "chem_baking_soda",
+    "type": "recipe",
+    "activity_level": "LIGHT_EXERCISE",
+    "id_suffix": "from_nahcolite",
+    "category": "CC_OTHER",
+    "subcategory": "CSC_OTHER_MATERIALS",
+    "skill_used": "chemistry",
+    "difficulty": 4,
+    "time": "1 h",
+    "batch_time_factors": [ 75, 2 ],
+    "charges": 400,
+    "//": "Nahcolite is essentially just sodium bicarbonate, but handwave some processing to purify it.",
+    "autolearn": true,
+    "qualities": [
+      { "id": "CHEM", "level": 2 },
+      { "id": "BOIL", "level": 1 }
+    ],
+    "tools": [
+      [ [ "water_clean", 2 ] ],
+      [ [ "water_boiling_heat", 7, "LIST" ] ]
+    ],
+    "components": [ [ [ "chunk_nahcolite", 1 ] ] ]
   }
 ]
