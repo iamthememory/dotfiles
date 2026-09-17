@@ -47,7 +47,7 @@ in
 
     # A variety of audio plugins.
     # Search for more plugins:
-    # nix-locate --minimal --at-root -t d -t s -r '/lib/(dssi|ladspa|lv2|lxvst|vst)' | sort | uniq | sed -e 's@\.out$@@' -e 's@^@    @'
+    # nix-locate --minimal --at-root -t d -t s -r '/lib/(clap|dssi|ladspa|lv2|lxvst|vst|vst3)' | sort | uniq | sed -e 's@\.out$@@' -e 's@^@    @'
     adlplug
     aeolus
     aether-lv2
@@ -57,17 +57,18 @@ in
     amb-plugins
     artyFX
     autotalent
+    bangr
     bankstown-lv2
     bchoppr
     bjumblr
     bolliedelayxt-lv2
     boops
-    #bristol
     bs2b-lv2
     bschaffl
     bsequencer
     bshapr
     bslizr
+    bvibratr
     calf
     caps
     cardinal
@@ -76,12 +77,15 @@ in
     chow-kick
     chow-phaser
     chow-tape-model
+    clapper-enhancers
+    clapper-unwrapped.lib
     cmt
     csa
     ctagdrc
     deepfilternet
     delayarchitect
     dexed
+    digidrie
     distrho-ports
     dragonfly-reverb
     drumgizmo
@@ -98,7 +102,8 @@ in
     fverb
     gate12
     geonkick
-    inputs.stable.guitarix
+    guitarix
+    guitarix-vst
     gxmatcheq-lv2
     gxplugins-lv2
     helm
@@ -106,11 +111,15 @@ in
     infamousplugins
     ingen
     ir-lv2
+    jamin
+    jc303
     kapitonov-plugins-pack
+    kr106
     ladspaPlugins
     ladspa-sdk
     librearp-lv2
     librearp
+    loadbox
     lsp-plugins
     lv2
     magnetophonDSP.CharacterCompressor
@@ -132,11 +141,14 @@ in
     mod-distortion
     molot-lite
     moospace
+    nebula-de-esser
     neural-amp-modeler-lv2
+    neuralrack
     nih-plug
     ninjas2
     noise-repellent
     nova-filters
+    ob-xf
     odin2
     openav-artyfx
     open-music-kontrollers.eteroj
@@ -155,8 +167,11 @@ in
     proteus
     qdelay
     qmidiarp
+    quad-morph-filter
     quadrafuzz
+    ratatouille-lv2
     reevr
+    resonarium
     ripplerx
     rkrlv2
     rnnoise-plugin.ladspa
@@ -169,7 +184,10 @@ in
     sfizz-ui
     sg-323
     show-midi
+    sirial
+    six-sines
     socalabs-papu
+    socalabs-piano
     socalabs-rp2a03
     socalabs-sid
     socalabs-sn76489
@@ -190,10 +208,12 @@ in
     tamgamp-lv2
     tap-plugins
     time12
+    triforce-lv2
     tunefish
     uhhyou-plugins-juce
     uhhyou-plugins
     vaporizer2
+    wildergarden-maim
     wolf-shaper
     x42-avldrums
     x42-gmsynth
@@ -209,6 +229,9 @@ in
     zynaddsubfx
   ];
 
+  # The path for CLAP plugins.
+  home.sessionVariables.CLAP_PATH = mkPluginPath "clap";
+
   # The path for DSSI plugins.
   home.sessionVariables.DSSI_PATH = mkPluginPath "dssi";
 
@@ -223,4 +246,5 @@ in
 
   # The path for VST plugins.
   home.sessionVariables.VST_PATH = mkPluginPath "vst";
+  home.sessionVariables.VST3_PATH = mkPluginPath "vst3";
 }
