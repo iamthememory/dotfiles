@@ -161,6 +161,7 @@ in
     open-music-kontrollers.sherlock
     open-music-kontrollers.synthpod
     open-music-kontrollers.vm
+    openutau
     opnplug
     plugdata
     plujain-ramp
