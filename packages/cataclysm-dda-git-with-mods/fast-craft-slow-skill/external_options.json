@@ -357,5 +357,26 @@
     "//": "Whether to disable animals eating nearby bushes and trees.",
     "stype": "bool",
     "value": true
+  },
+  {
+    "type": "EXTERNAL_OPTION",
+    "name": "PLANTS_REGROW",
+    "//": "Whether grass and other plants regrow over time.",
+    "stype": "bool",
+    "value": true
+  },
+  {
+    "type": "EXTERNAL_OPTION",
+    "name": "PLANTS_NEED_SUN_TO_REGROW",
+    "//": "Whether grass and other plants need sunlight to regrow.",
+    "stype": "bool",
+    "value": true
+  },
+  {
+    "type": "EXTERNAL_OPTION",
+    "name": "PLANTS_REGROWTH_ATTEMPTS_PER_SEASON",
+    "//": "How many attempts on average should be made to regrow grass per season.",
+    "stype": "float",
+    "value": 1.0
   }
 ]
