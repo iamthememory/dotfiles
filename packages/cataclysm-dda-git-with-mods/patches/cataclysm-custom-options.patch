@@ -1,5 +1,5 @@
 diff --git a/data/core/external_options.json b/data/core/external_options.json
-index 42cfdd9b02df..8db7989f5ccd 100644
+index 42cfdd9b02df..48ad661707ee 100644
 --- a/data/core/external_options.json
 +++ b/data/core/external_options.json
 @@ -520,5 +520,257 @@
@@ -226,10 +226,10 @@ index 42cfdd9b02df..8db7989f5ccd 100644
 +  },
 +  {
 +    "type": "EXTERNAL_OPTION",
-+    "name": "DEFAULT_SEED_GROWTH_TEMP",
-+    "//": "The default temperature required to grow for plants, in Celsius.",
++    "name": "SEED_GROWTH_TEMP_LIMIT",
++    "//": "In Celsius, if a seed's temperature requirement is above this limit, it will be lowered to this limit.",
 +    "stype": "int",
-+    "value": 10
++    "value": 999
 +  },
 +  {
 +    "type": "EXTERNAL_OPTION",
@@ -541,7 +541,7 @@ index 265ee39b8397..b458be0fa22b 100644
      if( has_own_flag( flag_MUSHY ) ) {
          factor *= 3.0;
 diff --git a/src/item_factory.cpp b/src/item_factory.cpp
-index 667e70d9b65a..fa6b770e9ff3 100644
+index 667e70d9b65a..b7028859f9e6 100644
 --- a/src/item_factory.cpp
 +++ b/src/item_factory.cpp
 @@ -541,6 +541,20 @@ void Item_factory::finalize_pre( itype &obj )
@@ -578,17 +578,6 @@ index 667e70d9b65a..fa6b770e9ff3 100644
      }
  
      // recurse into subtypes, adding self as substitution for all items in the subtypes chain
-@@ -3834,7 +3854,9 @@ void islot_seed::deserialize( const JsonObject &jo )
-     mandatory( jo, was_loaded, "fruit", fruit_id );
-     mandatory( jo, was_loaded, "growth_stages", growth_stages,
-                pair_reader<flag_id, time_duration> {} );
--    optional( jo, was_loaded, "growth_temp", growth_temp, 10_C );
-+    units::temperature default_growth_temp =
-+        units::from_celsius( ::get_option<int>( "DEFAULT_SEED_GROWTH_TEMP" ) );
-+    optional( jo, was_loaded, "growth_temp", growth_temp, default_growth_temp );
-     optional( jo, was_loaded, "seeds", spawn_seeds, true );
-     optional( jo, was_loaded, "byproducts", byproducts );
-     optional( jo, was_loaded, "required_terrain_flag", required_terrain_flag,
 diff --git a/src/magic.cpp b/src/magic.cpp
 index 9fe0e7ba243a..316bdbae267c 100644
 --- a/src/magic.cpp
@@ -872,7 +861,7 @@ index 38df502c0f85..524e1ee53fb6 100644
          removal_moves = install_moves / 2;
      }
 diff --git a/src/weather.cpp b/src/weather.cpp
-index 95029c1a31e6..c2810b42029f 100644
+index 95029c1a31e6..5fdc25bc32f6 100644
 --- a/src/weather.cpp
 +++ b/src/weather.cpp
 @@ -960,7 +960,7 @@ ret_val<void> warm_enough_to_plant( const tripoint_bub_ms &pos, const itype_id &
@@ -884,7 +873,7 @@ index 95029c1a31e6..c2810b42029f 100644
          return ret_val<void>::make_failure( _( "Plants need sunlight to grow!  You can't plant there." ) );
      }
  
-@@ -978,12 +978,14 @@ ret_val<void> warm_enough_to_plant( const tripoint_bub_ms &pos, const itype_id &
+@@ -978,21 +978,26 @@ ret_val<void> warm_enough_to_plant( const tripoint_bub_ms &pos, const itype_id &
      // initialize the first...
      time_point check_date = calendar::turn;
      planting_times[check_date] = highest_temp_on_day( check_date, checked_omt, weather_gen );
@@ -896,6 +885,20 @@ index 95029c1a31e6..c2810b42029f 100644
          planting_times[check_date] = highest_temp_on_day( check_date, checked_omt, weather_gen );
      }
 +    }
++    const units::temperature growth_check_temp = std::min(
++            it->seed->get_growth_temp(),
++            units::from_celsius( ::get_option<int>( "SEED_GROWTH_TEMP_LIMIT" ) ) );
      for( const std::pair<const time_point, units::temperature> &pair : planting_times ) {
          // This absolutely needs to be a time point.
          add_msg_debug( debugmode::DF_MAP,
+                        "Checking plant time %s, highest temperature %s…",
+                        //NOLINTNEXTLINE(cata-translations-in-debug-messages)
+                        to_string( pair.first ), print_temperature( pair.second, 2 ) );
+-        if( pair.second < it->seed->get_growth_temp() ) {
++        if( pair.second < growth_check_temp ) {
+             add_msg_debug( debugmode::DF_MAP, "Planting failure!  %s needs temperature of %s but found only %s",
+-                           it->nname( 1 ), print_temperature( it->seed->get_growth_temp(), 2 ),
++                           it->nname( 1 ), print_temperature( growth_check_temp, 2 ),
+                            print_temperature( pair.second, 2 ) );
+             return ret_val<void>::make_failure(
+                        _( "If you plant now, the cold will kill this plant before it can be harvested!" ) );

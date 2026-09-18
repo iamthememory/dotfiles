@@ -297,10 +297,10 @@
   },
   {
     "type": "EXTERNAL_OPTION",
-    "name": "DEFAULT_SEED_GROWTH_TEMP",
-    "//": "The default temperature required to grow for plants, in Celsius.",
+    "name": "SEED_GROWTH_TEMP_LIMIT",
+    "//": "In Celsius, if a seed's temperature requirement is above this limit, it will be lowered to this limit.",
     "stype": "int",
-    "value": 0
+    "value": 4
   },
   {
     "type": "EXTERNAL_OPTION",
