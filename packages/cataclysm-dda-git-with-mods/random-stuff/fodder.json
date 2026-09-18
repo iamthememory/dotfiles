@@ -1,0 +1,153 @@
+[
+  {
+    "//": "Normalize all the stats so they're all in a 1:6 ratio and don't take wildly different amounts of ingredients depending on what size fodder you're making.",
+    "result": "cattlefodder_medium",
+    "type": "uncraft",
+    "activity_level": "NO_EXERCISE",
+    "time": "30 s",
+    "components": [ [ [ "cattlefodder", 6 ] ] ]
+  },
+  {
+    "result": "cattlefodder_large",
+    "type": "uncraft",
+    "activity_level": "NO_EXERCISE",
+    "time": "30 s",
+    "components": [ [ [ "cattlefodder_medium", 6 ] ] ]
+  },
+  {
+    "id": "cattlefodder_medium",
+    "copy-from": "cattlefodder_medium",
+    "type": "ITEM",
+    "subtypes": [ "COMESTIBLE" ],
+    "comestible_type": "FOOD",
+    "weight": "1650 g",
+    "volume": "1500 ml",
+    "price": "6 USD",
+    "price_postapoc": "1 USD 50 cent",
+    "quench": 6,
+    "calories": 1020,
+    "vitamins": [ [ "vitC", 270 ], [ "calcium", 30 ], [ "iron", 30 ], [ "veggy_allergen", 1 ] ]
+  },
+  {
+    "id": "cattlefodder_large",
+    "copy-from": "cattlefodder_large",
+    "type": "ITEM",
+    "subtypes": [ "COMESTIBLE" ],
+    "comestible_type": "FOOD",
+    "weight": "9900 g",
+    "volume": "9000 ml",
+    "price": "36 USD",
+    "price_postapoc": "9 USD",
+    "quench": 36,
+    "calories": 6120,
+    "vitamins": [ [ "vitC", 1620 ], [ "calcium", 180 ], [ "iron", 180 ], [ "veggy_allergen", 1 ] ]
+  },
+  {
+    "result": "cattlefodder",
+    "type": "recipe",
+    "activity_level": "NO_EXERCISE",
+    "category": "CC_FOOD",
+    "subcategory": "CSC_FOOD_OTHER",
+    "skill_used": "survival",
+    "time": "1 s",
+    "autolearn": true,
+    "components": [
+      [
+        [ "oats", 1 ],
+        [ "buckwheat", 1 ],
+        [ "wheat", 1 ],
+        [ "veggy_potatolike", 1, "LIST" ],
+        [ "barley", 1 ],
+        [ "can_corn", 1 ],
+        [ "raw_beans", 1 ],
+        [ "dry_beans", 1 ],
+        [ "dry_lentils", 1 ],
+        [ "dry_corn", 1 ],
+        [ "corn", 1 ],
+        [ "popcorn_cob", 1 ],
+        [ "seed_canola", 1 ],
+        [ "corn_kernels", 1 ],
+        [ "soybean", 2 ],
+        [ "dry_soybean", 2 ],
+        [ "raw_edamame", 2 ],
+        [ "straw_pile", 12 ],
+        [ "chaff", 16 ],
+        [ "veggy_green", 2, "LIST" ],
+        [ "press_cake", 1 ]
+      ]
+    ]
+  },
+  {
+    "result": "cattlefodder_medium",
+    "type": "recipe",
+    "activity_level": "NO_EXERCISE",
+    "category": "CC_FOOD",
+    "subcategory": "CSC_FOOD_OTHER",
+    "skill_used": "survival",
+    "time": "1 s",
+    "autolearn": true,
+    "components": [
+      [
+        [ "cattlefodder", 6 ],
+        [ "oats", 6 ],
+        [ "buckwheat", 6 ],
+        [ "wheat", 6 ],
+        [ "veggy_potatolike", 6, "LIST" ],
+        [ "barley", 6 ],
+        [ "can_corn", 6 ],
+        [ "raw_beans", 6 ],
+        [ "dry_beans", 6 ],
+        [ "dry_lentils", 6 ],
+        [ "dry_corn", 6 ],
+        [ "corn", 6 ],
+        [ "popcorn_cob", 6 ],
+        [ "seed_canola", 6 ],
+        [ "corn_kernels", 6 ],
+        [ "soybean", 12 ],
+        [ "dry_soybean", 12 ],
+        [ "raw_edamame", 12 ],
+        [ "straw_pile", 72 ],
+        [ "chaff", 96 ],
+        [ "veggy_green", 12, "LIST" ],
+        [ "press_cake", 6 ]
+      ]
+    ]
+  },
+  {
+    "result": "cattlefodder_large",
+    "type": "recipe",
+    "activity_level": "NO_EXERCISE",
+    "category": "CC_FOOD",
+    "subcategory": "CSC_FOOD_OTHER",
+    "skill_used": "survival",
+    "time": "1 s",
+    "autolearn": true,
+    "components": [
+      [
+        [ "cattlefodder", 36 ],
+        [ "cattlefodder_medium", 6 ],
+        [ "oats", 36 ],
+        [ "buckwheat", 36 ],
+        [ "wheat", 36 ],
+        [ "veggy_potatolike", 36, "LIST" ],
+        [ "barley", 36 ],
+        [ "can_corn", 36 ],
+        [ "raw_beans", 36 ],
+        [ "dry_beans", 36 ],
+        [ "dry_lentils", 36 ],
+        [ "dry_corn", 36 ],
+        [ "corn", 36 ],
+        [ "popcorn_cob", 36 ],
+        [ "seed_canola", 36 ],
+        [ "corn_kernels", 36 ],
+        [ "soybean", 72 ],
+        [ "dry_soybean", 72 ],
+        [ "raw_edamame", 72 ],
+        [ "straw_pile", 432 ],
+        [ "chaff", 576 ],
+        [ "veggy_green", 72, "LIST" ],
+        [ "press_cake", 36 ]
+      ]
+    ]
+  }
+]

@@ -300,7 +300,7 @@
     "name": "SEED_GROWTH_TEMP_LIMIT",
     "//": "In Celsius, if a seed's temperature requirement is above this limit, it will be lowered to this limit.",
     "stype": "int",
-    "value": 4
+    "value": 2
   },
   {
     "type": "EXTERNAL_OPTION",
