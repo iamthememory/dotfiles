@@ -1,0 +1,11 @@
+[
+  {
+    "type": "MOD_INFO",
+    "id": "isolation-tweaks",
+    "name": "Isolation Tweaks",
+    "authors": [ "iamthememory" ],
+    "description": "Various tweaks to the Isolation Protocol mod.",
+    "category": "rebalance",
+    "dependencies": [ "dda", "backrooms", "Isolation_Protocol" ]
+  }
+]

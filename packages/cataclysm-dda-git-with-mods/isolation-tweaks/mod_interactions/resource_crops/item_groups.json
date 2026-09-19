@@ -1,0 +1,13 @@
+[
+  {
+    "type": "item_group",
+    "id": "isolation_master_vending",
+    "copy-from": "isolation_master_vending",
+    "subtype": "collection",
+    "extend": {
+      "entries": [
+        { "group": "rc_drop_gamble", "prob": 100, "count": [ 1, 10 ] }
+      ]
+    }
+  }
+]

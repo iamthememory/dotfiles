@@ -571,6 +571,12 @@ let
     src = ./innawoods-compat;
   };
 
+  isolation-tweaks = cataclysmDDA.buildMod {
+    modName = "isolation-tweaks";
+    version = flake-revision;
+    src = ./isolation-tweaks;
+  };
+
   lab-loot-extras = cataclysmDDA.buildMod {
     modName = "lab-loot-extras";
     version = flake-revision;
@@ -663,6 +669,7 @@ let
     fast-craft-slow-skill
     grow-more-drugs
     innawoods-compat
+    isolation-tweaks
     lab-loot-extras
     learn-spells-as-you-go
     levelled-crystallize

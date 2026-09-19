@@ -1,0 +1,21 @@
+[
+  {
+    "type": "item_group",
+    "id": "isolation_master_vending",
+    "copy-from": "isolation_master_vending",
+    "subtype": "collection",
+    "extend": {
+      "entries": [
+        { "group": "farming_seeds", "prob": 10, "count": [ 1, 10 ] }
+      ]
+    }
+  },
+  {
+    "type": "item_group",
+    "id": "isolation_master_vending_actual",
+    "subtype": "distribution",
+    "entries": [
+      { "group": "isolation_master_vending", "prob": 100, "count": [ 1, 3 ] }
+    ]
+  }
+]
