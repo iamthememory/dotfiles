@@ -3,7 +3,7 @@
     "type": "effect_on_condition",
     "id": "ISO_DANGER_CLOCK",
     "copy-from": "ISO_DANGER_CLOCK",
-    "recurrence": "6 minutes",
+    "recurrence": "15 minutes",
     "global": true
   },
   {

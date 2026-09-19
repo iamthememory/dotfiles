@@ -17,5 +17,13 @@
     "entries": [
       { "group": "isolation_master_vending", "prob": 100, "count": [ 1, 3 ] }
     ]
+  },
+  {
+    "type": "item_group",
+    "id": "default_vending_machine",
+    "subtype": "distribution",
+    "entries": [
+      { "group": "isolation_master_vending", "prob": 100, "count": 1 }
+    ]
   }
 ]

@@ -1,0 +1,298 @@
+[
+  {
+    "id": "bot_antimateriel",
+    "copy-from": "bot_antimateriel",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "weight": "5 kg",
+    "volume": "500 ml"
+  },
+  {
+    "id": "bot_manhack",
+    "copy-from": "bot_manhack",
+    "type": "ITEM",
+    "volume": "500 ml"
+  },
+  {
+    "id": "bot_rifleturret",
+    "copy-from": "bot_rifleturret",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "weight": "5 kg",
+    "volume": "500 ml"
+  },
+  {
+    "id": "bot_crows_m240",
+    "copy-from": "bot_crows_m240",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "weight": "5 kg",
+    "volume": "500 ml"
+  },
+  {
+    "id": "bot_turret_riot",
+    "copy-from": "bot_turret_riot",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "weight": "5 kg",
+    "volume": "500 ml"
+  },
+  {
+    "id": "bot_turret",
+    "copy-from": "bot_turret",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "weight": "5 kg",
+    "volume": "500 ml"
+  },
+  {
+    "id": "bot_secubot",
+    "copy-from": "bot_secubot",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "weight": "5 kg",
+    "volume": "500 ml"
+  },
+  {
+    "id": "bot_talon_m202a1",
+    "copy-from": "bot_talon_m202a1",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "weight": "5 kg",
+    "volume": "500 ml"
+  },
+  {
+    "id": "bot_secubot_liberty",
+    "copy-from": "bot_secubot_liberty",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "weight": "5 kg",
+    "volume": "500 ml"
+  },
+  {
+    "id": "bot_nursebot",
+    "copy-from": "bot_nursebot",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "weight": "5 kg",
+    "volume": "500 ml"
+  },
+  {
+    "id": "bot_grocerybot",
+    "copy-from": "bot_grocerybot",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "weight": "5 kg",
+    "volume": "500 ml"
+  },
+  {
+    "id": "bot_grocerybot_busted",
+    "copy-from": "bot_grocerybot_busted",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "weight": "5 kg",
+    "volume": "500 ml"
+  },
+  {
+    "id": "bot_broken_cyborg",
+    "copy-from": "bot_broken_cyborg",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "weight": "5 kg",
+    "volume": "500 ml"
+  },
+  {
+    "id": "bot_prototype_cyborg",
+    "copy-from": "bot_prototype_cyborg",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "weight": "5 kg",
+    "volume": "500 ml"
+  },
+  {
+    "id": "bot_hazmatbot",
+    "copy-from": "bot_hazmatbot",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "weight": "5 kg",
+    "volume": "500 ml"
+  },
+  {
+    "id": "bot_skitterbot",
+    "copy-from": "bot_skitterbot",
+    "looks_like": "broken_skitterbot",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "weight": "5 kg",
+    "volume": "500 ml"
+  },
+  {
+    "id": "bot_robofac_skittergun",
+    "copy-from": "bot_robofac_skittergun",
+    "looks_like": "broken_skitterbot",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "weight": "5 kg",
+    "volume": "500 ml"
+  },
+  {
+    "id": "bot_robofac_hound",
+    "copy-from": "bot_robofac_hound",
+    "looks_like": "broken_skitterbot",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "weight": "5 kg",
+    "volume": "500 ml"
+  },
+  {
+    "id": "bot_science_bot",
+    "copy-from": "bot_science_bot",
+    "looks_like": "broken_science_bot",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "weight": "5 kg",
+    "volume": "500 ml"
+  },
+  {
+    "id": "bot_turret_searchlight",
+    "copy-from": "bot_turret_searchlight",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "weight": "5 kg",
+    "volume": "500 ml"
+  },
+  {
+    "id": "bot_dispatch",
+    "copy-from": "bot_dispatch",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "weight": "5 kg",
+    "volume": "500 ml"
+  },
+  {
+    "id": "bot_dispatch_military",
+    "copy-from": "bot_dispatch_military",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "weight": "5 kg",
+    "volume": "500 ml"
+  },
+  {
+    "id": "bot_turret_speaker",
+    "copy-from": "bot_turret_speaker",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "weight": "5 kg",
+    "volume": "500 ml"
+  },
+  {
+    "id": "bot_tazer_hack",
+    "copy-from": "bot_tazer_hack",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "volume": "500 ml"
+  },
+  {
+    "id": "bot_yrax_trifacet",
+    "copy-from": "bot_yrax_trifacet",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "weight": "5 kg",
+    "volume": "500 ml"
+  },
+  {
+    "id": "bot_yrax_triakis",
+    "copy-from": "bot_yrax_triakis",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "weight": "5 kg",
+    "volume": "500 ml"
+  },
+  {
+    "id": "bot_golden_monolith",
+    "copy-from": "bot_golden_monolith",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "weight": "5 kg",
+    "volume": "500 ml"
+  },
+  {
+    "id": "bot_lab_security_drone_GR",
+    "copy-from": "bot_lab_security_drone_GR",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "weight": "5 kg",
+    "volume": "500 ml"
+  },
+  {
+    "id": "bot_lab_security_drone_GM",
+    "copy-from": "bot_lab_security_drone_GM",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "weight": "5 kg",
+    "volume": "500 ml"
+  },
+  {
+    "id": "bot_lab_security_drone_YM",
+    "copy-from": "bot_lab_security_drone_YM",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "weight": "5 kg",
+    "volume": "500 ml"
+  },
+  {
+    "id": "bot_lab_security_drone_BM",
+    "copy-from": "bot_lab_security_drone_BM",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "weight": "5 kg",
+    "volume": "500 ml"
+  },
+  {
+    "id": "bot_lab_security_drone_BM2",
+    "copy-from": "bot_lab_security_drone_BM2",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "weight": "5 kg",
+    "volume": "500 ml"
+  },
+  {
+    "id": "bot_lab_security_drone_BS",
+    "copy-from": "bot_lab_security_drone_BS",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "weight": "5 kg",
+    "volume": "500 ml"
+  },
+  {
+    "id": "bot_robofac_camspy",
+    "copy-from": "bot_robofac_camspy",
+    "looks_like": "broken_robofac_camspy",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "weight": "5 kg",
+    "volume": "500 ml"
+  },
+  {
+    "id": "bot_nl_surgicalbot",
+    "copy-from": "bot_nl_surgicalbot",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "weight": "5 kg",
+    "volume": "500 ml"
+  },
+  {
+    "id": "broken_nl_surgicalbot_1_1",
+    "copy-from": "broken_nl_surgicalbot_1_1",
+    "type": "ITEM",
+    "weight": "5 kg",
+    "volume": "500 ml"
+  },
+  {
+    "type": "ITEM",
+    "id": "broken_nl_surgicalbot_assist",
+    "copy-from": "broken_nl_surgicalbot_assist",
+    "weight": "5 kg",
+    "volume": "500 ml"
+  }
+]

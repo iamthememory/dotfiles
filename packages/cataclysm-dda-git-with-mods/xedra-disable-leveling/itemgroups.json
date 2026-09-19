@@ -21,6 +21,6 @@
     "//": "Adding spell learning items to standard itemgroups",
     "copy-from": "SUS_office_filing_cabinet",
     "subtype": "collection",
-    "extend": { "entries": [ { "group": "xe_all_spells_mid", "prob": 5 } ] }
+    "extend": { "entries": [ { "group": "xe_all_spells_mid", "prob": 10 } ] }
   }
 ]

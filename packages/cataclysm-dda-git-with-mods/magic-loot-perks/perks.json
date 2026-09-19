@@ -6,6 +6,7 @@
     "points": 0,
     "purifiable": false,
     "valid": false,
+    "starting_trait": true,
     "description": "You have a pocket dimension that can fit a lot of items.",
     "integrated_armor": [ "integrated_haulers_aura" ]
   },
@@ -16,6 +17,7 @@
     "points": 0,
     "purifiable": false,
     "valid": false,
+    "starting_trait": true,
     "description": "You have a pocket dimension that can fit a single item.",
     "integrated_armor": [ "integrated_haulers_holster" ]
   },
@@ -26,6 +28,7 @@
     "points": 0,
     "purifiable": false,
     "valid": false,
+    "starting_trait": true,
     "description": "You can periodically create containers that can capture animals.",
     "active": true,
     "mana": true,
@@ -40,6 +43,7 @@
     "points": 0,
     "purifiable": false,
     "valid": false,
+    "starting_trait": true,
     "description": "Your body allows you to add CBMs without equipment.",
     "flags": [ "MANUAL_CBM_INSTALLATION" ]
   },
@@ -50,6 +54,7 @@
     "points": 0,
     "purifiable": false,
     "valid": false,
+    "starting_trait": true,
     "starts_active": true,
     "description": "You periodically find CBMs.",
     "active": true,
@@ -66,6 +71,7 @@
     "points": 0,
     "purifiable": false,
     "valid": false,
+    "starting_trait": true,
     "description": "You know how to teleport to a pocket dimension of endless grass.",
     "spells_learned": [ [ "perk_pocket_world_teleport_spell", 1 ] ]
   },
@@ -87,6 +93,7 @@
     "points": 0,
     "purifiable": false,
     "valid": false,
+    "starting_trait": true,
     "description": "You periodically attract domesticated animals.",
     "active": true,
     "mana": true,
@@ -101,6 +108,7 @@
     "points": 0,
     "purifiable": false,
     "valid": false,
+    "starting_trait": true,
     "description": "You periodically find a variety of seeds.",
     "active": true,
     "starts_active": true,
@@ -117,6 +125,7 @@
     "points": 0,
     "purifiable": false,
     "valid": false,
+    "starting_trait": true,
     "description": "Your mana is less affected by bionics.",
     "enchantments": [ { "values": [ { "value": "BIONIC_MANA_PENALTY", "multiply": -0.5 } ] } ]
   }

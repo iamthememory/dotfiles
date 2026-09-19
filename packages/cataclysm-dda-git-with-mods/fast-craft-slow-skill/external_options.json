@@ -50,14 +50,14 @@
     "name": "UNSTABLE_TRAIT_MUTATION_TIME",
     "//": "The average hours between mutations with the unstable trait.",
     "stype": "int",
-    "value": 48
+    "value": 192
   },
   {
     "type": "EXTERNAL_OPTION",
     "name": "CHAOTIC_TRAIT_MUTATION_TIME",
     "//": "The average hours between mutations with the chaotic trait.",
     "stype": "int",
-    "value": 36
+    "value": 144
   },
   {
     "type": "EXTERNAL_OPTION",
@@ -99,7 +99,7 @@
     "name": "AUTOLEARN_ALL_DISCOVERABLE_RECIPES",
     "//": "Whether to force all recipes that can be learned via disassembly or books to be autolearned.",
     "stype": "bool",
-    "value": true
+    "value": false
   },
   {
     "type": "EXTERNAL_OPTION",
@@ -202,7 +202,7 @@
     "name": "CROP_GROWTH_TIME_SCALER",
     "//": "A scaler for how long crops take to grow. 0.5 will make crops take half as much time to grow.",
     "stype": "float",
-    "value": 30.0
+    "value": 15.0
   },
   {
     "type": "EXTERNAL_OPTION",
@@ -349,7 +349,7 @@
     "name": "KILOGRAMS_PER_STRENGTH",
     "//": "The weight in kilograms a character can carry per point of strength.",
     "stype": "int",
-    "value": 25
+    "value": 50
   },
   {
     "type": "EXTERNAL_OPTION",

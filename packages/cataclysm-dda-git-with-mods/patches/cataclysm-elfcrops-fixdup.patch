@@ -2224,7 +2224,7 @@ index d52300a7328b..4fce9b5504a2 100644
 +}
 +]
 diff --git a/Resource Crops/itemgroups/fungusdrops.json b/Resource Crops/itemgroups/fungusdrops.json
-index df4ffa673168..d6c8306dd706 100644
+index df4ffa673168..d66b8f544109 100644
 --- a/Resource Crops/itemgroups/fungusdrops.json	
 +++ b/Resource Crops/itemgroups/fungusdrops.json	
 @@ -3,7 +3,10 @@
@@ -2331,7 +2331,7 @@ index df4ffa673168..d6c8306dd706 100644
        { "item": "bio_power_storage", "prob":5}
      ]
    },
-@@ -615,9 +571,975 @@
+@@ -615,9 +571,1087 @@
      "subtype": "distribution",
      "id": "rc_drop_batterydispos",
      "items": [
@@ -3102,6 +3102,7 @@ index df4ffa673168..d6c8306dd706 100644
 +      { "item": "rc_spawn_8x40fungus", "prob": 5 },
 +      { "item": "rc_spawn_9x18makafungus", "prob": 5 },
 +      { "item": "rc_spawn_9x19fungus", "prob": 5 },
++      { "item": "rc_spawn_alternator_fungus", "prob": 5 },
 +      { "item": "rc_spawn_ammo_fungus", "prob": 5 },
 +      { "item": "rc_spawn_atgmfungus", "prob": 5 },
 +      { "item": "rc_spawn_barbparafungus", "prob": 5 },
@@ -3109,6 +3110,7 @@ index df4ffa673168..d6c8306dd706 100644
 +      { "item": "rc_spawn_bodypart_fungus", "prob": 5 },
 +      { "item": "rc_spawn_cannonfungus", "prob": 5 },
 +      { "item": "rc_spawn_cbmfungus", "prob": 5 },
++      { "item": "rc_spawn_engine_fungus", "prob": 5 },
 +      { "item": "rc_spawn_exotic_books_fungus", "prob": 5 },
 +      { "item": "rc_spawn_feather_fungus", "prob": 5 },
 +      { "item": "rc_spawn_flarefungus", "prob": 5 },
@@ -3136,6 +3138,7 @@ index df4ffa673168..d6c8306dd706 100644
 +      { "item": "rc_spawn_steel_chunk", "prob": 5 },
 +      { "item": "rc_spawn_steel_lump", "prob": 5 },
 +      { "item": "rc_spawn_welding_fungus", "prob": 5 },
++      { "item": "rc_spawn_wheel_fungus", "prob": 5 },
 +      { "item": "rebar", "prob": 5 },
 +      { "item": "reinforced_glass_pane", "prob": 5 },
 +      { "item": "rigid_plastic_sheet", "prob": 5 },
@@ -3307,6 +3310,115 @@ index df4ffa673168..d6c8306dd706 100644
 +    "items": [
 +      { "group": "mining_rock_roll", "count": 1 },
 +      { "group": "mining_rock_roll_no_rock", "count": 4 }
++    ]
++  },
++  {
++    "type": "item_group",
++    "subtype": "distribution",
++    "id": "rc_drop_alternator",
++    "items": [
++      { "item": "alternator_truck", "prob": 25 },
++      { "item": "alternator_car", "prob": 50 },
++      { "item": "alternator_motorbike", "prob": 100 },
++      { "item": "alternator_bicycle", "prob": 200 }
++    ]
++  },
++  {
++    "type": "item_group",
++    "subtype": "distribution",
++    "id": "rc_drop_engine",
++    "items": [
++      { "item": "1cyl_combustion_small", "prob": 400 },
++      { "item": "1cyl_combustion", "prob": 350 },
++      { "item": "1cyl_combustion_med", "prob": 300 },
++      { "item": "1cyl_combustion_large", "prob": 250 },
++      { "item": "v2_combustion", "prob": 200 },
++      { "item": "engine_1cyl_diesel_large", "prob": 200 },
++      { "item": "i1_diesel", "prob": 175 },
++      { "item": "i4_combustion", "prob": 150 },
++      { "item": "i4_diesel", "prob": 125 },
++      { "item": "v6_combustion", "prob": 100 },
++      { "item": "v6_diesel", "prob": 100 },
++      { "item": "aero_engine_light", "prob": 50 },
++      { "item": "v8_combustion", "prob": 75 },
++      { "item": "v8_diesel", "prob": 75 },
++      { "item": "i6_diesel", "prob": 60 },
++      { "item": "v12_combustion", "prob": 50 },
++      { "item": "v12_diesel", "prob": 50 },
++      { "item": "small_turbine_engine", "prob": 30 },
++      { "item": "medium_turbine_engine", "prob": 20 },
++      { "item": "large_turbine_engine", "prob": 10 },
++      { "item": "xedra_genset", "prob": 10 },
++
++      { "item": "steam_watts_small", "prob": 200 },
++      { "item": "steam_triple_small", "prob": 150 },
++      { "item": "steam_triple_medium", "prob": 100 },
++
++      { "item": "motor_tiny", "prob": 500 },
++      { "item": "motor_small", "prob": 400 },
++      { "item": "motor", "prob": 200 },
++      { "item": "motor_large", "prob": 100 },
++      { "item": "motor_enhanced", "prob": 80 },
++      { "item": "motor_super", "prob": 60 },
++      { "item": "motor_train1300", "prob": 20 }
++    ]
++  },
++  {
++    "type": "item_group",
++    "subtype": "distribution",
++    "id": "rc_drop_wheel",
++    "items": [
++      { "item": "wheel_mount_wood", "prob": 100 },
++      { "item": "wheel_mount_light", "prob": 100 },
++      { "item": "wheel_mount_medium", "prob": 100 },
++      { "item": "wheel_mount_heavy", "prob": 100 },
++      { "item": "wheel_mount_skateboard", "prob": 100 },
++      { "item": "wheel_rim_medium", "prob": 100 },
++      { "item": "wheel_rim_motorbike", "prob": 100 },
++      { "item": "wheel_rim_wide", "prob": 100 },
++      { "item": "wheel_rim_bicycle", "prob": 100 },
++      { "item": "tire_medium", "prob": 100 },
++      { "item": "tire_medium_slick", "prob": 100 },
++      { "item": "tire_motorbike", "prob": 100 },
++      { "item": "tire_motorbike_or", "prob": 100 },
++      { "item": "tire_wide", "prob": 100 },
++      { "item": "tire_wide_or", "prob": 100 },
++      { "item": "tire_bicycle", "prob": 100 },
++      { "item": "tire_bicycle_or", "prob": 100 },
++      { "item": "deflated_wheel", "prob": 100 },
++      { "item": "deflated_wheel_slick", "prob": 100 },
++      { "item": "deflated_wheel_motorbike", "prob": 100 },
++      { "item": "deflated_wheel_motorbike_or", "prob": 100 },
++      { "item": "deflated_wheel_wide", "prob": 100 },
++      { "item": "deflated_wheel_wide_or", "prob": 100 },
++      { "item": "deflated_wheel_bicycle", "prob": 100 },
++      { "item": "deflated_wheel_bicycle_or", "prob": 100 },
++      { "item": "wheel", "prob": 100 },
++      { "item": "wheel_slick", "prob": 100 },
++      { "item": "wheel_armor", "prob": 100 },
++      { "item": "wheel_barrow", "prob": 100 },
++      { "item": "wheel_bicycle", "prob": 100 },
++      { "item": "wheel_bicycle_or", "prob": 100 },
++      { "item": "wheel_caster", "prob": 100 },
++      { "item": "wheel_caster_large", "prob": 100 },
++      { "item": "wheel_10", "prob": 100 },
++      { "item": "wheel_metal", "prob": 100 },
++      { "item": "wheel_rail", "prob": 100 },
++      { "item": "wheel_rail_small_pair", "prob": 100 },
++      { "item": "wheel_motorbike", "prob": 100 },
++      { "item": "wheel_motorbike_or", "prob": 100 },
++      { "item": "hd_steel_drum", "prob": 10 },
++      { "item": "wheel_small", "prob": 100 },
++      { "item": "wheel_skate", "prob": 100 },
++      { "item": "wheel_skateboard", "prob": 100 },
++      { "item": "wheel_tricycle", "prob": 100 },
++      { "item": "wheel_wheelchair", "prob": 100 },
++      { "item": "wheel_wide", "prob": 100 },
++      { "item": "wheel_wide_or", "prob": 100 },
++      { "item": "wheel_wood", "prob": 100 },
++      { "item": "wheel_wood_b", "prob": 100 },
++      { "item": "wheel_mount_concrete_mix", "prob": 100 },
++      { "item": "wheel_set_concrete_mix", "prob": 100 }
      ]
    }
 -]
@@ -3400,7 +3512,7 @@ index 2000d28c817f..48ff3eabdef1 100644
 \ No newline at end of file
 +]
 diff --git a/Resource Crops/items/items.json b/Resource Crops/items/items.json
-index fccd89aa02a2..e6c6785f8394 100644
+index fccd89aa02a2..7a04a43c28f1 100644
 --- a/Resource Crops/items/items.json	
 +++ b/Resource Crops/items/items.json	
 @@ -1,57 +1,429 @@
@@ -3611,8 +3723,8 @@ index fccd89aa02a2..e6c6785f8394 100644
 +    "quench": 0,
 +    "calories": 0,
 +    "description": "A hard ball of congealed fluid with a thin membrane.",
-+    "price": "0 USD",
-+    "price_postapoc": "0 USD",
++    "price": "1 USD",
++    "price_postapoc": "1 USD",
 +    "material": [ "fruit" ],
 +    "volume": "250 ml",
 +    "melee_damage": { "bash": 0 }
@@ -3869,10 +3981,10 @@ index fccd89aa02a2..e6c6785f8394 100644
 \ No newline at end of file
 +]
 diff --git a/Resource Crops/items/summoner.json b/Resource Crops/items/summoner.json
-index ce70e9badaf0..2e58a8e1fd07 100644
+index ce70e9badaf0..60ee6d3cdc83 100644
 --- a/Resource Crops/items/summoner.json	
 +++ b/Resource Crops/items/summoner.json	
-@@ -1,1046 +1,1738 @@
+@@ -1,1046 +1,1801 @@
  [
    {
 -    "id": "rc_spawn_moneyfungus",
@@ -6315,6 +6427,69 @@ index ce70e9badaf0..2e58a8e1fd07 100644
 +          ]
 +        }
 +      ]
++    }
++  },
++  {
++    "id": "rc_spawn_alternator_fungus",
++    "copy-from": "rc_spawn_abstractfungus",
++    "type": "ITEM",
++    "subtypes": [ "TOOL" ],
++    "name": "summon alternator fungus",
++    "description": "Some kind of puffball. Throw it on the ground to summon a fungus with an alternator in its body.",
++    "tick_action": {
++      "type": "effect_on_conditions",
++      "consume": true,
++      "effect_on_conditions": [
++        {
++          "id": "EOC_rc_spawn_alternator_fungus",
++          "effect": [
++            { "npc_location_variable": { "context_val": "loc" } },
++            { "map_spawn_item": "rc_drop_alternator", "loc": { "context_val": "loc" }, "use_item_group": true }
++          ]
++        }
++      ]
++    }
++  },
++  {
++    "id": "rc_spawn_engine_fungus",
++    "copy-from": "rc_spawn_abstractfungus",
++    "type": "ITEM",
++    "subtypes": [ "TOOL" ],
++    "name": "summon engine fungus",
++    "description": "Some kind of puffball. Throw it on the ground to summon a fungus with an engine in its body.",
++    "tick_action": {
++      "type": "effect_on_conditions",
++      "consume": true,
++      "effect_on_conditions": [
++        {
++          "id": "EOC_rc_spawn_engine_fungus",
++          "effect": [
++            { "npc_location_variable": { "context_val": "loc" } },
++            { "map_spawn_item": "rc_drop_engine", "loc": { "context_val": "loc" }, "use_item_group": true }
++          ]
++        }
++      ]
++    }
++  },
++  {
++    "id": "rc_spawn_wheel_fungus",
++    "copy-from": "rc_spawn_abstractfungus",
++    "type": "ITEM",
++    "subtypes": [ "TOOL" ],
++    "name": "summon wheel fungus",
++    "description": "Some kind of puffball. Throw it on the ground to summon a fungus with a wheel in its body.",
++    "tick_action": {
++      "type": "effect_on_conditions",
++      "consume": true,
++      "effect_on_conditions": [
++        {
++          "id": "EOC_rc_spawn_wheel_fungus",
++          "effect": [
++            { "npc_location_variable": { "context_val": "loc" } },
++            { "map_spawn_item": "rc_drop_wheel", "loc": { "context_val": "loc" }, "use_item_group": true }
++          ]
++        }
++      ]
      }
    }
 -]
@@ -6322,10 +6497,10 @@ index ce70e9badaf0..2e58a8e1fd07 100644
 +]
 diff --git a/Resource Crops/mod_interactions/Arcana/fungusdrops.json b/Resource Crops/mod_interactions/Arcana/fungusdrops.json
 new file mode 100644
-index 000000000000..ff63dfa6731b
+index 000000000000..b9687deb1b46
 --- /dev/null
 +++ b/Resource Crops/mod_interactions/Arcana/fungusdrops.json	
-@@ -0,0 +1,62 @@
+@@ -0,0 +1,77 @@
 +[
 +  {
 +    "type": "item_group",
@@ -6386,14 +6561,29 @@ index 000000000000..ff63dfa6731b
 +        { "item": "wyrmskin_piece", "prob": 176, "count": [ 3, 4 ] }
 +      ]
 +    }
++  },
++  {
++    "type": "item_group",
++    "subtype": "distribution",
++    "id": "rc_drop_engine",
++    "extend": {
++      "items": [
++        { "item": "distortion_amp_motor_item", "prob": 20 },
++        { "item": "essence_surge_generator_item", "prob": 20 },
++        { "item": "essence_blood_surge_generator_item", "prob": 20 },
++        { "item": "essence_dull_surge_generator_item", "prob": 20 },
++        { "item": "essence_pure_surge_generator_item", "prob": 20 },
++        { "item": "displacement_surge_generator_item", "prob": 20 }
++      ]
++    }
 +  }
 +]
 diff --git a/Resource Crops/mod_interactions/Cata++/fungusdrops.json b/Resource Crops/mod_interactions/Cata++/fungusdrops.json
 new file mode 100644
-index 000000000000..1faeb2baa79c
+index 000000000000..bffb19da409c
 --- /dev/null
 +++ b/Resource Crops/mod_interactions/Cata++/fungusdrops.json	
-@@ -0,0 +1,25 @@
+@@ -0,0 +1,41 @@
 +[
 +  {
 +    "type": "item_group",
@@ -6415,6 +6605,22 @@ index 000000000000..1faeb2baa79c
 +        { "item": "raw_hleather", "prob": 40, "count": [ 4, 4 ] },
 +        { "item": "raw_tainted_leather", "prob": 20, "count": [ 4, 4 ] },
 +        { "item": "sinew", "prob": 4, "count": [ 380, 400 ] }
++      ]
++    }
++  },
++  {
++    "type": "item_group",
++    "subtype": "distribution",
++    "id": "rc_drop_alternator",
++    "copy-from": "rc_drop_alternator",
++    "extend": {
++      "items": [
++        { "item": "generator_electric_tiny", "prob": 128 },
++        { "item": "generator_electric_small", "prob": 64 },
++        { "item": "generator_electric", "prob": 32 },
++        { "item": "generator_electric_large", "prob": 16 },
++        { "item": "generator_electric_enhanced", "prob": 8 },
++        { "item": "generator_electric_super", "prob": 4 }
 +      ]
 +    }
 +  }
@@ -6466,6 +6672,26 @@ index 000000000000..889f99aea02c
 +    }
 +  }
 +]
+diff --git a/Resource Crops/mod_interactions/Tankmod_Revived/fungusdrops.json b/Resource Crops/mod_interactions/Tankmod_Revived/fungusdrops.json
+new file mode 100644
+index 000000000000..d902ad16b1f1
+--- /dev/null
++++ b/Resource Crops/mod_interactions/Tankmod_Revived/fungusdrops.json	
+@@ -0,0 +1,14 @@
++[
++  {
++    "type": "item_group",
++    "subtype": "distribution",
++    "id": "rc_drop_wheel",
++    "extend": {
++      "items": [
++        { "item": "tread1", "prob": 100 },
++        { "item": "tread2", "prob": 100 },
++        { "item": "tread3", "prob": 100 }
++      ]
++    }
++  }
++]
 diff --git a/Resource Crops/mod_interactions/aftershock_exoplanet/itemgroups.json b/Resource Crops/mod_interactions/aftershock_exoplanet/itemgroups.json
 new file mode 100644
 index 000000000000..e116e9036dbf
@@ -6486,6 +6712,34 @@ index 000000000000..e116e9036dbf
 +        { "item": "melon", "prob": 10 },
 +        { "item": "orange", "prob": 10 },
 +        { "item": "pineapple", "prob": 10 }
++      ]
++    }
++  }
++]
+diff --git a/Resource Crops/mod_interactions/arcana-technoclysm/fungusdrops.json b/Resource Crops/mod_interactions/arcana-technoclysm/fungusdrops.json
+new file mode 100644
+index 000000000000..2a78e58a5622
+--- /dev/null
++++ b/Resource Crops/mod_interactions/arcana-technoclysm/fungusdrops.json	
+@@ -0,0 +1,22 @@
++[
++  {
++    "type": "item_group",
++    "subtype": "distribution",
++    "id": "rc_drop_alternator",
++    "extend": {
++      "items": [
++        { "item": "arcana_technoclysm_advanced_ups_off", "prob": 4 }
++      ]
++    }
++  },
++  {
++    "type": "item_group",
++    "subtype": "distribution",
++    "id": "rc_drop_engine",
++    "extend": {
++      "items": [
++        { "item": "v2_combustion_magitech", "prob": 20 }
 +      ]
 +    }
 +  }
@@ -9872,7 +10126,7 @@ index 056d35917941..0ab999fc9a2d 100644
 \ No newline at end of file
 +]
 diff --git a/Resource Crops/recipes/lootbox recipes.json b/Resource Crops/recipes/lootbox recipes.json
-index fa98ccf57c19..3cf887320e6c 100644
+index fa98ccf57c19..8014a2179b35 100644
 --- a/Resource Crops/recipes/lootbox recipes.json	
 +++ b/Resource Crops/recipes/lootbox recipes.json	
 @@ -2,10 +2,11 @@
@@ -9903,7 +10157,7 @@ index fa98ccf57c19..3cf887320e6c 100644
      "book_learn": {
        "rc_textbook_infseeds": {
          "skill_level": 5,
-@@ -48,5 +50,375 @@
+@@ -48,5 +50,441 @@
          [ "paper", 100 ]
        ]
      ]
@@ -10267,6 +10521,72 @@ index fa98ccf57c19..3cf887320e6c 100644
 +      "rc_textbook_infseeds": {
 +        "skill_level": 5,
 +        "recipe_name": "seed seeds"
++      }
++    },
++    "difficulty": 3,
++    "time": "20 m",
++    "activity_level": "NO_EXERCISE",
++    "components": [
++      [
++        [ "rc_seed_mat", 1]
++      ]
++    ]
++  },
++  {
++    "type": "recipe",
++    "result": "rc_seed_alternator",
++    "category": "CC_FOOD",
++    "subcategory": "CSC_FOOD_SEEDS",
++    "skill_used": "fabrication",
++    "skills_required": [["cooking", 5], ["fabrication", 5]],
++    "book_learn": {
++      "rc_textbook_infseeds": {
++        "skill_level": 5,
++        "recipe_name": "alternator seeds"
++      }
++    },
++    "difficulty": 3,
++    "time": "20 m",
++    "activity_level": "NO_EXERCISE",
++    "components": [
++      [
++        [ "rc_seed_mat", 1]
++      ]
++    ]
++  },
++  {
++    "type": "recipe",
++    "result": "rc_seed_engine",
++    "category": "CC_FOOD",
++    "subcategory": "CSC_FOOD_SEEDS",
++    "skill_used": "fabrication",
++    "skills_required": [["cooking", 5], ["fabrication", 5]],
++    "book_learn": {
++      "rc_textbook_infseeds": {
++        "skill_level": 5,
++        "recipe_name": "engine seeds"
++      }
++    },
++    "difficulty": 3,
++    "time": "20 m",
++    "activity_level": "NO_EXERCISE",
++    "components": [
++      [
++        [ "rc_seed_mat", 1]
++      ]
++    ]
++  },
++  {
++    "type": "recipe",
++    "result": "rc_seed_wheel",
++    "category": "CC_FOOD",
++    "subcategory": "CSC_FOOD_SEEDS",
++    "skill_used": "fabrication",
++    "skills_required": [["cooking", 5], ["fabrication", 5]],
++    "book_learn": {
++      "rc_textbook_infseeds": {
++        "skill_level": 5,
++        "recipe_name": "wheel seeds"
 +      }
 +    },
 +    "difficulty": 3,
@@ -15451,10 +15771,10 @@ index 4b6a9ff1343e..ab0e189574d4 100644
 \ No newline at end of file
 +]
 diff --git a/Resource Crops/seeds/lootbox seeds.json b/Resource Crops/seeds/lootbox seeds.json
-index 83c7aca5e180..01768c3e8ffd 100644
+index 83c7aca5e180..2f70bfdac101 100644
 --- a/Resource Crops/seeds/lootbox seeds.json	
 +++ b/Resource Crops/seeds/lootbox seeds.json	
-@@ -2,33 +2,379 @@
+@@ -2,33 +2,442 @@
    {
      "id": "rc_seed_lab_library",
      "copy-from": "seed",
@@ -15847,6 +16167,69 @@ index 83c7aca5e180..01768c3e8ffd 100644
 +    "flags": [ "PLANTABLE_SEED", "NUTRIENT_OVERRIDE", "INEDIBLE" ],
 +    "plant_name": "seed bush",
 +    "fruit": "rc_spawn_seed_fungus",
++    "byproducts": [ "withered" ],
++    "growth_stages": [
++      { "GROWTH_SEED": "15 days" },
++      { "GROWTH_SEEDLING": "15 days" },
++      { "GROWTH_MATURE": "15 days" },
++      { "GROWTH_HARVEST": "15 days" },
++      { "GROWTH_OVERGROWN": "1 hour" }
++    ]
++  },
++  {
++    "id": "rc_seed_alternator",
++    "copy-from": "seed",
++    "type": "ITEM",
++    "subtypes": [ "SEED", "COMESTIBLE" ],
++    "name": { "str_sp": "alternator seeds" },
++    "description": "Infused seeds prepared in such a way that they grow into a bush with alternators.",
++    "price": "1000 cent",
++    "price_postapoc": "250 cent",
++    "flags": [ "PLANTABLE_SEED", "NUTRIENT_OVERRIDE", "INEDIBLE" ],
++    "plant_name": "alternator bush",
++    "fruit": "rc_spawn_alternator_fungus",
++    "byproducts": [ "withered" ],
++    "growth_stages": [
++      { "GROWTH_SEED": "15 days" },
++      { "GROWTH_SEEDLING": "15 days" },
++      { "GROWTH_MATURE": "15 days" },
++      { "GROWTH_HARVEST": "15 days" },
++      { "GROWTH_OVERGROWN": "1 hour" }
++    ]
++  },
++  {
++    "id": "rc_seed_engine",
++    "copy-from": "seed",
++    "type": "ITEM",
++    "subtypes": [ "SEED", "COMESTIBLE" ],
++    "name": { "str_sp": "engine seeds" },
++    "description": "Infused seeds prepared in such a way that they grow into a bush with engines.",
++    "price": "1000 cent",
++    "price_postapoc": "250 cent",
++    "flags": [ "PLANTABLE_SEED", "NUTRIENT_OVERRIDE", "INEDIBLE" ],
++    "plant_name": "engine bush",
++    "fruit": "rc_spawn_engine_fungus",
++    "byproducts": [ "withered" ],
++    "growth_stages": [
++      { "GROWTH_SEED": "15 days" },
++      { "GROWTH_SEEDLING": "15 days" },
++      { "GROWTH_MATURE": "15 days" },
++      { "GROWTH_HARVEST": "15 days" },
++      { "GROWTH_OVERGROWN": "1 hour" }
++    ]
++  },
++  {
++    "id": "rc_seed_wheel",
++    "copy-from": "seed",
++    "type": "ITEM",
++    "subtypes": [ "SEED", "COMESTIBLE" ],
++    "name": { "str_sp": "wheel seeds" },
++    "description": "Infused seeds prepared in such a way that they grow into a bush with wheels.",
++    "price": "1000 cent",
++    "price_postapoc": "250 cent",
++    "flags": [ "PLANTABLE_SEED", "NUTRIENT_OVERRIDE", "INEDIBLE" ],
++    "plant_name": "wheel bush",
++    "fruit": "rc_spawn_wheel_fungus",
 +    "byproducts": [ "withered" ],
 +    "growth_stages": [
 +      { "GROWTH_SEED": "15 days" },

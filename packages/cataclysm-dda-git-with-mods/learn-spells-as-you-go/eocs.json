@@ -2279,6 +2279,7 @@
         "u_roll_remainder": [
           "electric_arts",
           "shocking_lash",
+          "stormshaper_air_blast",
           "windrun"
         ],
         "type": "spell",
