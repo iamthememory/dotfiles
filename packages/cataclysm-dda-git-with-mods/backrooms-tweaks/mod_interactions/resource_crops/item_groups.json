@@ -6,7 +6,9 @@
     "subtype": "distribution",
     "extend": {
       "entries": [
-        { "group": "rc_drop_gamble", "prob": 40, "count": [ 1, 50 ] }
+        { "group": "rc_drop_gamble", "prob": 40, "count": [ 1, 50 ] },
+        { "group": "rc_drop_batterydispos", "prob": 50, "count": [ 1, 3 ] },
+        { "group": "rc_drop_fuel", "prob": 50, "count": [ 1, 20 ] }
       ]
     }
   }

@@ -202,7 +202,7 @@
     "name": "CROP_GROWTH_TIME_SCALER",
     "//": "A scaler for how long crops take to grow. 0.5 will make crops take half as much time to grow.",
     "stype": "float",
-    "value": 8.0
+    "value": 30.0
   },
   {
     "type": "EXTERNAL_OPTION",

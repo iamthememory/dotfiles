@@ -893,25 +893,5 @@
       { "group": "SUS_supermarket_fridge_distribution", "prob": 10 },
       { "group": "SUS_supermarket_freezer_distribution", "prob": 10 }
     ]
-  },
-  {
-    "type": "item_group",
-    "id": "vending_food_items",
-    "copy-from": "vending_food_items",
-    "extend": {
-      "items": [
-        { "group": "extra_food_vending_items", "prob": 600 }
-      ]
-    }
-  },
-  {
-    "type": "item_group",
-    "id": "vending_drink_items",
-    "copy-from": "vending_drink_items",
-    "extend": {
-      "items": [
-        { "group": "extra_drink_vending_items", "prob": 410 }
-      ]
-    }
   }
 ]

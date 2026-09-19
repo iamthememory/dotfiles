@@ -6,6 +6,6 @@
     "authors": [ "iamthememory" ],
     "description": "Various tweaks to the Isolation Protocol mod.",
     "category": "rebalance",
-    "dependencies": [ "dda", "backrooms", "Isolation_Protocol" ]
+    "dependencies": [ "dda", "Isolation_Protocol" ]
   }
 ]
