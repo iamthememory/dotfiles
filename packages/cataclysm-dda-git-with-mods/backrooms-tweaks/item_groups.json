@@ -342,7 +342,7 @@
       { "item": "yoghurt", "prob": 20 },
       { "prob": 30, "group": "butter_wrapper_32" },
       { "item": "pudding", "prob": 10 },
-      { "prob": 55, "group": "egg_bird_unfert_carton_egg_1_2" },
+      { "prob": 55, "group": "eggs_in_carton_empty" },
       { "prob": 65, "group": "bacon_bag_plastic_2" },
       {
         "distribution": [
@@ -916,10 +916,21 @@
   },
   {
     "type": "item_group",
+    "id": "backrooms_master_vending",
+    "copy-from": "backrooms_master_vending",
+    "subtype": "distribution",
+    "extend": {
+      "entries": [
+        { "group": "farming_seeds", "prob": 10, "count": [ 1, 20 ] }
+      ]
+    }
+  },
+  {
+    "type": "item_group",
     "id": "backrooms_master_vending_actual",
     "subtype": "distribution",
     "entries": [
-      { "group": "backrooms_master_vending", "prob": 100, "count": [ 1, 1 ] }
+      { "group": "backrooms_master_vending", "prob": 100, "count": [ 1, 10 ] }
     ]
   }
 ]

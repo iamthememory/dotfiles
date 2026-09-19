@@ -3,8 +3,11 @@
     "type": "map_extra_collection",
     "id": "backrooms",
     "copy-from": "backrooms",
+    "chance": 20,
     "extend": {
       "extras": [
+        [ "mx_backrooms_rock_patch", 400 ],
+        [ "mx_backrooms_forest_patch", 400 ],
         [ "mx_dormant", 50 ],
         [ "mx_mayhem", 100 ],
         [ "mx_mayhem_crash_start", 100 ],
@@ -42,7 +45,6 @@
         [ "mx_mass_grave", 50 ],
         [ "mx_mass_grave_jabberwock", 1 ],
         [ "mx_grave", 100 ],
-        [ "mx_city_trap", 10 ],
         [ "mx_laststand", 50 ],
         [ "mx_toxic_waste", 25 ],
         [ "mx_prison_van", 50 ],

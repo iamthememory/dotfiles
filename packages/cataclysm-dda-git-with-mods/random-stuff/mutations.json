@@ -3,7 +3,12 @@
     "type": "mutation",
     "id": "UNSTABLE",
     "copy-from": "UNSTABLE",
-    "name": { "str": "Genetically Unstable" },
+    "starting_trait": true
+  },
+  {
+    "type": "mutation",
+    "id": "CBM_Interface",
+    "copy-from": "CBM_Interface",
     "starting_trait": true
   },
   {

@@ -1,9 +1,0 @@
-[
-  {
-    "type": "EXTERNAL_OPTION",
-    "name": "COMESTIBLES_GO_BAD",
-    "//": "Whether or not comestibles spoil.",
-    "stype": "bool",
-    "value": false
-  }
-]
