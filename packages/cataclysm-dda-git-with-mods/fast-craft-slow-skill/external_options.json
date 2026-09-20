@@ -22,7 +22,7 @@
     "name": "CAPITALISM",
     "//": "NPCs will accept your bank balance as payment in trades.",
     "stype": "bool",
-    "value": false
+    "value": true
   },
   {
     "type": "EXTERNAL_OPTION",
@@ -50,14 +50,21 @@
     "name": "UNSTABLE_TRAIT_MUTATION_TIME",
     "//": "The average hours between mutations with the unstable trait.",
     "stype": "int",
-    "value": 192
+    "value": 48
   },
   {
     "type": "EXTERNAL_OPTION",
     "name": "CHAOTIC_TRAIT_MUTATION_TIME",
     "//": "The average hours between mutations with the chaotic trait.",
     "stype": "int",
-    "value": 144
+    "value": 12
+  },
+  {
+    "type": "EXTERNAL_OPTION",
+    "name": "RANDOM_MUTATED_THRESHOLD_CHANCE",
+    "//": "The percent chance of attempting a valid threshold crossing when mutating without mutagen.",
+    "stype": "int",
+    "value": 80
   },
   {
     "type": "EXTERNAL_OPTION",
@@ -202,14 +209,14 @@
     "name": "CROP_GROWTH_TIME_SCALER",
     "//": "A scaler for how long crops take to grow. 0.5 will make crops take half as much time to grow.",
     "stype": "float",
-    "value": 15.0
+    "value": 1.0
   },
   {
     "type": "EXTERNAL_OPTION",
     "name": "SHELF_LIFE_MULTIPLIER",
     "//": "How much longer than normal foods will last. 2.0 will cause foods to last twice as long.",
     "stype": "float",
-    "value": 8.0
+    "value": 1.0
   },
   {
     "type": "EXTERNAL_OPTION",
@@ -265,14 +272,14 @@
     "name": "CONSTRUCTION_SCALING",
     "//": "Sets the time of construction in percents.  '50' is two times faster than default, '200' is two times longer.  '0' automatically scales construction time to match the world's season length.",
     "stype": "int",
-    "value": 25
+    "value": 100
   },
   {
     "type": "EXTERNAL_OPTION",
     "name": "FOCUS_EQUILIBRIUM_READING_PENALTY",
     "//": "How much of a penalty to give to the focus equilibrium point while reading. 40 will aim focus towards 100 - 40 = 60.",
     "stype": "int",
-    "value": 50
+    "value": 0
   },
   {
     "type": "EXTERNAL_OPTION",
@@ -286,7 +293,7 @@
     "name": "PLANTS_NEED_SUNLIGHT",
     "//": "Whether you need sunlight access to plant a seed.",
     "stype": "bool",
-    "value": false
+    "value": true
   },
   {
     "type": "EXTERNAL_OPTION",
@@ -301,6 +308,13 @@
     "//": "In Celsius, if a seed's temperature requirement is above this limit, it will be lowered to this limit.",
     "stype": "int",
     "value": 0
+  },
+  {
+    "type": "EXTERNAL_OPTION",
+    "name": "PLAYER_MAX_STAMINA_BASE",
+    "//": "Sets the base max stamina value of the player, before cardio modifiers.",
+    "stype": "int",
+    "value": 10000
   },
   {
     "type": "EXTERNAL_OPTION",
@@ -363,7 +377,7 @@
     "name": "PLANTS_REGROW",
     "//": "Whether grass and other plants regrow over time.",
     "stype": "bool",
-    "value": false
+    "value": true
   },
   {
     "type": "EXTERNAL_OPTION",

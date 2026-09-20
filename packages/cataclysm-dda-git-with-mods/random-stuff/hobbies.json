@@ -366,7 +366,7 @@
     "type": "effect_on_condition",
     "id": "hobby_prepared_crystal",
     "effect": [
-      { "u_spawn_item": "matrix_crystal_coruscating", "count": 3 }
+      { "u_spawn_item": "matrix_crystal_coruscating", "count": 1 }
     ]
   },
   {
@@ -518,7 +518,7 @@
             "if": {
               "x_in_y_chance": {
                 "x": { "math": [ "u_hobby_prepared_mutation_remaining" ] },
-                "y": 50
+                "y": 100
               }
             },
             "then": [
@@ -526,7 +526,7 @@
               { "math": [ "u_hobby_prepared_mutation_remaining--" ] }
             ]
           },
-          { "run_eocs": "hobby_prepared_mutation", "time_in_future": "1 hour" }
+          { "run_eocs": "hobby_prepared_mutation", "time_in_future": [ "1 minute", "1 hour" ] }
         ]
       }
     ]
@@ -545,7 +545,7 @@
           ]
         },
         "then": [
-          { "run_eocs": "hobby_prepared_mutation", "time_in_future": "1 hour" },
+          { "run_eocs": "hobby_prepared_mutation", "time_in_future": [ "1 minute", "1 hour" ] },
           { "math": [ "u_hobby_prepared_mutation_init = 1" ] },
           { "math": [ "u_hobby_prepared_mutation_remaining = 20" ] }
         ]

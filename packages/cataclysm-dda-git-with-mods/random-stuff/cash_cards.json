@@ -148,7 +148,7 @@
     "subtype": "collection",
     "extend": {
       "items": [
-        { "item": "cash_card", "prob": 100, "charges": [ 0, 1000 ] }
+        { "item": "cash_card", "charges": [ 50000, 150000 ] }
       ]
     }
   },
@@ -159,7 +159,7 @@
     "subtype": "collection",
     "extend": {
       "items": [
-        { "item": "cash_card", "prob": 100, "charges": [ 8000, 12000 ] }
+        { "item": "cash_card", "charges": [ 50000, 150000 ] }
       ]
     }
   },

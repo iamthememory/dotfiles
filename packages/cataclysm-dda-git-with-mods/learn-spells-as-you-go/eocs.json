@@ -36,8 +36,6 @@
       "and": [
         { "u_has_trait": "learn_as_you_go_magiclysm" },
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
-        { "math": [ "u_skill('spellcraft') >= 1" ] },
-        { "math": [ "u_school_level('ANIMIST') >= 7" ] },
         { "math": [ "( 20 + u_spell_level_sum('school': 'ANIMIST') ) / max( 1, u_spell_count('school': 'ANIMIST') ) >= 15" ] }
       ]
     },
@@ -68,8 +66,6 @@
       "and": [
         { "u_has_trait": "learn_as_you_go_magiclysm" },
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
-        { "math": [ "u_skill('spellcraft') >= 2" ] },
-        { "math": [ "u_school_level('ANIMIST') >= 9" ] },
         { "math": [ "( 20 + u_spell_level_sum('school': 'ANIMIST') ) / max( 1, u_spell_count('school': 'ANIMIST') ) >= 15" ] }
       ]
     },
@@ -366,7 +362,6 @@
       "and": [
         { "u_has_trait": "learn_as_you_go_magiclysm" },
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
-        { "math": [ "u_skill('spellcraft') >= 2" ] },
         { "math": [ "( 20 + u_spell_level_sum('school': 'BIOMANCER') ) / max( 1, u_spell_count('school': 'BIOMANCER') ) >= 15" ] }
       ]
     },
@@ -691,7 +686,6 @@
       "and": [
         { "u_has_trait": "learn_as_you_go_magiclysm" },
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
-        { "math": [ "u_skill('spellcraft') >= 1" ] },
         { "math": [ "( 20 + u_spell_level_sum('school': 'DRUID') ) / max( 1, u_spell_count('school': 'DRUID') ) >= 15" ] }
       ]
     },
@@ -722,8 +716,6 @@
       "and": [
         { "u_has_trait": "learn_as_you_go_magiclysm" },
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
-        { "math": [ "u_skill('spellcraft') >= 2" ] },
-        { "math": [ "u_school_level('DRUID') >= 9" ] },
         { "math": [ "( 20 + u_spell_level_sum('school': 'DRUID') ) / max( 1, u_spell_count('school': 'DRUID') ) >= 15" ] }
       ]
     },
@@ -1027,7 +1019,6 @@
       "and": [
         { "u_has_trait": "learn_as_you_go_magiclysm" },
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
-        { "math": [ "u_skill('spellcraft') >= 1" ] },
         { "math": [ "( 20 + u_spell_level_sum('school': 'EARTHSHAPER') ) / max( 1, u_spell_count('school': 'EARTHSHAPER') ) >= 15" ] }
       ]
     },
@@ -1057,8 +1048,6 @@
       "and": [
         { "u_has_trait": "learn_as_you_go_magiclysm" },
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
-        { "math": [ "u_skill('spellcraft') >= 2" ] },
-        { "math": [ "u_school_level('EARTHSHAPER') >= 9" ] },
         { "math": [ "( 20 + u_spell_level_sum('school': 'EARTHSHAPER') ) / max( 1, u_spell_count('school': 'EARTHSHAPER') ) >= 15" ] }
       ]
     },
@@ -1355,8 +1344,6 @@
       "and": [
         { "u_has_trait": "learn_as_you_go_magiclysm" },
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
-        { "math": [ "u_skill('spellcraft') >= 1" ] },
-        { "math": [ "u_school_level('KELVINIST') >= 7" ] },
         { "math": [ "( 20 + u_spell_level_sum('school': 'KELVINIST') ) / max( 1, u_spell_count('school': 'KELVINIST') ) >= 15" ] }
       ]
     },
@@ -1387,8 +1374,6 @@
       "and": [
         { "u_has_trait": "learn_as_you_go_magiclysm" },
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
-        { "math": [ "u_skill('spellcraft') >= 2" ] },
-        { "math": [ "u_school_level('KELVINIST') >= 9" ] },
         { "math": [ "( 20 + u_spell_level_sum('school': 'KELVINIST') ) / max( 1, u_spell_count('school': 'KELVINIST') ) >= 15" ] }
       ]
     },
@@ -1649,7 +1634,6 @@
       "and": [
         { "u_has_trait": "learn_as_you_go_magiclysm" },
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
-        { "math": [ "u_skill('spellcraft') >= 1" ] },
         { "math": [ "( 20 + u_spell_level_sum('school': 'MAGUS') ) / max( 1, u_spell_count('school': 'MAGUS') ) >= 15" ] }
       ]
     },
@@ -1680,8 +1664,6 @@
       "and": [
         { "u_has_trait": "learn_as_you_go_magiclysm" },
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
-        { "math": [ "u_skill('spellcraft') >= 2" ] },
-        { "math": [ "u_school_level('MAGUS') >= 9" ] },
         { "math": [ "( 20 + u_spell_level_sum('school': 'MAGUS') ) / max( 1, u_spell_count('school': 'MAGUS') ) >= 15" ] }
       ]
     },
@@ -1946,7 +1928,6 @@
       "and": [
         { "u_has_trait": "learn_as_you_go_magiclysm" },
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
-        { "math": [ "u_skill('spellcraft') >= 1" ] },
         { "math": [ "( 20 + u_spell_level_sum('school': 'NONE') ) / max( 1, u_spell_count('school': 'NONE') ) >= 15" ] }
       ]
     },
@@ -1978,8 +1959,6 @@
       "and": [
         { "u_has_trait": "learn_as_you_go_magiclysm" },
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
-        { "math": [ "u_skill('spellcraft') >= 2" ] },
-        { "math": [ "u_school_level('NONE') >= 9" ] },
         { "math": [ "( 20 + u_spell_level_sum('school': 'NONE') ) / max( 1, u_spell_count('school': 'NONE') ) >= 15" ] }
       ]
     },
@@ -2269,8 +2248,6 @@
       "and": [
         { "u_has_trait": "learn_as_you_go_magiclysm" },
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
-        { "math": [ "u_skill('spellcraft') >= 1" ] },
-        { "math": [ "u_school_level('STORMSHAPER') >= 7" ] },
         { "math": [ "( 20 + u_spell_level_sum('school': 'STORMSHAPER') ) / max( 1, u_spell_count('school': 'STORMSHAPER') ) >= 15" ] }
       ]
     },
@@ -2279,7 +2256,6 @@
         "u_roll_remainder": [
           "electric_arts",
           "shocking_lash",
-          "stormshaper_air_blast",
           "windrun"
         ],
         "type": "spell",
@@ -2303,8 +2279,6 @@
       "and": [
         { "u_has_trait": "learn_as_you_go_magiclysm" },
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
-        { "math": [ "u_skill('spellcraft') >= 2" ] },
-        { "math": [ "u_school_level('STORMSHAPER') >= 9" ] },
         { "math": [ "( 20 + u_spell_level_sum('school': 'STORMSHAPER') ) / max( 1, u_spell_count('school': 'STORMSHAPER') ) >= 15" ] }
       ]
     },
@@ -2566,7 +2540,6 @@
       "and": [
         { "u_has_trait": "learn_as_you_go_magiclysm" },
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
-        { "math": [ "u_skill('spellcraft') >= 1" ] },
         { "math": [ "( 20 + u_spell_level_sum('school': 'TECHNOMANCER') ) / max( 1, u_spell_count('school': 'TECHNOMANCER') ) >= 15" ] }
       ]
     },
@@ -2598,8 +2571,6 @@
       "and": [
         { "u_has_trait": "learn_as_you_go_magiclysm" },
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
-        { "math": [ "u_skill('spellcraft') >= 2" ] },
-        { "math": [ "u_school_level('TECHNOMANCER') >= 9" ] },
         { "math": [ "( 20 + u_spell_level_sum('school': 'TECHNOMANCER') ) / max( 1, u_spell_count('school': 'TECHNOMANCER') ) >= 15" ] }
       ]
     },

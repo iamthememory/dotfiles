@@ -5,5 +5,61 @@
     "copy-from": "f_stook_empty",
     "name": "stooking spot",
     "max_volume": "100 L"
+  },
+  {
+    "type": "furniture",
+    "id": "f_fvat_empty",
+    "copy-from": "f_fvat_empty",
+    "looks_like": "f_standing_tank",
+    "deconstruct": {
+      "items": [
+        { "item": "2x4", "count": 14 },
+        { "item": "nail", "charges": 12 },
+        { "item": "sheet_metal_small", "count": 12 },
+        { "item": "water_faucet", "count": 1 }
+      ]
+    }
+  },
+  {
+    "type": "furniture",
+    "id": "f_fvat_full",
+    "copy-from": "f_fvat_full",
+    "looks_like": "f_fvat_empty",
+    "deconstruct": {
+      "items": [
+        { "item": "2x4", "count": 14 },
+        { "item": "nail", "charges": 12 },
+        { "item": "sheet_metal_small", "count": 12 },
+        { "item": "water_faucet", "count": 1 }
+      ]
+    }
+  },
+  {
+    "type": "furniture",
+    "id": "f_fvat_wood_empty",
+    "copy-from": "f_fvat_wood_empty",
+    "looks_like": "f_fvat_empty",
+    "deconstruct": {
+      "items": [
+        { "item": "2x4", "count": 14 },
+        { "item": "stick_long", "count": 6 },
+        { "item": "rope_makeshift_6", "count": 5 },
+        { "item": "splinter", "count": 2 }
+      ]
+    }
+  },
+  {
+    "type": "furniture",
+    "id": "f_fvat_wood_full",
+    "copy-from": "f_fvat_wood_full",
+    "looks_like": "f_fvat_wood_empty",
+    "deconstruct": {
+      "items": [
+        { "item": "2x4", "count": 14 },
+        { "item": "stick_long", "count": 6 },
+        { "item": "rope_makeshift_6", "count": 5 },
+        { "item": "splinter", "count": 2 }
+      ]
+    }
   }
 ]
