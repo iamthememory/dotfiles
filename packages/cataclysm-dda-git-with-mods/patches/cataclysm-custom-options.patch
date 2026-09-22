@@ -1,8 +1,8 @@
 diff --git a/data/core/external_options.json b/data/core/external_options.json
-index 42cfdd9b02df..a23c4aef8b3d 100644
+index 42cfdd9b02df..e9f04f20e07c 100644
 --- a/data/core/external_options.json
 +++ b/data/core/external_options.json
-@@ -520,5 +520,285 @@
+@@ -520,5 +520,299 @@
      "//": "The maximum number of overmaps that an intersection can deviate from its gridded position. Cannot be greater than or equal to row / 2 or column / 2, may cause bugs for > row / 4, column / 4.",
      "stype": "int",
      "value": 2
@@ -286,6 +286,20 @@ index 42cfdd9b02df..a23c4aef8b3d 100644
 +    "//": "How many attempts on average should be made to regrow grass per season.",
 +    "stype": "float",
 +    "value": 1.0
++  },
++  {
++    "type": "EXTERNAL_OPTION",
++    "name": "POCKET_VOLUME_CAPACITY_MULTIPLIER",
++    "//": "How much bigger than baseline pocket volume capacities should be.",
++    "stype": "float",
++    "value": 1.0
++  },
++  {
++    "type": "EXTERNAL_OPTION",
++    "name": "POCKET_WEIGHT_CAPACITY_MULTIPLIER",
++    "//": "How much bigger than baseline pocket weight capacities should be.",
++    "stype": "float",
++    "value": 1.0
    }
  ]
 diff --git a/src/activity_actor.cpp b/src/activity_actor.cpp
@@ -295,7 +309,7 @@ index 408a31596634..cde23ab569cd 100644
 @@ -2190,7 +2190,7 @@ void read_activity_actor::do_turn( player_activity &act, Character &who )
          return;
      }
-
+ 
 -    if( using_ereader && calendar::once_every( 5_minutes ) ) {
 +    if( using_ereader && calendar::once_every( 5_minutes * ::get_option<float>( "EREADER_DRAIN_INTERVAL_MULTIPLIER" ) ) ) {
          /** Expected battery life while reading with common ereaders:
@@ -316,7 +330,7 @@ index 36817b6c8b3a..6e718a3e6987 100644
 @@ -417,6 +418,8 @@ int butcher_time_to_cut( Character &you, const item &corpse_item, const butcher_
      // At factor 0, base 100 time_to_cut remains 100. At factor 50, it's 50 , at factor 75 it's 25
      time_to_cut *= std::max( 25, 100 - factor );
-
+ 
 +    int full_butcher_multiplier = 6;
 +
      switch( action ) {
@@ -342,12 +356,12 @@ index 36817b6c8b3a..6e718a3e6987 100644
          case butcher_type::SKIN:
 @@ -490,6 +495,7 @@ int butcher_time_to_cut( Character &you, const item &corpse_item, const butcher_
      }
-
+ 
      time_to_cut *= ( 1.0f - ( get_player_character().get_num_crafting_helpers( 3 ) / 10.0f ) );
 +    time_to_cut *= ::get_option<float>( "BUTCHERY_TIME_MULTIPLIER" );
      return time_to_cut;
  }
-
+ 
 @@ -601,6 +607,7 @@ static std::vector<item> create_charge_items( const itype *drop, int count,
          const harvest_entry &entry, const item *corpse_item, const Character &you )
  {
@@ -368,7 +382,7 @@ index 36817b6c8b3a..6e718a3e6987 100644
 @@ -693,6 +700,8 @@ bool butchery_drops_harvest( butchery_data bt, Character &you )
      map &here = get_map();
      const tripoint_bub_ms corpse_loc = bt.corpse.pos_bub( here );
-
+ 
 +    const double corpse_rot_multiplier = 24.0 / ::get_option<int>( "CORPSE_ROT_TIME" );
 +
      for( const harvest_entry &entry : ( action == butcher_type::DISSECT &&
@@ -402,12 +416,12 @@ index 36817b6c8b3a..6e718a3e6987 100644
                  ruined_parts.set_var( "activity_var", you.name );
              }
 diff --git a/src/character.cpp b/src/character.cpp
-index 012b33ec5a01..d3a0ce369efa 100644
+index 65ebeba83830..246d13bce874 100644
 --- a/src/character.cpp
 +++ b/src/character.cpp
 @@ -380,6 +380,7 @@ static const trait_id trait_VISCOUS( "VISCOUS" );
  static const std::set<material_id> ferric = { material_iron, material_steel, material_budget_steel, material_ch_steel, material_hc_steel, material_lc_steel, material_mc_steel, material_qt_steel };
-
+ 
  static const std::string player_base_stamina_burn_rate( "PLAYER_BASE_STAMINA_BURN_RATE" );
 +static const std::string uncanny_dodge_trait_stamina_cost( "UNCANNY_DODGE_TRAIT_STAMINA_COST" );
  static const std::string type_hair_color( "hair_color" );
@@ -415,10 +429,10 @@ index 012b33ec5a01..d3a0ce369efa 100644
  static const std::string type_skin_tone( "skin_tone" );
 @@ -1904,14 +1905,15 @@ bool Character::uncanny_dodge()
      bool seen = get_player_view().sees( here, *this );
-
+ 
      const units::energy trigger_cost = bio_uncanny_dodge->power_trigger;
 +    const int stamina_cost = get_option<int>( player_base_stamina_burn_rate );
-
+ 
      const bool can_dodge_bio = get_power_level() >= trigger_cost &&
                                 has_active_bionic( bio_uncanny_dodge );
 -    const bool can_dodge_stam = get_stamina() >= 300 && ( has_trait_flag( json_flag_UNCANNY_DODGE ) ||
@@ -428,11 +442,11 @@ index 012b33ec5a01..d3a0ce369efa 100644
                                  has_active_bionic( bio_uncanny_dodge ) &&
 -                                get_stamina() >= 150 && has_trait_flag( json_flag_UNCANNY_DODGE );
 +                                get_stamina() >= stamina_cost / 2 && has_trait_flag( json_flag_UNCANNY_DODGE );
-
+ 
      if( !( can_dodge_bio || can_dodge_stam || can_dodge_both ) ) {
          return false;
 @@ -1944,11 +1946,11 @@ bool Character::uncanny_dodge()
-
+ 
          if( can_dodge_both ) {
              mod_power_level( -trigger_cost / 2 );
 -            burn_energy_legs( -150 );
@@ -448,7 +462,7 @@ index 012b33ec5a01..d3a0ce369efa 100644
 @@ -2531,6 +2533,16 @@ bool Character::practice( const skill_id &id, int amount, int cap, bool suppress
          return false;
      }
-
+ 
 +    if( ::get_option<bool>( "REQUIRE_THEORETICAL_KNOWLEDGE_TO_LEARN" ) ) {
 +        int theoretical_level = level.knowledgeLevel() * 100 + std::max( 0, level.knowledgeExperience() );
 +        int practical_level = level.level() * 100 + std::max( 0, level.exercise() );
@@ -470,9 +484,9 @@ index 012b33ec5a01..d3a0ce369efa 100644
 +    const units::mass weight_per_str =
 +        units::from_kilogram( ::get_option<int>( "KILOGRAMS_PER_STRENGTH" ) );
 +    ret += ( get_str_base() + get_str_bonus() ) * weight_per_str;
-
+ 
      ret = enchantment_cache->modify_value( enchant_vals::mod::CARRY_WEIGHT, ret );
-
+ 
 @@ -2852,7 +2866,7 @@ units::mass Character::weight_capacity() const
          // the mech has an effective strength for other purposes, like hitting.
          // but for lifting, its effective strength is even higher, due to its sturdy construction, leverage,
@@ -500,7 +514,7 @@ index 0ab8460d624b..e8e94e033a05 100644
 --- a/src/creature.cpp
 +++ b/src/creature.cpp
 @@ -240,6 +240,10 @@ void Creature::setpos( const tripoint_abs_ms &p, bool check_gravity/* = true*/ )
-
+ 
  bool Creature::will_be_cramped_in_vehicle_tile( map &here, const tripoint_abs_ms &loc ) const
  {
 +    if( ::get_option<bool>( "DISABLE_VEHICLE_CRAMPING" ) ) {
@@ -515,7 +529,7 @@ index 5cdce460a209..7dadfa973dc2 100644
 --- a/src/iexamine.cpp
 +++ b/src/iexamine.cpp
 @@ -2827,11 +2827,16 @@ void iexamine::harvest_plant( Character &you, const tripoint_bub_ms &examp, bool
-
+ 
              int skillLevel = round( you.get_skill_level( skill_survival ) );
              ///\EFFECT_SURVIVAL increases number of plants harvested from a seed
 -            int plant_count = rng( skillLevel / 2, skillLevel );
@@ -569,13 +583,13 @@ index 265ee39b8397..b458be0fa22b 100644
      if( has_own_flag( flag_MUSHY ) ) {
          factor *= 3.0;
 diff --git a/src/item_factory.cpp b/src/item_factory.cpp
-index 667e70d9b65a..b7028859f9e6 100644
+index 2028c6690205..22b2dff74b7b 100644
 --- a/src/item_factory.cpp
 +++ b/src/item_factory.cpp
 @@ -541,6 +541,20 @@ void Item_factory::finalize_pre( itype &obj )
          }
      }
-
+ 
 +    if( obj.brewable ) {
 +        obj.brewable->time *= ::get_option<float>( "BREW_TIME_MULTIPLIER" );
 +    }
@@ -604,8 +618,38 @@ index 667e70d9b65a..b7028859f9e6 100644
 +            obj.comestible->spoils *= get_option<float>( "SHELF_LIFE_MULTIPLIER" );
 +        }
      }
-
+ 
      // recurse into subtypes, adding self as substitution for all items in the subtypes chain
+diff --git a/src/item_pocket.cpp b/src/item_pocket.cpp
+index 2ce7ff213a1a..1c06982d076c 100644
+--- a/src/item_pocket.cpp
++++ b/src/item_pocket.cpp
+@@ -41,6 +41,7 @@
+ #include "material.h"
+ #include "math_defines.h"
+ #include "messages.h"
++#include "options.h"
+ #include "output.h"
+ #include "path_info.h"
+ #include "string_formatter.h"
+@@ -594,7 +595,7 @@ units::volume item_pocket::magazine_well() const
+ 
+ units::mass item_pocket::weight_capacity() const
+ {
+-    return data->max_contains_weight;
++    return ::get_option<float>( "POCKET_WEIGHT_CAPACITY_MULTIPLIER" ) * data->max_contains_weight;
+ }
+ 
+ units::volume item_pocket::volume_capacity() const
+@@ -2585,7 +2586,7 @@ units::volume pocket_data::volume_capacity() const
+             1_ml * divide_round_up( ammo_type->volume * max_count / 1_ml, stack_size );
+         max_total_volume = std::max( max_total_volume, this_volume );
+     }
+-    return max_total_volume;
++    return ::get_option<float>( "POCKET_VOLUME_CAPACITY_MULTIPLIER" ) * max_total_volume;
+ }
+ 
+ void item_pocket::favorite_settings::clear()
 diff --git a/src/magic.cpp b/src/magic.cpp
 index acd1ca60046e..99a235933571 100644
 --- a/src/magic.cpp
@@ -618,7 +662,7 @@ index acd1ca60046e..99a235933571 100644
      int penalty_calc = std::round( std::max<int64_t>( 0,
 -                                   units::to_kilojoule( guy.get_power_level() ) ) );
 +                                   penalty_per_kj * units::to_kilojoule( guy.get_power_level() ) ) );
-
+ 
      const int bionic_penalty = guy.enchantment_cache->modify_value(
                                     enchant_vals::mod::BIONIC_MANA_PENALTY, penalty_calc );
 @@ -2627,7 +2628,8 @@ int known_magic::max_mana( const Character &guy ) const
@@ -644,13 +688,13 @@ index f6b575657246..34ea6eee8c0e 100644
  #include "ret_val.h"
  #include "rng.h"
 @@ -221,6 +222,8 @@ static const material_id material_glass( "glass" );
-
+ 
  static const mtype_id mon_zombie( "mon_zombie" );
-
+ 
 +static const region_settings_terrain_furniture_id region_settings_default( "default" );
 +
  static const species_id species_FERAL( "FERAL" );
-
+ 
  static const ter_str_id ter_t_bars( "t_bars" );
 @@ -241,11 +244,22 @@ static const ter_str_id ter_t_door_locked_alarm( "t_door_locked_alarm" );
  static const ter_str_id ter_t_door_locked_peep( "t_door_locked_peep" );
@@ -682,12 +726,12 @@ index f6b575657246..34ea6eee8c0e 100644
 -        time_to_grow_to_this_stage += pair.second;
 +        time_to_grow_to_this_stage += pair.second * ::get_option<float>( "CROP_GROWTH_TIME_SCALER" );
      }
-
+ 
      const auto check_flag = []( const std::string & to_check ) {
 @@ -9541,6 +9555,125 @@ void map::grow_plant( const tripoint_bub_ms &p )
      }
  }
-
+ 
 +bool map::grow_step_plant_out_of_forest( const tripoint_bub_ms &p )
 +{
 +    static const std::map<ter_id, std::pair<ter_str_id, int>> grows_into {{
@@ -811,13 +855,13 @@ index f6b575657246..34ea6eee8c0e 100644
  {
      const ter_t &ter = this->ter( p ).obj();
 @@ -9822,6 +9955,8 @@ void map::actualize( const tripoint_rel_sm &grid )
-
+ 
              restock_fruits( pnt, time_since_last_actualize );
-
+ 
 +            regrow_plants( pnt, time_since_last_actualize );
 +
              produce_sap( pnt, time_since_last_actualize );
-
+ 
              rad_scorch( pnt, time_since_last_actualize );
 diff --git a/src/map.h b/src/map.h
 index 31dbed89d77f..a7fce1b33625 100644
@@ -840,7 +884,7 @@ index e46ee084396e..ac6060ceacaf 100644
 @@ -1374,11 +1374,43 @@ void map_extra::load( const JsonObject &jo, std::string_view )
      }
  }
-
+ 
 -void map_extra::finalize() const
 +void map_extra::finalize()
  {
@@ -880,7 +924,7 @@ index e46ee084396e..ac6060ceacaf 100644
 +        visibility = minimum_visibility;
 +    }
  }
-
+ 
  void map_extra::check() const
 diff --git a/src/map_extras.h b/src/map_extras.h
 index 0104de3fbec2..f122692578f1 100644
@@ -913,7 +957,7 @@ index f75aeb4e00d2..c207baa59972 100644
          void apply( const mapgendata &dat, const jmapgen_int &x, const jmapgen_int &y, const jmapgen_int &z,
                      const std::string &/*context*/ ) const override {
 diff --git a/src/monattack.cpp b/src/monattack.cpp
-index efcb5f4904d4..eae185a580fe 100644
+index efcb5f4904d4..52c173caed69 100644
 --- a/src/monattack.cpp
 +++ b/src/monattack.cpp
 @@ -63,6 +63,7 @@
@@ -924,8 +968,48 @@ index efcb5f4904d4..eae185a580fe 100644
  #include "output.h"
  #include "pathfinding.h"
  #include "pimpl.h"
-@@ -561,6 +562,9 @@ bool mattack::graze( monster *z )
-
+@@ -313,6 +314,9 @@ bool mattack::none( monster * )
+ 
+ bool mattack::eat_crop( monster *z )
+ {
++    if( ::get_option<bool>( "PREVENT_ANIMAL_BROWSING" ) ) {
++        return true;
++    }
+     std::optional<tripoint_bub_ms> target;
+     int num_targets = 1;
+     map &here = get_map();
+@@ -468,6 +472,9 @@ bool mattack::absorb_items( monster *z )
+ 
+ bool mattack::eat_food( monster *z )
+ {
++    if( ::get_option<bool>( "PREVENT_ANIMAL_BROWSING" ) ) {
++        return true;
++    }
+     map &here = get_map();
+     for( const tripoint_bub_ms &p : here.points_in_radius( z->pos_bub(), 1 ) ) {
+         //Protect crop seeds from carnivores, give omnivores eat_crop special also
+@@ -504,6 +511,9 @@ bool mattack::eat_food( monster *z )
+ 
+ bool mattack::eat_carrion( monster *z )
+ {
++    if( ::get_option<bool>( "PREVENT_ANIMAL_BROWSING" ) ) {
++        return true;
++    }
+     map &here = get_map();
+     for( const tripoint_bub_ms &p : here.points_in_radius( z->pos_bub(), 1 ) ) {
+         // Don't snap up food RIGHT under the player's nose.
+@@ -530,6 +540,9 @@ bool mattack::eat_carrion( monster *z )
+ 
+ bool mattack::graze( monster *z )
+ {
++    if( ::get_option<bool>( "PREVENT_ANIMAL_BROWSING" ) ) {
++        return true;
++    }
+     map &here = get_map();
+     //Grazers eat grass and entire plants or bushes. Toxic/inedible plants can be blacklisted with GRAZER_INEDIBLE.
+     for( const tripoint_bub_ms &p : here.points_in_radius( z->pos_bub(), 1 ) ) {
+@@ -561,6 +574,9 @@ bool mattack::graze( monster *z )
+ 
  bool mattack::browse( monster *z )
  {
 +    if( ::get_option<bool>( "PREVENT_ANIMAL_BROWSING" ) ) {
@@ -976,7 +1060,7 @@ index 31b6b4cce274..9fb8841e20a0 100644
 @@ -1525,7 +1546,27 @@ bool Character::mutation_selector( const std::vector<trait_id> &prospective_trai
          }
      }
-
+ 
 -    if( can_cross_threshold( cat ) ) {
 +    if( cat == mutation_category_ANY && ::get_option<int>( "RANDOM_MUTATED_THRESHOLD_CHANCE" ) > 0 ) {
 +        std::set<mutation_category_id> thresh_categories;
@@ -1008,19 +1092,19 @@ index fb961c68becb..af29d4eff23e 100644
 +++ b/src/npc.cpp
 @@ -2180,15 +2180,16 @@ ret_val<void> npc::wants_to_buy( const item &it, int at_price ) const
      }
-
-
+ 
+ 
 -    if( it.has_flag( flag_TRADER_AVOID ) || it.has_var( VAR_TRADE_IGNORE ) ) {
 +    if( ::get_option<bool>( "TRADER_AVOID_ITEMS" ) &&
 +            ( it.has_flag( flag_TRADER_AVOID ) || it.has_var( VAR_TRADE_IGNORE ) ) ) {
          return ret_val<void>::make_failure( _( "Will never buy this" ) );
      }
-
+ 
 -    if( it.is_filthy() ) {
 +    if( ::get_option<bool>( "TRADER_AVOID_FILTHY" ) && it.is_filthy() ) {
          return ret_val<void>::make_failure( _( "Will not buy filthy items" ) );
      }
-
+ 
 -    if( myclass->has_whitelist() ) {
 +    if( ::get_option<bool>( "TRADER_RESPECT_WHITELIST" ) && myclass->has_whitelist() ) {
          const shopkeeper_whitelist &wl = myclass->get_shopkeeper_whitelist();
@@ -1028,13 +1112,13 @@ index fb961c68becb..af29d4eff23e 100644
          if( wl_icg != nullptr ) {
 @@ -2199,7 +2200,7 @@ ret_val<void> npc::wants_to_buy( const item &it, int at_price ) const
      }
-
+ 
      icg_entry const *bl = myclass->get_shopkeeper_blacklist().matches( it, *this );
 -    if( bl != nullptr ) {
 +    if( ::get_option<bool>( "TRADER_RESPECT_BLACKLIST" ) && bl != nullptr ) {
          return ret_val<void>::make_failure( bl->message.translated() );
      }
-
+ 
 @@ -4343,5 +4344,3 @@ std::unique_ptr<talker> get_talker_for( npc *guy )
  {
      return std::make_unique<talker_npc>( guy );
@@ -1056,7 +1140,7 @@ index a672dfd2f3b2..137bab93ced0 100644
 @@ -873,6 +874,15 @@ void recipe::finalize()
          check_blueprint_requirements();
      }
-
+ 
 +    float recipe_time_multiplier = ::get_option<float>( "RECIPE_TIME_MULTIPLIER" );
 +    if( has_steps() ) {
 +        for( recipe_step &s : steps_ ) {
@@ -1072,7 +1156,7 @@ index a672dfd2f3b2..137bab93ced0 100644
 @@ -991,6 +1001,18 @@ void recipe::finalize()
          }
      }
-
+ 
 +    if ( ::get_option<bool>( "AUTOLEARN_ALL_DISCOVERABLE_RECIPES" ) &&
 +            ( !booksets.empty() || !learn_by_disassembly.empty() ) ) {
 +        // This recipe can be learned from a book or disassembly, so force
@@ -1102,16 +1186,16 @@ index 61afded790c8..61691361401e 100644
 +        // Avoid raising theoretical knowledge outside of book learning.
 +        _knowledgeExperience += knowledge_amount;
 +    }
-
+ 
      on_exercise_change( allow_multilevel );
      practice();
 diff --git a/src/suffer.cpp b/src/suffer.cpp
-index bff6f0e85df3..777369da8644 100644
+index 26aedb2d4c70..3a16f4c33ff0 100644
 --- a/src/suffer.cpp
 +++ b/src/suffer.cpp
-@@ -1133,9 +1133,9 @@ void suffer::from_other_mutations( Character &you )
+@@ -1134,9 +1134,9 @@ void suffer::from_other_mutations( Character &you )
      }
-
+ 
      bool should_mutate = you.has_trait( trait_UNSTABLE ) && !you.has_trait( trait_CHAOTIC_BAD ) &&
 -                         one_turn_in( 48_hours );
 +                         one_turn_in( 1_hours * ::get_option<int>( "UNSTABLE_TRAIT_MUTATION_TIME" ) );
@@ -1136,7 +1220,7 @@ index 38df502c0f85..524e1ee53fb6 100644
 @@ -745,6 +746,11 @@ void vpart_info::finalize()
      requirement_data::save_requirement( ins, ins_id );
      install_reqs.emplace_back( ins_id, 1 );
-
+ 
 +    float work_time_multiplier = ::get_option<float>( "VEHICLE_WORK_TIME_MULTIPLIER" );
 +    install_moves *= work_time_multiplier;
 +    removal_moves *= work_time_multiplier;
@@ -1152,7 +1236,7 @@ index 95029c1a31e6..9e9c5d6ddcec 100644
 @@ -912,7 +912,7 @@ static units::temperature highest_temp_on_day( time_point &base_date, const trip
      return highest_temp;
  }
-
+ 
 -static bool has_sunlight_access( const tripoint_bub_ms &pos )
 +bool has_sunlight_access( const tripoint_bub_ms &pos )
  {
@@ -1161,12 +1245,12 @@ index 95029c1a31e6..9e9c5d6ddcec 100644
 @@ -960,7 +960,7 @@ ret_val<void> warm_enough_to_plant( const tripoint_bub_ms &pos, const itype_id &
  {
      std::map<time_point, units::temperature> planting_times;
-
+ 
 -    if( !has_sunlight_access( pos ) ) {
 +    if( ::get_option<bool>( "PLANTS_NEED_SUNLIGHT" ) && !has_sunlight_access( pos ) ) {
          return ret_val<void>::make_failure( _( "Plants need sunlight to grow!  You can't plant there." ) );
      }
-
+ 
 @@ -978,21 +978,26 @@ ret_val<void> warm_enough_to_plant( const tripoint_bub_ms &pos, const itype_id &
      // initialize the first...
      time_point check_date = calendar::turn;

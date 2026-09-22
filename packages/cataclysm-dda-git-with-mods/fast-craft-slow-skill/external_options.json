@@ -392,5 +392,19 @@
     "//": "How many attempts on average should be made to regrow grass per season.",
     "stype": "float",
     "value": 1.0
+  },
+  {
+    "type": "EXTERNAL_OPTION",
+    "name": "POCKET_VOLUME_CAPACITY_MULTIPLIER",
+    "//": "How much bigger than baseline pocket volume capacities should be.",
+    "stype": "float",
+    "value": 2.0
+  },
+  {
+    "type": "EXTERNAL_OPTION",
+    "name": "POCKET_WEIGHT_CAPACITY_MULTIPLIER",
+    "//": "How much bigger than baseline pocket weight capacities should be.",
+    "stype": "float",
+    "value": 2.0
   }
 ]

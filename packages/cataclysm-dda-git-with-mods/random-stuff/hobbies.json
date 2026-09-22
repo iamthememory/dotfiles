@@ -518,7 +518,7 @@
             "if": {
               "x_in_y_chance": {
                 "x": { "math": [ "u_hobby_prepared_mutation_remaining" ] },
-                "y": 100
+                "y": 50
               }
             },
             "then": [
