@@ -3,13 +3,13 @@
     "type": "EXTERNAL_OPTION",
     "name": "PLAYER_HEALING_RATE",
     "stype": "float",
-    "value": 0.0
+    "value": 0.0001
   },
   {
     "type": "EXTERNAL_OPTION",
     "name": "NPC_HEALING_RATE",
     "stype": "float",
-    "value": 0.0
+    "value": 0.0001
   },
   {
     "type": "EXTERNAL_OPTION",
@@ -99,7 +99,7 @@
     "name": "TRADER_RESPECT_BLACKLIST",
     "//": "Whether traders will respect their blacklists.",
     "stype": "bool",
-    "value": true
+    "value": false
   },
   {
     "type": "EXTERNAL_OPTION",
@@ -293,7 +293,7 @@
     "name": "PLANTS_NEED_SUNLIGHT",
     "//": "Whether you need sunlight access to plant a seed.",
     "stype": "bool",
-    "value": true
+    "value": false
   },
   {
     "type": "EXTERNAL_OPTION",
@@ -363,7 +363,7 @@
     "name": "KILOGRAMS_PER_STRENGTH",
     "//": "The weight in kilograms a character can carry per point of strength.",
     "stype": "int",
-    "value": 50
+    "value": 25
   },
   {
     "type": "EXTERNAL_OPTION",
@@ -398,13 +398,13 @@
     "name": "POCKET_VOLUME_CAPACITY_MULTIPLIER",
     "//": "How much bigger than baseline pocket volume capacities should be.",
     "stype": "float",
-    "value": 2.0
+    "value": 1.0
   },
   {
     "type": "EXTERNAL_OPTION",
     "name": "POCKET_WEIGHT_CAPACITY_MULTIPLIER",
     "//": "How much bigger than baseline pocket weight capacities should be.",
     "stype": "float",
-    "value": 2.0
+    "value": 1.0
   }
 ]

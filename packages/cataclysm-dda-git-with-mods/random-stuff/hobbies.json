@@ -518,7 +518,7 @@
             "if": {
               "x_in_y_chance": {
                 "x": { "math": [ "u_hobby_prepared_mutation_remaining" ] },
-                "y": 50
+                "y": 20
               }
             },
             "then": [
@@ -547,7 +547,7 @@
         "then": [
           { "run_eocs": "hobby_prepared_mutation", "time_in_future": [ "1 minute", "1 hour" ] },
           { "math": [ "u_hobby_prepared_mutation_init = 1" ] },
-          { "math": [ "u_hobby_prepared_mutation_remaining = 20" ] }
+          { "math": [ "u_hobby_prepared_mutation_remaining = 10" ] }
         ]
       }
     ]
@@ -674,6 +674,54 @@
     "subtype": "hobby",
     "id": "prepared_camping",
     "name": "Prepared (Camping)",
+    "description": "You were lucky enough to have some equipment.",
+    "points": 8
+  },
+  {
+    "type": "item_group",
+    "subtype": "collection",
+    "id": "prepared_bio",
+    "items": [
+      { "item": "bio_blade" },
+      { "item": "bio_power_storage" },
+      { "item": "bio_metabolics" }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "hobby_prepared_bio",
+    "effect": [
+      {
+        "u_spawn_item": "prepared_bio",
+        "use_item_group": true
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "hobby_prepared_bio_trigger",
+    "eoc_type": "EVENT",
+    "required_event": "game_start",
+    "effect": [
+      {
+        "if": {
+          "and": [
+            { "u_has_profession": "prepared_bio" },
+            { "math": [ "!has_var(u_hobby_prepared_bio_init)" ] }
+          ]
+        },
+        "then": [
+          { "run_eocs": "hobby_prepared_bio", "time_in_future": 2 },
+          { "math": [ "u_hobby_prepared_bio_init = 1" ] }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "profession",
+    "subtype": "hobby",
+    "id": "prepared_bio",
+    "name": "Prepared (bionics)",
     "description": "You were lucky enough to have some equipment.",
     "points": 8
   }

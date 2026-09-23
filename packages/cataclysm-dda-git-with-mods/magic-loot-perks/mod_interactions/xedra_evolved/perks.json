@@ -6,6 +6,7 @@
     "points": 0,
     "purifiable": false,
     "valid": false,
+    "starting_trait": true,
     "description": "You periodically find unusual artifacts.",
     "active": true,
     "starts_active": true,
@@ -22,8 +23,8 @@
     "points": 0,
     "purifiable": false,
     "valid": false,
-    "player_display": false,
     "starting_trait": true,
+    "player_display": false,
     "description": ""
   }
 ]
