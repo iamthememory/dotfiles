@@ -83,7 +83,6 @@ let
     cataclysm-dda-git-latest-unpatched-pkg.overrideAttrs (oldAttrs: rec {
       name = "${oldAttrs.pname}-${oldAttrs.version}-patched";
       patches = [
-        ./patches/cataclysm-88292-performance-regression-revert.patch
         ./patches/cataclysm-allow-big-charged-crafts.patch
         ./patches/cataclysm-backrooms-extend-vending.patch
         ./patches/cataclysm-big-tiles.patch
@@ -120,14 +119,13 @@ let
         ./patches/cataclysm-no-banned-ports.patch
         ./patches/cataclysm-no-hope-books.json
         ./patches/cataclysm-no-hope-compat.patch
-        ./patches/cataclysm-only-inventory-seasonings.patch
+        #./patches/cataclysm-only-inventory-seasonings.patch
         ./patches/cataclysm-perks-fix.patch
         ./patches/cataclysm-roll-remainder-spell-tweak.patch
         ./patches/cataclysm-seedbearer-fix.patch
         ./patches/cataclysm-spell-ui-widen.patch
         ./patches/cataclysm-start-with-no-money.patch
         ./patches/cataclysm-xedra-chronomancer-heritage.patch
-        ./patches/cataclysm-xedra-dream.patch
         ./patches/cataclysm-xedra-dreamdross.patch
         ./patches/cataclysm-xedra-nail.patch
         ./patches/cataclysm-xedra-show-gramarye.patch

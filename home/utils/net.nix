@@ -52,9 +52,6 @@
     # Mount a remote directory using FUSE over SSH.
     sshfs
 
-    # A terminal sharing utility based on tmux and ssh.
-    tmate
-
     # A tool for seeing WiFi status, such as dropped packet rates, signal
     # strength, etc.
     wavemon
