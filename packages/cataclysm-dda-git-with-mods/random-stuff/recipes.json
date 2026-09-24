@@ -77,6 +77,7 @@
     "result": "crystallizing_sugar_active",
     "id_suffix": "from_sweets",
     "copy-from": "crystallizing_sugar_active_from_sweets",
+    "autolearn": true,
     "batch_time_factors": [ 95, 1 ],
     "qualities": [
       { "id": "CONTAIN", "level": 1 },
@@ -104,6 +105,7 @@
     "result": "crystallizing_sugar_active",
     "id_suffix": "from_sweets_no_pulp",
     "copy-from": "crystallizing_sugar_active_from_sweets_no_pulp",
+    "autolearn": true,
     "batch_time_factors": [ 95, 1 ],
     "qualities": [
       { "id": "CONTAIN", "level": 1 },
@@ -131,6 +133,7 @@
     "result": "crystallizing_sugar_active",
     "id_suffix": "from_beets",
     "copy-from": "crystallizing_sugar_active_from_beets",
+    "autolearn": true,
     "batch_time_factors": [ 95, 1 ],
     "qualities": [
       { "id": "CONTAIN", "level": 1 },

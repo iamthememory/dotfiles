@@ -1,3 +1,16 @@
+diff --git a/data/mods/Magiclysm/modinfo.json b/data/mods/Magiclysm/modinfo.json
+index dc1be751b0b8..b061c699b1ff 100644
+--- a/data/mods/Magiclysm/modinfo.json
++++ b/data/mods/Magiclysm/modinfo.json
+@@ -7,7 +7,7 @@
+     "maintainers": [ "Maleclypse", "Standing-Storm" ],
+     "description": "Cataclysm but with magic spells!",
+     "category": "content",
+-    "dependencies": [ "dda", "no_npc_food" ]
++    "dependencies": [ "dda" ]
+   },
+   {
+     "type": "EXTERNAL_OPTION",
 diff --git a/data/mods/XedraWood/effect_on_condition/eoc_game_start.json b/data/mods/XedraWood/effect_on_condition/eoc_game_start.json
 deleted file mode 100644
 index 54ec4a44a9ce..000000000000
@@ -2591,3 +2604,16 @@ index 68b1a583741e..54c39a3c38c0 100644
    {
      "type": "map_extra_collection",
      "id": "forest_water",
+diff --git a/data/mods/Xedra_Evolved/modinfo.json b/data/mods/Xedra_Evolved/modinfo.json
+index f83046b87605..5bc3b96213f0 100644
+--- a/data/mods/Xedra_Evolved/modinfo.json
++++ b/data/mods/Xedra_Evolved/modinfo.json
+@@ -8,7 +8,7 @@
+     "description": "An urban fantasy content mod for Agent Mulder in the apocalypse.  Creates a multi decade timeline of dimensional spillage prior to the Cataclysm.  This spillage was characterized by thin places appearing where people could step through into another dimension, but things from those dimensions could wander into our world as well.  XEDRA proliferated into an alphabet soup of agencies dedicated to simultaneously stopping, controlling, and utilizing these thin places with varying degrees of success.  Contains monsters of various types, new professions and locations, new uses for existing skills,the new deduction skill, new magic systems, and content of every type that a multidimensional Cataclysm has to offer.  This is a heavily science-fantasy mod where you are as likely to encounter supernatural monsters as you are UFOs, Sasquatch, and Chupacabra.  Please examine the readme.md file for further details.",
+     "category": "content",
+     "conflicts": [ "sorcerer", "aftershock_exoplanet" ],
+-    "dependencies": [ "dda", "no_npc_food" ],
++    "dependencies": [ "dda" ],
+     "loading_images": [ "xedra1.png", "xedra2.png", "xedra3.png", "xedra4.png", "xedra5.png", "xedra6.png" ]
+   },
+   {

@@ -187,7 +187,7 @@ index e3e11ae90912..8b27703a8251 100644
 \ No newline at end of file
 +]
 diff --git a/Mana-Cores/eoc.json b/Mana-Cores/eoc.json
-index b618315b7997..a9565113dc90 100644
+index b618315b7997..6d8e97ea554b 100644
 --- a/Mana-Cores/eoc.json
 +++ b/Mana-Cores/eoc.json
 @@ -15,24 +15,21 @@
@@ -347,7 +347,7 @@ index b618315b7997..a9565113dc90 100644
 -			{ "u_add_trait": "MANACORE1CRACKED" },
 -			{ "u_lose_trait": "MANACORE1" }
 +			{ "u_add_effect": "stunned", "duration": { "math": [ "2 + rand(4)" ] } },
-+			{ "math": [ "u_vitamin('impurities') -= u_impurities_soft_cap / 4" ] },
++			{ "math": [ "u_vitamin('impurities') -= u_impurities_soft_cap / 16" ] },
 +			{ "math": [ "u_pain() += rand(20) + 10" ] }
  		]
  	},
@@ -368,7 +368,7 @@ index b618315b7997..a9565113dc90 100644
 -			{ "u_add_trait": "MANACORE2CRACKED" },
 -			{ "u_lose_trait": "MANACORE2" }
 +			{ "u_add_effect": "stunned", "duration": { "math": [ "2 + rand(4)" ] } },
-+			{ "math": [ "u_vitamin('impurities') -= u_impurities_soft_cap / 4" ] },
++			{ "math": [ "u_vitamin('impurities') -= u_impurities_soft_cap / 16" ] },
 +			{ "math": [ "u_pain() += rand(25) + 10" ] }
  		]
  	},
@@ -389,7 +389,7 @@ index b618315b7997..a9565113dc90 100644
 -			{ "u_add_trait": "MANACORE3CRACKED" },
 -			{ "u_lose_trait": "MANACORE3" }
 +			{ "u_add_effect": "stunned", "duration": { "math": [ "2 + rand(4)" ] } },
-+			{ "math": [ "u_vitamin('impurities') -= u_impurities_soft_cap / 4" ] },
++			{ "math": [ "u_vitamin('impurities') -= u_impurities_soft_cap / 16" ] },
 +			{ "math": [ "u_pain() += rand(30) + 10" ] }
  		]
  	},
@@ -410,7 +410,7 @@ index b618315b7997..a9565113dc90 100644
 -			{ "u_add_trait": "MANACORE4CRACKED" },
 -			{ "u_lose_trait": "MANACORE4" }
 +			{ "u_add_effect": "stunned", "duration": { "math": [ "2 + rand(4)" ] } },
-+			{ "math": [ "u_vitamin('impurities') -= u_impurities_soft_cap / 4" ] },
++			{ "math": [ "u_vitamin('impurities') -= u_impurities_soft_cap / 16" ] },
 +			{ "math": [ "u_pain() += rand(35) + 10" ] }
  		]
  	},
@@ -431,7 +431,7 @@ index b618315b7997..a9565113dc90 100644
 -			{ "u_add_trait": "MANACORE5CRACKED" },
 -			{ "u_lose_trait": "MANACORE5" }
 +			{ "u_add_effect": "stunned", "duration": { "math": [ "2 + rand(4)" ] } },
-+			{ "math": [ "u_vitamin('impurities') -= u_impurities_soft_cap / 4" ] },
++			{ "math": [ "u_vitamin('impurities') -= u_impurities_soft_cap / 16" ] },
 +			{ "math": [ "u_pain() += rand(40) + 10" ] }
  		]
  	},
@@ -452,7 +452,7 @@ index b618315b7997..a9565113dc90 100644
 -			{ "u_add_trait": "MANACORE6CRACKED" },
 -			{ "u_lose_trait": "MANACORE6" }
 +			{ "u_add_effect": "stunned", "duration": { "math": [ "2 + rand(4)" ] } },
-+			{ "math": [ "u_vitamin('impurities') -= u_impurities_soft_cap / 4" ] },
++			{ "math": [ "u_vitamin('impurities') -= u_impurities_soft_cap / 16" ] },
 +			{ "math": [ "u_pain() += rand(45) + 10" ] }
  		]
  	},
@@ -473,7 +473,7 @@ index b618315b7997..a9565113dc90 100644
 -			{ "u_add_trait": "MANACORE7CRACKED" },
 -			{ "u_lose_trait": "MANACORE7" }
 +			{ "u_add_effect": "stunned", "duration": { "math": [ "2 + rand(4)" ] } },
-+			{ "math": [ "u_vitamin('impurities') -= u_impurities_soft_cap / 4" ] },
++			{ "math": [ "u_vitamin('impurities') -= u_impurities_soft_cap / 16" ] },
 +			{ "math": [ "u_pain() += rand(50) + 10" ] }
  		]
  	},
@@ -494,7 +494,7 @@ index b618315b7997..a9565113dc90 100644
 -			{ "u_add_trait": "MANACORE8CRACKED" },
 -			{ "u_lose_trait": "MANACORE8" }
 +			{ "u_add_effect": "stunned", "duration": { "math": [ "2 + rand(4)" ] } },
-+			{ "math": [ "u_vitamin('impurities') -= u_impurities_soft_cap / 4" ] },
++			{ "math": [ "u_vitamin('impurities') -= u_impurities_soft_cap / 16" ] },
 +			{ "math": [ "u_pain() += rand(55) + 10" ] }
  		]
  	},
