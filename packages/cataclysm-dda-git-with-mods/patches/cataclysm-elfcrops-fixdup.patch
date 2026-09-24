@@ -228,10 +228,10 @@ index e50a8e4141d3..1405e96ef7c3 100644
 +]
 diff --git a/Resource Crops Magiclysm addon/itemgroups/fungusdrops.json b/Resource Crops Magiclysm addon/itemgroups/fungusdrops.json
 new file mode 100644
-index 000000000000..e305b8eb59b6
+index 000000000000..4b9eb47d7e4a
 --- /dev/null
 +++ b/Resource Crops Magiclysm addon/itemgroups/fungusdrops.json	
-@@ -0,0 +1,133 @@
+@@ -0,0 +1,131 @@
 +[
 +  {
 +    "type": "item_group",
@@ -286,8 +286,6 @@ index 000000000000..e305b8eb59b6
 +      { "group": "enchanted_small_items", "prob": 10 },
 +      { "group": "enchanted_tokens_tool", "prob": 10 },
 +      { "group": "enchanted_tokens_weapon", "prob": 10 },
-+      { "group": "enchanted_tools_plus1", "prob": 10 },
-+      { "group": "enchanted_tools_plus2", "prob": 10 },
 +      { "group": "enchanted_wands_disposable_combat", "prob": 10 },
 +      { "group": "enchanted_wands_disposable_greater_combat", "prob": 10 },
 +      { "group": "enchanted_wands_disposable_lesser_combat", "prob": 10 },

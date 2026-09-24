@@ -179,6 +179,36 @@ index 65197a8eb192..39368ac4a6cd 100644
          [ "spatial_displacer", 5 ]
        ]
      }
+diff --git a/Arcana/mod_interactions/magiclysm/martialarts.json b/Arcana/mod_interactions/magiclysm/martialarts.json
+index 17fb8b5bd264..33c3bcabc59a 100644
+--- a/Arcana/mod_interactions/magiclysm/martialarts.json
++++ b/Arcana/mod_interactions/magiclysm/martialarts.json
+@@ -8,10 +8,6 @@
+       "weapons": [
+         "warhammer_plus_one",
+         "warhammer_plus_two",
+-        "bat_plus_one",
+-        "bat_plus_two",
+-        "bat_metal_plus_one",
+-        "bat_metal_plus_two",
+         "mace_plus_one",
+         "mace_plus_two",
+         "morningstar_plus_one",
+@@ -57,14 +53,10 @@
+         "cavalry_sabre_plus_two",
+         "cutlass_plus_one",
+         "cutlass_plus_two",
+-        "fire_ax_plus_one",
+-        "fire_ax_plus_two",
+         "katana_plus_one",
+         "katana_plus_two",
+         "knife_combat_plus_one",
+         "knife_combat_plus_two",
+-        "knife_hunting_plus_one",
+-        "knife_hunting_plus_two",
+         "knife_rambo_plus_one",
+         "knife_rambo_plus_two",
+         "knife_trench_plus_one",
 diff --git a/Arcana/mod_interactions/magiclysm/professions.json b/Arcana/mod_interactions/magiclysm/professions.json
 index 55c9e0af7055..a1b56bb77e21 100644
 --- a/Arcana/mod_interactions/magiclysm/professions.json
