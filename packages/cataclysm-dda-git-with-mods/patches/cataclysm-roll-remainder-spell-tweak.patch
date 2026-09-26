@@ -31,8 +31,3 @@ index e6184ea3d43e..d33f02c551d8 100644
                  name = spell->name.translated();
              } else if( type.evaluate( d ) == "recipe" ) {
                  recipe_id recipe( cur_choice );
-@@ -9481,4 +9492,3 @@ std::vector<std::string> get_all_talk_topic_ids()
-     }
-     return dialogue_ids;
- }
--

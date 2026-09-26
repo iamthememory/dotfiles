@@ -1,8 +1,8 @@
 diff --git a/data/core/external_options.json b/data/core/external_options.json
-index 42cfdd9b02df..e9f04f20e07c 100644
+index 42cfdd9b02df..47262ebcbdb0 100644
 --- a/data/core/external_options.json
 +++ b/data/core/external_options.json
-@@ -520,5 +520,299 @@
+@@ -520,5 +520,306 @@
      "//": "The maximum number of overmaps that an intersection can deviate from its gridded position. Cannot be greater than or equal to row / 2 or column / 2, may cause bugs for > row / 4, column / 4.",
      "stype": "int",
      "value": 2
@@ -261,6 +261,13 @@ index 42cfdd9b02df..e9f04f20e07c 100644
 +  },
 +  {
 +    "type": "EXTERNAL_OPTION",
++    "name": "BASE_CARRY_CAPACITY",
++    "//": "The weight in kilograms a character can carry regardless of strength.",
++    "stype": "int",
++    "value": 0
++  },
++  {
++    "type": "EXTERNAL_OPTION",
 +    "name": "PREVENT_ANIMAL_BROWSING",
 +    "//": "Whether to disable animals eating nearby bushes and trees.",
 +    "stype": "bool",
@@ -303,10 +310,10 @@ index 42cfdd9b02df..e9f04f20e07c 100644
    }
  ]
 diff --git a/src/activity_actor.cpp b/src/activity_actor.cpp
-index 77807e28c543..a6c998d59b7e 100644
+index a8213cdc2e69..d2ecf55cf28a 100644
 --- a/src/activity_actor.cpp
 +++ b/src/activity_actor.cpp
-@@ -2190,7 +2190,7 @@ void read_activity_actor::do_turn( player_activity &act, Character &who )
+@@ -2193,7 +2193,7 @@ void read_activity_actor::do_turn( player_activity &act, Character &who )
          return;
      }
  
@@ -416,10 +423,10 @@ index 36817b6c8b3a..6e718a3e6987 100644
                  ruined_parts.set_var( "activity_var", you.name );
              }
 diff --git a/src/character.cpp b/src/character.cpp
-index 838812b4540b..a92786aba030 100644
+index 4dac6df7a58c..eadd3f507b64 100644
 --- a/src/character.cpp
 +++ b/src/character.cpp
-@@ -380,6 +380,7 @@ static const trait_id trait_VISCOUS( "VISCOUS" );
+@@ -381,6 +381,7 @@ static const trait_id trait_VISCOUS( "VISCOUS" );
  static const std::set<material_id> ferric = { material_iron, material_steel, material_budget_steel, material_ch_steel, material_hc_steel, material_lc_steel, material_mc_steel, material_qt_steel };
  
  static const std::string player_base_stamina_burn_rate( "PLAYER_BASE_STAMINA_BURN_RATE" );
@@ -427,7 +434,7 @@ index 838812b4540b..a92786aba030 100644
  static const std::string type_hair_color( "hair_color" );
  static const std::string type_hair_style( "hair_style" );
  static const std::string type_skin_tone( "skin_tone" );
-@@ -1904,14 +1905,15 @@ bool Character::uncanny_dodge()
+@@ -1905,14 +1906,15 @@ bool Character::uncanny_dodge()
      bool seen = get_player_view().sees( here, *this );
  
      const units::energy trigger_cost = bio_uncanny_dodge->power_trigger;
@@ -445,7 +452,7 @@ index 838812b4540b..a92786aba030 100644
  
      if( !( can_dodge_bio || can_dodge_stam || can_dodge_both ) ) {
          return false;
-@@ -1944,11 +1946,11 @@ bool Character::uncanny_dodge()
+@@ -1945,11 +1947,11 @@ bool Character::uncanny_dodge()
  
          if( can_dodge_both ) {
              mod_power_level( -trigger_cost / 2 );
@@ -459,7 +466,7 @@ index 838812b4540b..a92786aba030 100644
          }
          return true;
      }
-@@ -2551,6 +2553,16 @@ bool Character::practice( const skill_id &id, int amount, int cap, bool suppress
+@@ -2552,6 +2554,16 @@ bool Character::practice( const skill_id &id, int amount, int cap, bool suppress
          return false;
      }
  
@@ -476,18 +483,19 @@ index 838812b4540b..a92786aba030 100644
      // Your ability to "catch up" skill experience to knowledge is mostly a function of intelligence,
      // but perception also plays a role, representing both memory/attentiveness and catching on to how
      // the two apply to each other.
-@@ -2860,7 +2872,9 @@ units::mass Character::weight_capacity() const
+@@ -2861,7 +2873,10 @@ units::mass Character::weight_capacity() const
      // Not using get_str() so pain and other temporary effects won't decrease carrying capacity;
      // transiently reducing carry weight is unlikely to have any play impact besides being very annoying.
      /** @EFFECT_STR increases carrying capacity */
 -    ret += ( get_str_base() + get_str_bonus() ) * 4_kilogram;
++    ret += units::from_kilogram( ::get_option<int>( "BASE_CARRY_CAPACITY" ) );
 +    const units::mass weight_per_str =
 +        units::from_kilogram( ::get_option<int>( "KILOGRAMS_PER_STRENGTH" ) );
 +    ret += ( get_str_base() + get_str_bonus() ) * weight_per_str;
  
      ret = enchantment_cache->modify_value( enchant_vals::mod::CARRY_WEIGHT, ret );
  
-@@ -2872,7 +2886,7 @@ units::mass Character::weight_capacity() const
+@@ -2873,7 +2888,7 @@ units::mass Character::weight_capacity() const
          // the mech has an effective strength for other purposes, like hitting.
          // but for lifting, its effective strength is even higher, due to its sturdy construction, leverage,
          // and being built entirely for that purpose with hydraulics etc.
@@ -525,10 +533,10 @@ index 0ab8460d624b..e8e94e033a05 100644
      if( !vp_there ) {
          return false;
 diff --git a/src/iexamine.cpp b/src/iexamine.cpp
-index 5cdce460a209..7dadfa973dc2 100644
+index a90455b6e3d6..91a15da89997 100644
 --- a/src/iexamine.cpp
 +++ b/src/iexamine.cpp
-@@ -2827,11 +2827,16 @@ void iexamine::harvest_plant( Character &you, const tripoint_bub_ms &examp, bool
+@@ -2825,11 +2825,16 @@ void iexamine::harvest_plant( Character &you, const tripoint_bub_ms &examp, bool
  
              int skillLevel = round( you.get_skill_level( skill_survival ) );
              ///\EFFECT_SURVIVAL increases number of plants harvested from a seed
@@ -548,7 +556,7 @@ index 5cdce460a209..7dadfa973dc2 100644
              for( item &i : get_harvest_items( type, plant_count, seedCount, true ) ) {
                  if( from_activity ) {
                      i.set_var( "activity_var", you.name );
-@@ -7586,7 +7591,10 @@ iexamine_functions iexamine_functions_from_string( const std::string &function_n
+@@ -7564,7 +7569,10 @@ iexamine_functions iexamine_functions_from_string( const std::string &function_n
  void iexamine::practice_survival_while_foraging( Character &who )
  {
      ///\EFFECT_INT Intelligence caps survival skill gains from foraging
@@ -583,7 +591,7 @@ index 265ee39b8397..b458be0fa22b 100644
      if( has_own_flag( flag_MUSHY ) ) {
          factor *= 3.0;
 diff --git a/src/item_factory.cpp b/src/item_factory.cpp
-index 2028c6690205..22b2dff74b7b 100644
+index fea3fcea8e06..a0d40339ff7e 100644
 --- a/src/item_factory.cpp
 +++ b/src/item_factory.cpp
 @@ -541,6 +541,20 @@ void Item_factory::finalize_pre( itype &obj )
@@ -621,7 +629,7 @@ index 2028c6690205..22b2dff74b7b 100644
  
      // recurse into subtypes, adding self as substitution for all items in the subtypes chain
 diff --git a/src/item_pocket.cpp b/src/item_pocket.cpp
-index 2ce7ff213a1a..974305af2b1f 100644
+index a912d8c10050..bde4467fde9b 100644
 --- a/src/item_pocket.cpp
 +++ b/src/item_pocket.cpp
 @@ -41,6 +41,7 @@
