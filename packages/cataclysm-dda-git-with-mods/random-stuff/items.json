@@ -209,6 +209,7 @@
     "type": "furniture",
     "id": "f_kiln_empty",
     "copy-from": "f_kiln_empty",
+    "looks_like": "f_fireplace",
     "name": "charcoal kiln",
     "max_volume": "1000 L"
   },
@@ -216,6 +217,7 @@
     "type": "furniture",
     "id": "f_kiln_portable_empty",
     "copy-from": "f_kiln_portable_empty",
+    "looks_like": "f_kiln_empty",
     "name": "metal charcoal kiln",
     "max_volume": "800 L"
   },
@@ -223,6 +225,7 @@
     "type": "furniture",
     "id": "f_kiln_metal_empty",
     "copy-from": "f_kiln_metal_empty",
+    "looks_like": "f_kiln_empty",
     "name": "metal charcoal kiln",
     "max_volume": "1000 L"
   },
