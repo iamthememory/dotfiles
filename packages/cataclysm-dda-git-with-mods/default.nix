@@ -123,6 +123,7 @@ let
         ./patches/cataclysm-perks-fix.patch
         ./patches/cataclysm-roll-remainder-spell-tweak.patch
         ./patches/cataclysm-seedbearer-fix.patch
+        ./patches/cataclysm-spell-level-max.patch
         ./patches/cataclysm-spell-ui-widen.patch
         ./patches/cataclysm-start-with-no-money.patch
         ./patches/cataclysm-xedra-chronomancer-heritage.patch

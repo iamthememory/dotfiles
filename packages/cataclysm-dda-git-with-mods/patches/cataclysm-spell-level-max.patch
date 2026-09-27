@@ -1,0 +1,126 @@
+diff --git a/src/math_parser_diag.cpp b/src/math_parser_diag.cpp
+index 5f60f14003e3..34d117201998 100644
+--- a/src/math_parser_diag.cpp
++++ b/src/math_parser_diag.cpp
+@@ -1205,6 +1205,16 @@ double spell_sum_eval( const_dialogue const &d, char scope,
+     return d.const_actor( is_beta( scope ) )->get_spell_sum( scid, min_spell_level );
+ }
+ 
++double spell_max_sum_eval( const_dialogue const &d, char scope,
++                       std::vector<diag_value> const & /* params */, diag_kwargs const &kwargs )
++{
++    diag_value school_value = kwargs.kwarg_or( "school" );
++
++    std::string const &school_str = school_value.str( d );
++    const trait_id scid = school_str.empty() ? trait_id::NULL_ID() : trait_id( school_str );
++    return d.const_actor( is_beta( scope ) )->get_spell_max_sum( scid );
++}
++
+ double spell_difficulty_eval( const_dialogue const &d, char scope,
+                               std::vector<diag_value> const &params,
+                               diag_kwargs const &kwargs )
+@@ -1266,6 +1276,13 @@ void spell_level_ass( double val, dialogue &d, char scope, std::vector<diag_valu
+     }
+ }
+ 
++double spell_level_max_eval( const_dialogue const &d, char scope, std::vector<diag_value> const &params,
++                         diag_kwargs const & /* kwargs */ )
++{
++    const spell_id spell( params[0].str( d ) );
++    return d.const_actor( is_beta( scope ) )->get_spell_level_max( spell );
++}
++
+ double spell_level_adjustment_eval( const_dialogue const &d, char scope,
+                                     std::vector<diag_value> const &params,
+                                     diag_kwargs const & /* kwargs */ )
+@@ -1935,8 +1952,10 @@ std::map<std::string_view, dialogue_func> const dialogue_funcs{
+     { "spell_exp", { "un", 1, spell_exp_eval, spell_exp_ass } },
+     { "spell_exp_for_level", { "g", 2, spell_exp_for_level_eval } },
+     { "spell_level", { "un", 1, spell_level_eval, spell_level_ass } },
++    { "spell_level_max", { "un", 1, spell_level_max_eval } },
+     { "spell_level_adjustment", { "un", 1, spell_level_adjustment_eval, spell_level_adjustment_ass } },
+     { "spell_level_sum", { "un", 0, spell_sum_eval, {}, { "school", "level" } } },
++    { "spell_level_max_sum", { "un", 0, spell_max_sum_eval, {}, { "school" } } },
+     { "time", { "g", 1, time_eval, time_ass, { "unit" } } },
+     { "time_since", { "g", 1, time_since_eval, {}, { "unit" } } },
+     { "time_until", { "g", 1, time_until_eval, {}, { "unit" } } },
+diff --git a/src/talker.h b/src/talker.h
+index 68bf87caad29..a40f36de9c16 100644
+--- a/src/talker.h
++++ b/src/talker.h
+@@ -208,6 +208,9 @@ class const_talker
+         virtual int get_spell_level( const spell_id & ) const {
+             return 0;
+         }
++        virtual int get_spell_level_max( const spell_id & ) const {
++            return 0;
++        }
+         virtual int get_spell_difficulty( const spell_id &, bool ) const {
+             return 0;
+         }
+@@ -223,6 +226,9 @@ class const_talker
+         virtual int get_spell_sum( const trait_id &, int ) const {
+             return 0;
+         }
++        virtual int get_spell_max_sum( const trait_id & ) const {
++            return 0;
++        }
+         virtual bool has_trait( const trait_id & ) const {
+             return false;
+         }
+diff --git a/src/talker_character.cpp b/src/talker_character.cpp
+index a388d1464466..407ad6141012 100644
+--- a/src/talker_character.cpp
++++ b/src/talker_character.cpp
+@@ -453,6 +453,14 @@ int talker_character_const::get_spell_level( const spell_id &spell_name ) const
+     return me_chr_const->magic->get_spell( spell_name ).get_effective_level();
+ }
+ 
++int talker_character_const::get_spell_level_max( const spell_id &spell_name ) const
++{
++    if( !me_chr_const->magic->knows_spell( spell_name ) ) {
++        return -1;
++    }
++    return me_chr_const->magic->get_spell( spell_name ).get_max_level( *me_chr_const );
++}
++
+ int talker_character_const::get_highest_spell_level() const
+ {
+     int spell_level = -1;
+@@ -503,6 +511,18 @@ int talker_character_const::get_spell_sum( const trait_id &school, int min_level
+     return count;
+ }
+ 
++int talker_character_const::get_spell_max_sum( const trait_id &school ) const
++{
++    int count = 0;
++
++    for( const spell *sp : me_chr_const->magic->get_spells() ) {
++        if( school.is_null() || ( sp->spell_class() == school ) ) {
++            count = count + sp->get_max_level( *me_chr_const ) ;
++        }
++    }
++    return count;
++}
++
+ void talker_character::set_spell_level( const spell_id &sp, int new_level )
+ {
+     me_chr->magic->set_spell_level( sp, new_level, me_chr );
+diff --git a/src/talker_character.h b/src/talker_character.h
+index 6c6c942eeb02..644767a13821 100644
+--- a/src/talker_character.h
++++ b/src/talker_character.h
+@@ -96,11 +96,13 @@ class talker_character_const: virtual public const_talker
+         int get_skill_exp( const skill_id &skill, bool raw = false ) const override;
+         int get_spell_level( const trait_id & ) const override;
+         int get_spell_level( const spell_id & ) const override;
++        int get_spell_level_max( const spell_id & ) const override;
+         int get_spell_exp( const spell_id & ) const override;
+         int get_spell_difficulty( const spell_id &, bool ) const override;
+         int get_highest_spell_level() const override;
+         int get_spell_count( const trait_id & ) const override;
+         int get_spell_sum( const trait_id &school, int min_level ) const override;
++        int get_spell_max_sum( const trait_id &school ) const override;
+         bool knows_proficiency( const proficiency_id &proficiency ) const override;
+         time_duration proficiency_practiced_time( const proficiency_id & ) const override;
+ 
