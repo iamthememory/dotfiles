@@ -1,8 +1,8 @@
 diff --git a/data/core/external_options.json b/data/core/external_options.json
-index 42cfdd9b02df..47262ebcbdb0 100644
+index 42cfdd9b02df..2942ebf3dcd9 100644
 --- a/data/core/external_options.json
 +++ b/data/core/external_options.json
-@@ -520,5 +520,306 @@
+@@ -520,5 +520,313 @@
      "//": "The maximum number of overmaps that an intersection can deviate from its gridded position. Cannot be greater than or equal to row / 2 or column / 2, may cause bugs for > row / 4, column / 4.",
      "stype": "int",
      "value": 2
@@ -41,6 +41,13 @@ index 42cfdd9b02df..47262ebcbdb0 100644
 +    "//": "How many hours it should take to regenerate all mana at base mana regen.",
 +    "stype": "float",
 +    "value": 8.0
++  },
++  {
++    "type": "EXTERNAL_OPTION",
++    "name": "MAGIC_STAMINA_COST_MULTIPLIER",
++    "//": "How much more or less than normal stamina-based magic should cost.",
++    "stype": "float",
++    "value": 1.0
 +  },
 +  {
 +    "type": "EXTERNAL_OPTION",
@@ -533,10 +540,10 @@ index 0ab8460d624b..e8e94e033a05 100644
      if( !vp_there ) {
          return false;
 diff --git a/src/iexamine.cpp b/src/iexamine.cpp
-index a90455b6e3d6..91a15da89997 100644
+index ae1f6694d2fb..852872de19d8 100644
 --- a/src/iexamine.cpp
 +++ b/src/iexamine.cpp
-@@ -2825,11 +2825,16 @@ void iexamine::harvest_plant( Character &you, const tripoint_bub_ms &examp, bool
+@@ -2898,11 +2898,16 @@ void iexamine::harvest_plant( Character &you, const tripoint_bub_ms &examp, bool
  
              int skillLevel = round( you.get_skill_level( skill_survival ) );
              ///\EFFECT_SURVIVAL increases number of plants harvested from a seed
@@ -556,7 +563,7 @@ index a90455b6e3d6..91a15da89997 100644
              for( item &i : get_harvest_items( type, plant_count, seedCount, true ) ) {
                  if( from_activity ) {
                      i.set_var( "activity_var", you.name );
-@@ -7564,7 +7569,10 @@ iexamine_functions iexamine_functions_from_string( const std::string &function_n
+@@ -7638,7 +7643,10 @@ iexamine_functions iexamine_functions_from_string( const std::string &function_n
  void iexamine::practice_survival_while_foraging( Character &who )
  {
      ///\EFFECT_INT Intelligence caps survival skill gains from foraging
@@ -656,10 +663,20 @@ index a912d8c10050..bde4467fde9b 100644
  
  units::volume item_pocket::remaining_volume() const
 diff --git a/src/magic.cpp b/src/magic.cpp
-index acd1ca60046e..99a235933571 100644
+index acd1ca60046e..f9ab210f4bff 100644
 --- a/src/magic.cpp
 +++ b/src/magic.cpp
-@@ -2613,8 +2613,9 @@ void known_magic::mod_mana( const Character &guy, int add_mana )
+@@ -1108,6 +1108,9 @@ int spell::energy_cost( const Character &guy ) const
+                 break;
+         }
+     }
++    if( type->get_energy_source() == magic_energy_type::stamina ) {
++        cost *= ::get_option<float>( "MAGIC_STAMINA_COST_MULTIPLIER" );
++    }
+     return std::max( cost * temp_spell_cost_multiplyer, 0.0f );
+ }
+ 
+@@ -2613,8 +2616,9 @@ void known_magic::mod_mana( const Character &guy, int add_mana )
  int known_magic::max_mana( const Character &guy ) const
  {
      const float int_bonus = ( ( 0.2f + guy.get_int() * 0.1f ) - 1.0f ) * mana_base;
@@ -670,7 +687,7 @@ index acd1ca60046e..99a235933571 100644
  
      const int bionic_penalty = guy.enchantment_cache->modify_value(
                                     enchant_vals::mod::BIONIC_MANA_PENALTY, penalty_calc );
-@@ -2627,7 +2628,8 @@ int known_magic::max_mana( const Character &guy ) const
+@@ -2627,7 +2631,8 @@ int known_magic::max_mana( const Character &guy ) const
  void known_magic::update_mana( const Character &guy, float turns )
  {
      // mana should replenish in 8 hours.

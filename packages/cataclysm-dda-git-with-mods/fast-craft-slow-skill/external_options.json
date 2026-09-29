@@ -199,6 +199,13 @@
   },
   {
     "type": "EXTERNAL_OPTION",
+    "name": "MAGIC_STAMINA_COST_MULTIPLIER",
+    "//": "How much more or less than normal stamina-based magic should cost.",
+    "stype": "float",
+    "value": 0.3
+  },
+  {
+    "type": "EXTERNAL_OPTION",
     "name": "CROP_YIELD_MULTIPLIER",
     "//": "How to scale crop yields. 2.0 will double crop yields.",
     "stype": "float",
@@ -308,13 +315,6 @@
     "//": "In Celsius, if a seed's temperature requirement is above this limit, it will be lowered to this limit.",
     "stype": "int",
     "value": 0
-  },
-  {
-    "type": "EXTERNAL_OPTION",
-    "name": "PLAYER_MAX_STAMINA_BASE",
-    "//": "Sets the base max stamina value of the player, before cardio modifiers.",
-    "stype": "int",
-    "value": 10000
   },
   {
     "type": "EXTERNAL_OPTION",
