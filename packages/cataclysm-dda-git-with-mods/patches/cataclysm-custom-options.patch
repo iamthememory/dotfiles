@@ -316,6 +316,20 @@ index 42cfdd9b02df..2942ebf3dcd9 100644
 +    "value": 1.0
    }
  ]
+diff --git a/data/mods/Sky_Island/mapgen/island_mapgen.json b/data/mods/Sky_Island/mapgen/island_mapgen.json
+index 322fed71216e..6bb6915c88a4 100644
+--- a/data/mods/Sky_Island/mapgen/island_mapgen.json
++++ b/data/mods/Sky_Island/mapgen/island_mapgen.json
+@@ -14,7 +14,8 @@
+     "color": "c_white",
+     "looks_like": "field",
+     "mondensity": 0,
+-    "see_cost": "low"
++    "see_cost": "low",
++    "flags": [ "FOREST_REGROWTH" ]
+   },
+   {
+     "type": "mapgen",
 diff --git a/src/activity_actor.cpp b/src/activity_actor.cpp
 index a8213cdc2e69..d2ecf55cf28a 100644
 --- a/src/activity_actor.cpp
@@ -698,10 +712,18 @@ index acd1ca60046e..f9ab210f4bff 100644
      mod_mana( guy, std::floor( ratio * std::max( 0.0,
                                 guy.calculate_by_enchantment( static_cast<double>( max_mana(
 diff --git a/src/map.cpp b/src/map.cpp
-index 845bfeef333a..507135bb5fc5 100644
+index 845bfeef333a..e80055a1929e 100644
 --- a/src/map.cpp
 +++ b/src/map.cpp
-@@ -89,6 +89,7 @@
+@@ -80,6 +80,7 @@
+ #include "mongroup.h"
+ #include "monster.h"
+ #include "mtype.h"
++#include "omdata.h"
+ #include "output.h"
+ #include "overmap.h"
+ #include "overmap_map_data_cache.h"
+@@ -89,6 +90,7 @@
  #include "power_network.h"
  #include "projectile.h"
  #include "ranged.h"
@@ -709,7 +731,7 @@ index 845bfeef333a..507135bb5fc5 100644
  #include "relic.h"
  #include "ret_val.h"
  #include "rng.h"
-@@ -222,6 +223,8 @@ static const material_id material_glass( "glass" );
+@@ -222,6 +224,8 @@ static const material_id material_glass( "glass" );
  
  static const mtype_id mon_zombie( "mon_zombie" );
  
@@ -718,7 +740,7 @@ index 845bfeef333a..507135bb5fc5 100644
  static const species_id species_FERAL( "FERAL" );
  
  static const ter_str_id ter_t_bars( "t_bars" );
-@@ -242,11 +245,22 @@ static const ter_str_id ter_t_door_locked_alarm( "t_door_locked_alarm" );
+@@ -242,11 +246,22 @@ static const ter_str_id ter_t_door_locked_alarm( "t_door_locked_alarm" );
  static const ter_str_id ter_t_door_locked_peep( "t_door_locked_peep" );
  static const ter_str_id ter_t_floor( "t_floor" );
  static const ter_str_id ter_t_floor_wax( "t_floor_wax" );
@@ -741,7 +763,7 @@ index 845bfeef333a..507135bb5fc5 100644
  static const ter_str_id ter_t_rock_floor( "t_rock_floor" );
  static const ter_str_id ter_t_rootcellar( "t_rootcellar" );
  static const ter_str_id ter_t_stump( "t_stump" );
-@@ -9551,7 +9565,7 @@ void map::grow_plant( const tripoint_bub_ms &p )
+@@ -9551,7 +9566,7 @@ void map::grow_plant( const tripoint_bub_ms &p )
              target_stage = pair.first;
          } // Don't break the loop for the case where time has been rewound.
          // Advance to the time of the next stage for the next iteration.
@@ -750,7 +772,7 @@ index 845bfeef333a..507135bb5fc5 100644
      }
  
      const auto check_flag = []( const std::string & to_check ) {
-@@ -9592,6 +9606,125 @@ void map::grow_plant( const tripoint_bub_ms &p )
+@@ -9592,6 +9607,128 @@ void map::grow_plant( const tripoint_bub_ms &p )
      }
  }
  
@@ -786,14 +808,20 @@ index 845bfeef333a..507135bb5fc5 100644
 +{
 +    static const std::set<ter_id> valid_for_shrubs {{
 +        ter_t_forestfloor,
++        ter_t_dirt,
 +        ter_t_grass,
 +        ter_t_grass_dead,
 +        ter_t_grass_grazed,
++        ter_t_grass_long,
++        ter_t_grass_tall,
 +        ter_t_moss
 +    }};
 +
++    const bool out_of_forest_result = grow_step_plant_out_of_forest( p );
++
 +    if ( ::get_option<bool>( "PLANTS_NEED_SUN_TO_REGROW" ) && !has_sunlight_access( p ) ) {
-+        return false;
++        // If out-of-forest failed, both failed.
++        return out_of_forest_result;
 +    }
 +
 +    const ter_id &tid = ter( p );
@@ -807,18 +835,15 @@ index 845bfeef333a..507135bb5fc5 100644
 +                replacement = region_settings_default->resolve( ter_t_region_tree );
 +                if ( replacement == ter_t_region_tree ) {
 +                    // We don't have any replacements.
-+                    return false;
++                    // If out-of-forest succeeded though, allow continuing.
++                    return out_of_forest_result;
 +                }
 +            }
 +
 +            ter_set( p, replacement );
 +        }
 +
-+        return true;
-+    } else if ( tid == ter_t_dirt ) {
-+        if ( x_in_y( 1, 4 ) ) {
-+            ter_set( p, ter_t_grass );
-+        }
++        // We have valid replacements.
 +        return true;
 +    } else if ( valid_for_shrubs.find( tid ) != valid_for_shrubs.end() ) {
 +        if ( x_in_y( 1, 10 ) ) {
@@ -832,7 +857,7 @@ index 845bfeef333a..507135bb5fc5 100644
 +                    replacement = region_settings_default->resolve( ter_t_region_shrub );
 +                    if ( replacement == ter_t_region_shrub ) {
 +                        // We don't have any replacements.
-+                        return false;
++                        return out_of_forest_result;
 +                    }
 +                }
 +
@@ -841,7 +866,7 @@ index 845bfeef333a..507135bb5fc5 100644
 +        }
 +        return true;
 +    }
-+    return false;
++    return out_of_forest_result;
 +}
 +
 +void map::regrow_plants( const tripoint_bub_ms &p, const time_duration &time_since_last_actualize )
@@ -858,7 +883,7 @@ index 845bfeef333a..507135bb5fc5 100644
 +
 +    const tripoint_abs_ms ms_pos( get_abs( p ) );
 +    const oter_id ot = overmap_buffer.ter( project_to<coords::omt>( ms_pos ) );
-+    const bool in_a_forest = ot->is_wooded();
++    const bool in_a_forest = ot->is_wooded() || ot->has_flag( oter_flags::forest_regrowth );
 +
 +    for ( int i = 0; i < seasons_passed; i++ ) {
 +        if ( in_a_forest ) {
@@ -876,7 +901,7 @@ index 845bfeef333a..507135bb5fc5 100644
  void map::restock_fruits( const tripoint_bub_ms &p, const time_duration &time_since_last_actualize )
  {
      const ter_t &ter = this->ter( p ).obj();
-@@ -9873,6 +10006,8 @@ void map::actualize( const tripoint_rel_sm &grid )
+@@ -9873,6 +10010,8 @@ void map::actualize( const tripoint_rel_sm &grid )
  
              restock_fruits( pnt, time_since_last_actualize );
  
@@ -1147,6 +1172,30 @@ index eef674de3087..302a010d4308 100644
  }
 -
 -
+diff --git a/src/omdata.h b/src/omdata.h
+index bc51d3eeb6ef..39e6ba424e43 100644
+--- a/src/omdata.h
++++ b/src/omdata.h
+@@ -327,6 +327,7 @@ enum class oter_flags : int {
+     source_tailoring,
+     source_vehicles,
+     source_weapon,
++    forest_regrowth,
+     num_oter_flags
+ };
+ 
+diff --git a/src/overmap_terrain.cpp b/src/overmap_terrain.cpp
+index 197e2dd204b1..c0bc1f424d0a 100644
+--- a/src/overmap_terrain.cpp
++++ b/src/overmap_terrain.cpp
+@@ -425,6 +425,7 @@ std::string enum_to_string<oter_flags>( oter_flags data )
+         case oter_flags::source_tailoring: return "SOURCE_TAILORING";
+         case oter_flags::source_vehicles: return "SOURCE_VEHICLES";
+         case oter_flags::source_weapon: return "SOURCE_WEAPON";
++        case oter_flags::forest_regrowth: return "FOREST_REGROWTH";
+         // *INDENT-ON*
+         case oter_flags::num_oter_flags:
+             break;
 diff --git a/src/recipe.cpp b/src/recipe.cpp
 index a672dfd2f3b2..137bab93ced0 100644
 --- a/src/recipe.cpp

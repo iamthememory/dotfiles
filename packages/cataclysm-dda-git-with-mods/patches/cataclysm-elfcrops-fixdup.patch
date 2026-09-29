@@ -2222,7 +2222,7 @@ index d52300a7328b..4fce9b5504a2 100644
 +}
 +]
 diff --git a/Resource Crops/itemgroups/fungusdrops.json b/Resource Crops/itemgroups/fungusdrops.json
-index df4ffa673168..c3e2047347a0 100644
+index df4ffa673168..03978a941c9a 100644
 --- a/Resource Crops/itemgroups/fungusdrops.json	
 +++ b/Resource Crops/itemgroups/fungusdrops.json	
 @@ -3,7 +3,10 @@
@@ -2329,7 +2329,7 @@ index df4ffa673168..c3e2047347a0 100644
        { "item": "bio_power_storage", "prob":5}
      ]
    },
-@@ -615,9 +571,1159 @@
+@@ -615,9 +571,1218 @@
      "subtype": "distribution",
      "id": "rc_drop_batterydispos",
      "items": [
@@ -3489,6 +3489,65 @@ index df4ffa673168..c3e2047347a0 100644
 +      { "item": "mutagen_chelator_ball", "prob": 40 },
 +
 +      { "item": "purifier_smart_shot", "prob": 5 }
++    ]
++  },
++  {
++    "type": "item_group",
++    "subtype": "distribution",
++    "id": "rc_drop_roe",
++    "items": [
++      { "item": "egg_fish", "prob": 10 },
++      { "item": "egg_brown_trout", "prob": 10 },
++      { "item": "egg_brook_trout", "prob": 10 },
++      { "item": "egg_lake_trout", "prob": 10 },
++      { "item": "egg_rainbow_trout", "prob": 10 },
++      { "item": "egg_salmon", "prob": 10 },
++      { "item": "egg_cod", "prob": 10 },
++      { "item": "egg_haddock", "prob": 10 },
++      { "item": "egg_bluefin_tuna", "prob": 10 },
++      { "item": "egg_halibut", "prob": 10 },
++      { "item": "egg_pollock", "prob": 10 },
++      { "item": "egg_flounder", "prob": 10 },
++      { "item": "egg_mackerel", "prob": 10 },
++      { "item": "egg_bluefish", "prob": 10 },
++      { "item": "egg_blackfish", "prob": 10 },
++      { "item": "egg_porgy", "prob": 10 },
++      { "item": "egg_kokanee_salmon", "prob": 10 },
++      { "item": "egg_whitefish", "prob": 10 },
++      { "item": "egg_whitefish_round", "prob": 10 },
++      { "item": "egg_lbass", "prob": 10 },
++      { "item": "egg_sbass", "prob": 10 },
++      { "item": "egg_pbass", "prob": 10 },
++      { "item": "egg_perch", "prob": 10 },
++      { "item": "egg_walleye", "prob": 10 },
++      { "item": "egg_sunfish", "prob": 10 },
++      { "item": "egg_pumpkinseed", "prob": 10 },
++      { "item": "egg_bluegill", "prob": 10 },
++      { "item": "egg_redbreast", "prob": 10 },
++      { "item": "egg_green_sunfish", "prob": 10 },
++      { "item": "egg_rock_bass", "prob": 10 },
++      { "item": "egg_calico_bass", "prob": 10 },
++      { "item": "egg_warmouth", "prob": 10 },
++      { "item": "egg_bullhead", "prob": 10 },
++      { "item": "egg_bullhead_yellow", "prob": 10 },
++      { "item": "egg_channel_catfish", "prob": 10 },
++      { "item": "egg_white_catfish", "prob": 10 },
++      { "item": "egg_pike", "prob": 10 },
++      { "item": "egg_pickerel", "prob": 10 },
++      { "item": "egg_pickerel_american", "prob": 10 },
++      { "item": "egg_muskellunge", "prob": 10 },
++      { "item": "egg_white_sucker", "prob": 10 },
++      { "item": "egg_carp", "prob": 10 },
++      { "item": "egg_grass_carp", "prob": 10 },
++      { "item": "egg_goldfish", "prob": 10 },
++      { "item": "egg_bowfin", "prob": 10 },
++      { "item": "egg_gar_longnose", "prob": 10 },
++      { "item": "egg_burbot", "prob": 10 },
++      { "item": "egg_sturgeon_lake", "prob": 10 },
++      { "item": "egg_sturgeon_shortnose", "prob": 10 },
++      { "item": "egg_fallfish", "prob": 10 },
++
++      { "item": "egg_mutant_salmon", "prob": 10 }
      ]
    }
 -]
@@ -4051,10 +4110,10 @@ index fccd89aa02a2..7a04a43c28f1 100644
 \ No newline at end of file
 +]
 diff --git a/Resource Crops/items/summoner.json b/Resource Crops/items/summoner.json
-index ce70e9badaf0..35c92bfefd6b 100644
+index ce70e9badaf0..272d10abd433 100644
 --- a/Resource Crops/items/summoner.json	
 +++ b/Resource Crops/items/summoner.json	
-@@ -1,1046 +1,1822 @@
+@@ -1,1046 +1,1843 @@
  [
    {
 -    "id": "rc_spawn_moneyfungus",
@@ -6578,6 +6637,27 @@ index ce70e9badaf0..35c92bfefd6b 100644
 +          "effect": [
 +            { "npc_location_variable": { "context_val": "loc" } },
 +            { "map_spawn_item": "rc_drop_mutagen", "loc": { "context_val": "loc" }, "use_item_group": true }
++          ]
++        }
++      ]
++    }
++  },
++  {
++    "id": "rc_spawn_roe_fungus",
++    "copy-from": "rc_spawn_abstractfungus",
++    "type": "ITEM",
++    "subtypes": [ "TOOL" ],
++    "name": "summon roe fungus",
++    "description": "Some kind of puffball. Throw it on the ground to summon a fungus with roe in its body.",
++    "tick_action": {
++      "type": "effect_on_conditions",
++      "consume": true,
++      "effect_on_conditions": [
++        {
++          "id": "EOC_rc_spawn_roe_fungus",
++          "effect": [
++            { "npc_location_variable": { "context_val": "loc" } },
++            { "map_spawn_item": "rc_drop_roe", "loc": { "context_val": "loc" }, "use_item_group": true }
 +          ]
 +        }
 +      ]
@@ -17742,7 +17822,7 @@ index e3b40b6e648a..eb6b8b94c4fc 100644
 +}
 +]
 diff --git a/Resource Crops/seeds/food seeds.json b/Resource Crops/seeds/food seeds.json
-index 4b6a9ff1343e..ab0e189574d4 100644
+index 4b6a9ff1343e..ca7f8939c2e6 100644
 --- a/Resource Crops/seeds/food seeds.json	
 +++ b/Resource Crops/seeds/food seeds.json	
 @@ -2,289 +2,547 @@
@@ -17928,12 +18008,12 @@ index 4b6a9ff1343e..ab0e189574d4 100644
 +    "type": "ITEM",
 +    "subtypes": [ "SEED", "COMESTIBLE" ],
 +    "name": { "str_sp": "roe seeds" },
-+    "description": "Infused seeds prepared in such a way that they grow into a bush with unfertilized roe hanging from it.",
++    "description": "Infused seeds prepared in such a way that they grow into a bush with roe hanging from it.",
 +    "price": "1000 cent",
 +    "price_postapoc": "250 cent",
 +    "flags": [ "PLANTABLE_SEED", "NUTRIENT_OVERRIDE", "INEDIBLE" ],
 +    "plant_name": "roe bush",
-+    "fruit": "egg_fish",
++    "fruit": "rc_spawn_roe_fungus",
 +    "byproducts": [ "withered" ],
 +    "growth_stages": [
 +      { "GROWTH_SEED": "15 days" },

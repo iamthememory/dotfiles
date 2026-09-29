@@ -1,0 +1,254 @@
+[
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "mx_skyisland_pond",
+    "object": {
+      "rows": [
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "        ]]]**]]]]?      ",
+        "       ?]]*****]]]?     ",
+        "       ]***[******]     ",
+        "      ]]***[[[[****]    ",
+        "     ]]***[[[[*****]    ",
+        "     ?**[[~~~~[****]    ",
+        "    ?]**[[~~~~[****]    ",
+        "    ]]***[~~~~[***]]    ",
+        "    ]]***[~~~~[[]]]     ",
+        "    ]]****[[[[**]???    ",
+        "    ?]]***[[***]]???    ",
+        "     ]]]]*****]]? ?     ",
+        "       ??]]****]        ",
+        "           **           ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ],
+      "nested": {
+        "*": { "chunks": [ [ "pond_water_furniture", 8 ], [ "null", 92 ] ] },
+        "[": { "chunks": [ [ "pond_water_furniture", 8 ], [ "null", 92 ] ] },
+        "]": { "chunks": [ [ "pond_water_furniture", 8 ], [ "null", 92 ] ] },
+        "~": { "chunks": [ [ "pond_water_furniture", 8 ], [ "null", 92 ] ] }
+      },
+      "furniture": { "~": "f_clear", "*": "f_clear", "[": "f_clear", "]": "f_clear" },
+      "terrain": {
+        "*": "t_water_sh",
+        "?": [ [ "t_water_sh", 3 ], [ "t_dirt", 5 ], [ "t_grass", 6 ], [ "t_shrub", 2 ], [ "t_tree", 2 ] ],
+        "[": [ [ "t_water_sh", 2 ], [ "t_water_sh", 3 ] ],
+        "]": [ [ "t_water_sh", 8 ], "t_dirt", "t_grass" ],
+        "~": "t_water_sh"
+      }
+    }
+  },
+  {
+    "type": "mapgen",
+    "update_mapgen_id": "mx_skyisland_pond_salt",
+    "object": {
+      "rows": [
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "        ]]]**]]]]?      ",
+        "       ?]]*****]]]?     ",
+        "       ]***[******]     ",
+        "      ]]***[[[[****]    ",
+        "     ]]***[[[[*****]    ",
+        "     ?**[[~~~~[****]    ",
+        "    ?]**[[~~~~[****]    ",
+        "    ]]***[~~~~[***]]    ",
+        "    ]]***[~~~~[[]]]     ",
+        "    ]]****[[[[**]???    ",
+        "    ?]]***[[***]]???    ",
+        "     ]]]]*****]]? ?     ",
+        "       ??]]****]        ",
+        "           **           ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        ",
+        "                        "
+      ],
+      "flags": [ "ERASE_ALL_BEFORE_PLACING_TERRAIN" ],
+      "nested": {
+        "*": { "chunks": [ [ "pond_water_furniture", 8 ], [ "null", 92 ] ] },
+        "[": { "chunks": [ [ "pond_water_furniture", 8 ], [ "null", 92 ] ] },
+        "]": { "chunks": [ [ "pond_water_furniture", 8 ], [ "null", 92 ] ] },
+        "~": { "chunks": [ [ "pond_water_furniture", 8 ], [ "null", 92 ] ] }
+      },
+      "furniture": { "~": "f_clear", "*": "f_clear", "[": "f_clear", "]": "f_clear" },
+      "terrain": {
+        "*": "t_swater_sh",
+        "?": [ [ "t_swater_sh", 3 ], [ "t_dirt", 5 ], [ "t_grass", 6 ], [ "t_shrub", 2 ], [ "t_tree", 2 ] ],
+        "[": [ [ "t_swater_sh", 2 ], [ "t_swater_sh", 3 ] ],
+        "]": [ [ "t_swater_sh", 8 ], "t_dirt", "t_grass" ],
+        "~": "t_swater_sh"
+      }
+    }
+  },
+  {
+    "type": "construction",
+    "id": "turn_water_into_pond",
+    "group": "water_into_pond",
+    "category": "OTHER",
+    "required_skills": [ [ "survival", 0 ] ],
+    "time": "15 m",
+    "components": [ [ [ "warptoken", 1 ] ], [ [ "water", 1000 ], [ "water_clean", 1000 ] ] ],
+    "//": "Intention is for decoration, not to give you infinite water early",
+    "pre_special": "check_empty",
+    "post_terrain": "t_water_sh",
+    "activity_level": "LIGHT_EXERCISE"
+  },
+  {
+    "type": "construction",
+    "id": "turn_pond_into_deep_pond",
+    "group": "water_into_deep_pond",
+    "category": "OTHER",
+    "required_skills": [ [ "survival", 0 ] ],
+    "time": "15 m",
+    "components": [ [ [ "warptoken", 1 ] ], [ [ "water", 250 ], [ "water_clean", 250 ] ] ],
+    "pre_terrain": "t_water_sh",
+    "post_terrain": "t_water_dp",
+    "activity_level": "LIGHT_EXERCISE"
+  },
+  {
+    "type": "construction",
+    "id": "turn_water_into_pond_salt",
+    "group": "water_into_pond_salt",
+    "category": "OTHER",
+    "required_skills": [ [ "survival", 0 ] ],
+    "time": "15 m",
+    "components": [ [ [ "warptoken", 1 ] ], [ [ "salt_water", 1000 ] ] ],
+    "//": "Intention is for decoration, not to give you infinite water early",
+    "pre_special": "check_empty",
+    "post_terrain": "t_swater_sh",
+    "activity_level": "LIGHT_EXERCISE"
+  },
+  {
+    "type": "construction",
+    "id": "turn_pond_into_deep_pond_salt",
+    "group": "water_into_deep_pond_salt",
+    "category": "OTHER",
+    "required_skills": [ [ "survival", 0 ] ],
+    "time": "15 m",
+    "components": [ [ [ "warptoken", 1 ] ], [ [ "salt_water", 250 ] ] ],
+    "pre_terrain": "t_swater_sh",
+    "post_terrain": "t_swater_dp",
+    "activity_level": "LIGHT_EXERCISE"
+  },
+  {
+    "type": "construction_group",
+    "id": "water_into_pond_salt",
+    "name": "Warp water into a salt pond"
+  },
+  {
+    "type": "construction_group",
+    "id": "water_into_deep_pond_salt",
+    "name": "Deepen a warped salt pond"
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_WARPED_SALT_POND_CREATION",
+    "effect": [
+      {
+        "run_eoc_selector": [
+          "EOC_WARPED_SALT_POND_CREATION_NW",
+          "EOC_WARPED_SALT_POND_CREATION_NE",
+          "EOC_WARPED_SALT_POND_CREATION_SW",
+          "EOC_WARPED_SALT_POND_CREATION_SE"
+        ],
+        "names": [ "Northwest", "Northeast", "Southwest", "Southeast" ],
+        "title": "Choose the location for a salt pond",
+        "descriptions": [
+          "Place a salt pond in the northwest.",
+          "Place a salt pond in the northeast.",
+          "Place a salt pond in the southwest.",
+          "Place a salt pond in the southeast."
+        ]
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_WARPED_SALT_POND_CREATION_NW",
+    "effect": [ { "mapgen_update": "mx_skyisland_pond_salt", "om_terrain": "sky_island_core", "offset_x": -1, "offset_y": -1 } ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_WARPED_SALT_POND_CREATION_NE",
+    "effect": [ { "mapgen_update": "mx_skyisland_pond_salt", "om_terrain": "sky_island_core", "offset_x": 1, "offset_y": -1 } ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_WARPED_SALT_POND_CREATION_SW",
+    "effect": [ { "mapgen_update": "mx_skyisland_pond_salt", "om_terrain": "sky_island_core", "offset_x": -1, "offset_y": 1 } ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_WARPED_SALT_POND_CREATION_SE",
+    "effect": [ { "mapgen_update": "mx_skyisland_pond_salt", "om_terrain": "sky_island_core", "offset_x": 1, "offset_y": 1 } ]
+  },
+  {
+    "id": "sky_island_warped_pond_salt",
+    "name": "Warped Salt Pond",
+    "description": "Create a salt pond on your island.",
+    "type": "recipe",
+    "activity_level": "NO_EXERCISE",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "time": "0 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [ [ [ "fakeitem_statue", -1 ] ] ],
+    "components": [ [ [ "warptoken", 30 ] ], [ [ "salt_water", 1000 ] ] ],
+    "flags": [ "BLIND_EASY" ],
+    "result_eocs": [ "EOC_WARPED_POND_CREATION" ]
+  },
+  {
+    "id": "sky_island_warped_pond",
+    "name": "Warped Pond",
+    "description": "Create a pond on your island.",
+    "type": "recipe",
+    "activity_level": "NO_EXERCISE",
+    "category": "CC_WARP",
+    "subcategory": "CSC_WARP_UPGRADES",
+    "skill_used": "survival",
+    "time": "0 m",
+    "autolearn": true,
+    "reversible": false,
+    "tools": [ [ [ "fakeitem_statue", -1 ] ] ],
+    "components": [ [ [ "warptoken", 30 ] ], [ [ "water", 1000 ], [ "water_clean", 1000 ] ] ],
+    "flags": [ "BLIND_EASY" ],
+    "result_eocs": [ "EOC_WARPED_POND_CREATION" ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_WARPED_POND_CREATION",
+    "effect": [
+      {
+        "run_eoc_selector": [
+          "EOC_WARPED_POND_CREATION_NW",
+          "EOC_WARPED_POND_CREATION_NE",
+          "EOC_WARPED_POND_CREATION_SW",
+          "EOC_WARPED_POND_CREATION_SE"
+        ],
+        "names": [ "Northwest", "Northeast", "Southwest", "Southeast" ],
+        "title": "Choose the location for a pond",
+        "descriptions": [
+          "Place a pond in the northwest.",
+          "Place a pond in the northeast.",
+          "Place a pond in the southwest.",
+          "Place a pond in the southeast."
+        ]
+      }
+    ]
+  }
+]

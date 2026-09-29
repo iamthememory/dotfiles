@@ -1,0 +1,45 @@
+[
+  {
+    "result": "parabolan_yarn",
+    "copy-from": "parabolan_yarn",
+    "type": "recipe",
+    "charges": 200,
+    "result_mult": 1,
+    "proficiencies": [ { "proficiency": "prof_spinning" }, { "proficiency": "prof_fibers" } ],
+    "qualities": [ { "id": "CUT", "level": 2 } ],
+    "tools": [ [ [ "distaff_spindle", -1 ] ] ],
+    "components": [ [ [ "parabolan_wool_staple", 1 ] ] ]
+  },
+  {
+    "result": "parabolan_yarn",
+    "copy-from": "yarn_spinningwheel",
+    "type": "recipe",
+    "charges": 200,
+    "result_mult": 1,
+    "id_suffix": "spinningwheel",
+    "proficiencies": [ { "proficiency": "prof_spinning", "time_multiplier": 6 } ],
+    "qualities": [ { "id": "CUT", "level": 1 } ],
+    "tools": [ [ [ "spinwheelitem", -1 ] ] ],
+    "components": [ [ [ "parabolan_wool_staple", 1 ] ] ]
+  },
+  {
+    "result": "parabolan_yarn",
+    "copy-from": "yarn_electric_spinwheel",
+    "charges": 200,
+    "result_mult": 1,
+    "id_suffix": "electric_spinwheel",
+    "type": "recipe",
+    "proficiencies": [ { "proficiency": "prof_spinning", "time_multiplier": 6 } ],
+    "qualities": [ { "id": "CUT", "level": 1 } ],
+    "tools": [ [ [ "electric_spinwheel", 4 ] ] ],
+    "components": [ [ [ "parabolan_wool_staple", 1 ] ] ]
+  },
+  {
+    "type": "recipe",
+    "result": "parabolan_felt_patch",
+    "copy-from": "parabolan_felt_patch",
+    "charges": 40,
+    "result_mult": 1,
+    "components": [ [ [ "soap", 1 ] ], [ [ "water_clean", 1 ] ], [ [ "crystallized_mana", 4 ] ], [ [ "parabolan_wool_staple", 1 ] ] ]
+  }
+]

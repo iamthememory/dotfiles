@@ -737,6 +737,7 @@
       { "item": "rc_seed_longstout", "count": 4 },
       { "item": "rc_seed_mineral", "count": 4 },
       { "item": "rc_seed_mutagen", "count": 2 },
+      { "item": "rc_seed_roe", "count": 4 },
       { "item": "rc_seed_seeds", "count": 4 },
       { "item": "rc_seed_water_berry", "count": 4 },
       { "item": "seed_cotton_boll", "count": 4 }

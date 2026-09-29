@@ -21,5 +21,20 @@
     "starting_trait": true,
     "description": "Your genome tends to be a little more receptive to your needs.  You have an additional option when mutating.",
     "enchantments": [ { "values": [ { "value": "MUT_ADDITIONAL_OPTIONS", "add": 1 } ] } ]
+  },
+  {
+    "type": "mutation",
+    "id": "flexible_diet",
+    "name": { "str": "Flexible Diet" },
+    "points": 8,
+    "purifiable": false,
+    "valid": false,
+    "starting_trait": true,
+    "description": "You're able to eat everything a normal human is.",
+    "types": [ "DIET" ],
+    "cancels": [
+      "CARNIVORE",
+      "HERBIVORE"
+    ]
   }
 ]
