@@ -2222,7 +2222,7 @@ index d52300a7328b..4fce9b5504a2 100644
 +}
 +]
 diff --git a/Resource Crops/itemgroups/fungusdrops.json b/Resource Crops/itemgroups/fungusdrops.json
-index df4ffa673168..d66b8f544109 100644
+index df4ffa673168..c3e2047347a0 100644
 --- a/Resource Crops/itemgroups/fungusdrops.json	
 +++ b/Resource Crops/itemgroups/fungusdrops.json	
 @@ -3,7 +3,10 @@
@@ -2329,7 +2329,7 @@ index df4ffa673168..d66b8f544109 100644
        { "item": "bio_power_storage", "prob":5}
      ]
    },
-@@ -615,9 +571,1087 @@
+@@ -615,9 +571,1159 @@
      "subtype": "distribution",
      "id": "rc_drop_batterydispos",
      "items": [
@@ -3127,6 +3127,7 @@ index df4ffa673168..d66b8f544109 100644
 +      { "item": "rc_spawn_medicine_fungus", "prob": 5 },
 +      { "item": "rc_spawn_mineral_fungus", "prob": 5 },
 +      { "item": "rc_spawn_moneyfungus", "prob": 5 },
++      { "item": "rc_spawn_mutagen_fungus", "prob": 5 },
 +      { "item": "rc_spawn_paintballfungus", "prob": 5 },
 +      { "item": "rc_spawn_rebarrailfungus", "prob": 5 },
 +      { "item": "rc_spawn_rpgfungus", "prob": 5 },
@@ -3417,6 +3418,77 @@ index df4ffa673168..d66b8f544109 100644
 +      { "item": "wheel_wood_b", "prob": 100 },
 +      { "item": "wheel_mount_concrete_mix", "prob": 100 },
 +      { "item": "wheel_set_concrete_mix", "prob": 100 }
++    ]
++  },
++  {
++    "type": "item_group",
++    "subtype": "distribution",
++    "id": "rc_drop_mutagen",
++    "items": [
++      { "item": "iv_mutagen_ball", "prob": 50 },
++
++      { "item": "iv_mutagen_alpha_ball", "prob": 5 },
++      { "item": "iv_mutagen_beast_ball", "prob": 5 },
++      { "item": "iv_mutagen_bird_ball", "prob": 5 },
++      { "item": "iv_mutagen_cattle_ball", "prob": 5 },
++      { "item": "iv_mutagen_cephalopod_ball", "prob": 5 },
++      { "item": "iv_mutagen_chimera_ball", "prob": 5 },
++      { "item": "iv_mutagen_elfa_ball", "prob": 5 },
++      { "item": "iv_mutagen_feline_ball", "prob": 5 },
++      { "item": "iv_mutagen_fish_ball", "prob": 5 },
++      { "item": "iv_mutagen_insect_ball", "prob": 5 },
++      { "item": "iv_mutagen_lizard_ball", "prob": 5 },
++      { "item": "iv_mutagen_lupine_ball", "prob": 5 },
++      { "item": "iv_mutagen_medical_ball", "prob": 5 },
++      { "item": "iv_mutagen_plant_ball", "prob": 5 },
++      { "item": "iv_mutagen_raptor_ball", "prob": 5 },
++      { "item": "iv_mutagen_rat_ball", "prob": 5 },
++      { "item": "iv_mutagen_chiropteran_ball", "prob": 5 },
++      { "item": "iv_mutagen_slime_ball", "prob": 5 },
++      { "item": "iv_mutagen_spider_ball", "prob": 5 },
++      { "item": "iv_mutagen_snail_ball", "prob": 5 },
++      { "item": "iv_mutagen_batrachian_ball", "prob": 5 },
++      { "item": "iv_mutagen_troglobite_ball", "prob": 5 },
++      { "item": "iv_mutagen_ursine_ball", "prob": 5 },
++      { "item": "iv_mutagen_mouse_ball", "prob": 5 },
++      { "item": "iv_mutagen_rabbit_ball", "prob": 5 },
++      { "item": "iv_mutagen_crustacean_ball", "prob": 5 },
++
++      { "item": "mutagen_ball", "prob": 100 },
++
++      { "item": "mutagen_alpha_ball", "prob": 10 },
++      { "item": "mutagen_beast_ball", "prob": 10 },
++      { "item": "mutagen_bird_ball", "prob": 10 },
++      { "item": "mutagen_cattle_ball", "prob": 10 },
++      { "item": "mutagen_cephalopod_ball", "prob": 10 },
++      { "item": "mutagen_chimera_ball", "prob": 10 },
++      { "item": "mutagen_elfa_ball", "prob": 10 },
++      { "item": "mutagen_feline_ball", "prob": 10 },
++      { "item": "mutagen_fish_ball", "prob": 10 },
++      { "item": "mutagen_insect_ball", "prob": 10 },
++      { "item": "mutagen_lizard_ball", "prob": 10 },
++      { "item": "mutagen_lupine_ball", "prob": 10 },
++      { "item": "mutagen_medical_ball", "prob": 10 },
++      { "item": "mutagen_plant_ball", "prob": 10 },
++      { "item": "mutagen_raptor_ball", "prob": 10 },
++      { "item": "mutagen_rat_ball", "prob": 10 },
++      { "item": "mutagen_chiropteran_ball", "prob": 10 },
++      { "item": "mutagen_slime_ball", "prob": 10 },
++      { "item": "mutagen_spider_ball", "prob": 10 },
++      { "item": "mutagen_batrachian_ball", "prob": 10 },
++      { "item": "mutagen_interstice_ball", "prob": 10 },
++      { "item": "mutagen_snail_ball", "prob": 10 },
++      { "item": "mutagen_troglobite_ball", "prob": 10 },
++      { "item": "mutagen_ursine_ball", "prob": 10 },
++      { "item": "mutagen_mouse_ball", "prob": 10 },
++      { "item": "mutagen_rabbit_ball", "prob": 10 },
++      { "item": "mutagen_crustacean_ball", "prob": 10 },
++
++      { "item": "purifier_ball", "prob": 40 },
++      { "item": "iv_purifier_ball", "prob": 20 },
++      { "item": "mutagen_chelator_ball", "prob": 40 },
++
++      { "item": "purifier_smart_shot", "prob": 5 }
      ]
    }
 -]
@@ -3979,10 +4051,10 @@ index fccd89aa02a2..7a04a43c28f1 100644
 \ No newline at end of file
 +]
 diff --git a/Resource Crops/items/summoner.json b/Resource Crops/items/summoner.json
-index ce70e9badaf0..60ee6d3cdc83 100644
+index ce70e9badaf0..35c92bfefd6b 100644
 --- a/Resource Crops/items/summoner.json	
 +++ b/Resource Crops/items/summoner.json	
-@@ -1,1046 +1,1801 @@
+@@ -1,1046 +1,1822 @@
  [
    {
 -    "id": "rc_spawn_moneyfungus",
@@ -6488,6 +6560,27 @@ index ce70e9badaf0..60ee6d3cdc83 100644
 +          ]
 +        }
 +      ]
++    }
++  },
++  {
++    "id": "rc_spawn_mutagen_fungus",
++    "copy-from": "rc_spawn_abstractfungus",
++    "type": "ITEM",
++    "subtypes": [ "TOOL" ],
++    "name": "summon mutagen fungus",
++    "description": "Some kind of puffball. Throw it on the ground to summon a fungus with mutagen in its body.",
++    "tick_action": {
++      "type": "effect_on_conditions",
++      "consume": true,
++      "effect_on_conditions": [
++        {
++          "id": "EOC_rc_spawn_mutagen_fungus",
++          "effect": [
++            { "npc_location_variable": { "context_val": "loc" } },
++            { "map_spawn_item": "rc_drop_mutagen", "loc": { "context_val": "loc" }, "use_item_group": true }
++          ]
++        }
++      ]
      }
    }
 -]
@@ -6578,10 +6671,10 @@ index 000000000000..b9687deb1b46
 +]
 diff --git a/Resource Crops/mod_interactions/Cata++/fungusdrops.json b/Resource Crops/mod_interactions/Cata++/fungusdrops.json
 new file mode 100644
-index 000000000000..bffb19da409c
+index 000000000000..3deec7672e94
 --- /dev/null
 +++ b/Resource Crops/mod_interactions/Cata++/fungusdrops.json	
-@@ -0,0 +1,41 @@
+@@ -0,0 +1,52 @@
 +[
 +  {
 +    "type": "item_group",
@@ -6621,14 +6714,64 @@ index 000000000000..bffb19da409c
 +        { "item": "generator_electric_super", "prob": 4 }
 +      ]
 +    }
++  },
++  {
++    "type": "item_group",
++    "subtype": "distribution",
++    "id": "rc_drop_mutagen",
++    "copy-from": "rc_drop_mutagen",
++    "extend": {
++      "items": [
++        { "item": "iv_mutagen_super_soldier_ball", "prob": 5 }
++      ]
++    }
++  }
++]
+diff --git a/Resource Crops/mod_interactions/Cata++/mutagen.json b/Resource Crops/mod_interactions/Cata++/mutagen.json
+new file mode 100644
+index 000000000000..397a2655d9e0
+--- /dev/null
++++ b/Resource Crops/mod_interactions/Cata++/mutagen.json	
+@@ -0,0 +1,33 @@
++[
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "iv_mutagen_super_soldier_ball",
++    "copy-from": "abstract_iv_mutagen_ball",
++    "name": { "str": "nano-mutagenic serum ball" }
++  },
++  {
++    "result": "iv_mutagen_super_soldier_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_super_soldier", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "iv_mutagen_super_soldier",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_super_soldier_ball", 1 ] ] ]
 +  }
 +]
 diff --git a/Resource Crops/mod_interactions/DinoMod/fungusdrops.json b/Resource Crops/mod_interactions/DinoMod/fungusdrops.json
 new file mode 100644
-index 000000000000..889f99aea02c
+index 000000000000..56fa532d8d0a
 --- /dev/null
 +++ b/Resource Crops/mod_interactions/DinoMod/fungusdrops.json	
-@@ -0,0 +1,41 @@
+@@ -0,0 +1,57 @@
 +[
 +  {
 +    "type": "item_group",
@@ -6668,6 +6811,216 @@ index 000000000000..889f99aea02c
 +        { "item": "stomach_sauropod", "prob": 20, "count": [ 1, 2 ] }
 +      ]
 +    }
++  },
++  {
++    "type": "item_group",
++    "subtype": "distribution",
++    "id": "rc_drop_mutagen",
++    "copy-from": "rc_drop_mutagen",
++    "extend": {
++      "items": [
++        { "item": "iv_mutagen_tyrant_ball", "prob": 5 },
++        { "item": "iv_mutagen_stego_ball", "prob": 5 },
++        { "item": "iv_mutagen_horns_ball", "prob": 5 },
++        { "item": "mutagen_tyrant_ball", "prob": 10 },
++        { "item": "mutagen_stego_ball", "prob": 10 },
++        { "item": "mutagen_horns_ball", "prob": 10 }
++      ]
++    }
++  }
++]
+diff --git a/Resource Crops/mod_interactions/DinoMod/mutagen.json b/Resource Crops/mod_interactions/DinoMod/mutagen.json
+new file mode 100644
+index 000000000000..a5478e8ce262
+--- /dev/null
++++ b/Resource Crops/mod_interactions/DinoMod/mutagen.json	
+@@ -0,0 +1,188 @@
++[
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "iv_mutagen_tyrant_ball",
++    "copy-from": "abstract_iv_mutagen_ball",
++    "name": { "str": "tyrant mutagenic primer ball" }
++  },
++  {
++    "result": "iv_mutagen_tyrant_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_tyrant", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "iv_mutagen_tyrant",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_tyrant_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "iv_mutagen_stego_ball",
++    "copy-from": "abstract_iv_mutagen_ball",
++    "name": { "str": "stego mutagenic primer ball" }
++  },
++  {
++    "result": "iv_mutagen_stego_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_stego", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "iv_mutagen_stego",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_stego_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "iv_mutagen_horns_ball",
++    "copy-from": "abstract_iv_mutagen_ball",
++    "name": { "str": "horns mutagenic primer ball" }
++  },
++  {
++    "result": "iv_mutagen_horns_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_horns", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "iv_mutagen_horns",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_horns_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_tyrant_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "tyrant mutagen ball" }
++  },
++  {
++    "result": "mutagen_tyrant_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_tyrant", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_tyrant",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_tyrant_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_stego_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "stego mutagen ball" }
++  },
++  {
++    "result": "mutagen_stego_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_stego", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_stego",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_stego_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_horns_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "horns mutagen ball" }
++  },
++  {
++    "result": "mutagen_horns_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_horns", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_horns",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_horns_ball", 1 ] ] ]
 +  }
 +]
 diff --git a/Resource Crops/mod_interactions/Tankmod_Revived/fungusdrops.json b/Resource Crops/mod_interactions/Tankmod_Revived/fungusdrops.json
@@ -6692,10 +7045,10 @@ index 000000000000..d902ad16b1f1
 +]
 diff --git a/Resource Crops/mod_interactions/aftershock_exoplanet/itemgroups.json b/Resource Crops/mod_interactions/aftershock_exoplanet/itemgroups.json
 new file mode 100644
-index 000000000000..e116e9036dbf
+index 000000000000..f48543cd6e6e
 --- /dev/null
 +++ b/Resource Crops/mod_interactions/aftershock_exoplanet/itemgroups.json	
-@@ -0,0 +1,18 @@
+@@ -0,0 +1,32 @@
 +[
 +  {
 +    "type": "item_group",
@@ -6712,6 +7065,152 @@ index 000000000000..e116e9036dbf
 +        { "item": "pineapple", "prob": 10 }
 +      ]
 +    }
++  },
++  {
++    "type": "item_group",
++    "subtype": "distribution",
++    "id": "rc_drop_mutagen",
++    "copy-from": "rc_drop_mutagen",
++    "extend": {
++      "items": [
++        { "item": "iv_mutagen_migo_ball", "prob": 5 },
++        { "item": "iv_mutagen_mastodon_ball", "prob": 5 },
++        { "item": "mutagen_migo_ball", "prob": 10 },
++        { "item": "mutagen_mastodon_ball", "prob": 10 }
++      ]
++    }
++  }
++]
+diff --git a/Resource Crops/mod_interactions/aftershock_exoplanet/mutagen.json b/Resource Crops/mod_interactions/aftershock_exoplanet/mutagen.json
+new file mode 100644
+index 000000000000..c6103c336441
+--- /dev/null
++++ b/Resource Crops/mod_interactions/aftershock_exoplanet/mutagen.json	
+@@ -0,0 +1,126 @@
++[
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "iv_mutagen_migo_ball",
++    "copy-from": "abstract_iv_mutagen_ball",
++    "name": { "str": "mi-go mutagenic primer ball" }
++  },
++  {
++    "result": "iv_mutagen_migo_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_migo", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "iv_mutagen_migo",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_migo_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "iv_mutagen_mastodon_ball",
++    "copy-from": "abstract_iv_mutagen_ball",
++    "name": { "str": "mastodon mutagenic primer ball" }
++  },
++  {
++    "result": "iv_mutagen_mastodon_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_mastodon", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "iv_mutagen_mastodon",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_mastodon_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_migo_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "mi-go mutagen ball" }
++  },
++  {
++    "result": "mutagen_migo_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_migo", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_migo",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_migo_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_mastodon_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "mastodon mutagen ball" }
++  },
++  {
++    "result": "mutagen_mastodon_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_mastodon", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_mastodon",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_mastodon_ball", 1 ] ] ]
 +  }
 +]
 diff --git a/Resource Crops/mod_interactions/arcana-technoclysm/fungusdrops.json b/Resource Crops/mod_interactions/arcana-technoclysm/fungusdrops.json
@@ -6826,10 +7325,10 @@ index 000000000000..1c7d799f580a
 +]
 diff --git a/Resource Crops/mod_interactions/magiclysm/fungusdrops.json b/Resource Crops/mod_interactions/magiclysm/fungusdrops.json
 new file mode 100644
-index 000000000000..e16292441325
+index 000000000000..23485b572826
 --- /dev/null
 +++ b/Resource Crops/mod_interactions/magiclysm/fungusdrops.json	
-@@ -0,0 +1,70 @@
+@@ -0,0 +1,84 @@
 +[
 +  {
 +    "type": "item_group",
@@ -6898,6 +7397,20 @@ index 000000000000..e16292441325
 +        { "item": "veggy", "prob": 800, "count": [ 3, 4 ] }
 +      ]
 +    }
++  },
++  {
++    "type": "item_group",
++    "subtype": "distribution",
++    "id": "rc_drop_mutagen",
++    "copy-from": "rc_drop_mutagen",
++    "extend": {
++      "items": [
++        { "item": "manatouched_serum_ball", "prob": 5 },
++        { "item": "iv_black_dragon_ball", "prob": 5 },
++        { "item": "manatouched_mutagen_ball", "prob": 10 },
++        { "item": "mutagen_black_dragon_ball", "prob": 10 }
++      ]
++    }
 +  }
 +]
 diff --git a/Resource Crops/mod_interactions/magiclysm/items.json b/Resource Crops/mod_interactions/magiclysm/items.json
@@ -6913,6 +7426,138 @@ index 000000000000..c646be6f327f
 +    "id": "dragon_blood_ball",
 +    "copy-from": "abstract_blood_ball",
 +    "name": { "str": "dragon blood ball" }
++  }
++]
+diff --git a/Resource Crops/mod_interactions/magiclysm/mutagen.json b/Resource Crops/mod_interactions/magiclysm/mutagen.json
+new file mode 100644
+index 000000000000..355a10c0d803
+--- /dev/null
++++ b/Resource Crops/mod_interactions/magiclysm/mutagen.json	
+@@ -0,0 +1,126 @@
++[
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "manatouched_serum_ball",
++    "copy-from": "abstract_iv_mutagen_ball",
++    "name": { "str": "concentrated mana mutagenic primer ball" }
++  },
++  {
++    "result": "manatouched_serum_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "manatouched_serum", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "manatouched_serum",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "manatouched_serum_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "manatouched_mutagen_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "mana mutagen ball" }
++  },
++  {
++    "result": "manatouched_mutagen_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "manatouched_mutagen", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "manatouched_mutagen",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "manatouched_mutagen_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "iv_black_dragon_ball",
++    "copy-from": "abstract_iv_mutagen_ball",
++    "name": { "str": "black dragon mutagenic primer ball" }
++  },
++  {
++    "result": "iv_black_dragon_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "iv_black_dragon", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "iv_black_dragon",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "iv_black_dragon_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_black_dragon_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "black dragon mutagen ball" }
++  },
++  {
++    "result": "mutagen_black_dragon_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_black_dragon", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_black_dragon",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_black_dragon_ball", 1 ] ] ]
 +  }
 +]
 diff --git a/Resource Crops/mod_interactions/magiclysm/uncraft.json b/Resource Crops/mod_interactions/magiclysm/uncraft.json
@@ -7235,10 +7880,10 @@ index 000000000000..1208209dcfcf
 +]
 diff --git a/Resource Crops/mod_interactions/xedra_evolved/fungusdrops.json b/Resource Crops/mod_interactions/xedra_evolved/fungusdrops.json
 new file mode 100644
-index 000000000000..891e4c8f370f
+index 000000000000..b95dba1512bc
 --- /dev/null
 +++ b/Resource Crops/mod_interactions/xedra_evolved/fungusdrops.json	
-@@ -0,0 +1,69 @@
+@@ -0,0 +1,85 @@
 +[
 +  {
 +    "type": "item_group",
@@ -7306,6 +7951,22 @@ index 000000000000..891e4c8f370f
 +        { "item": "veggy", "prob": 680, "count": [ 3, 4 ] }
 +      ]
 +    }
++  },
++  {
++    "type": "item_group",
++    "subtype": "distribution",
++    "id": "rc_drop_mutagen",
++    "copy-from": "rc_drop_mutagen",
++    "extend": {
++      "items": [
++        { "item": "mutagen_earthkin_ball", "prob": 2 },
++        { "item": "mutagen_plantkin_ball", "prob": 2 },
++        { "item": "mutagen_waterkin_ball", "prob": 2 },
++        { "item": "mutagen_flamekin_ball", "prob": 2 },
++        { "item": "mutagen_dollkin_ball", "prob": 2 },
++        { "item": "mutagen_airkin_ball", "prob": 2 }
++      ]
++    }
 +  }
 +]
 diff --git a/Resource Crops/mod_interactions/xedra_evolved/items.json b/Resource Crops/mod_interactions/xedra_evolved/items.json
@@ -7335,6 +7996,200 @@ index 000000000000..4de3e6003e98
 +    "id": "vampire_blood_ball_rc",
 +    "copy-from": "abstract_blood_ball",
 +    "name": { "str": "vampire blood ball" }
++  }
++]
+diff --git a/Resource Crops/mod_interactions/xedra_evolved/mutagen.json b/Resource Crops/mod_interactions/xedra_evolved/mutagen.json
+new file mode 100644
+index 000000000000..b812e9959e67
+--- /dev/null
++++ b/Resource Crops/mod_interactions/xedra_evolved/mutagen.json	
+@@ -0,0 +1,188 @@
++[
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_earthkin_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "earthkin mutagen ball" }
++  },
++  {
++    "result": "mutagen_earthkin_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_earthkin", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_earthkin",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_earthkin_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_plantkin_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "plantkin mutagen ball" }
++  },
++  {
++    "result": "mutagen_plantkin_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_plantkin", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_plantkin",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_plantkin_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_waterkin_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "waterkin mutagen ball" }
++  },
++  {
++    "result": "mutagen_waterkin_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_waterkin", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_waterkin",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_waterkin_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_flamekin_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "flamekin mutagen ball" }
++  },
++  {
++    "result": "mutagen_flamekin_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_flamekin", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_flamekin",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_flamekin_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_dollkin_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "dollkin mutagen ball" }
++  },
++  {
++    "result": "mutagen_dollkin_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_dollkin", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_dollkin",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_dollkin_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_airkin_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "airkin mutagen ball" }
++  },
++  {
++    "result": "mutagen_airkin_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_airkin", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_airkin",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_airkin_ball", 1 ] ] ]
 +  }
 +]
 diff --git a/Resource Crops/mod_interactions/xedra_evolved/uncraft.json b/Resource Crops/mod_interactions/xedra_evolved/uncraft.json
@@ -7894,6 +8749,1835 @@ index 80c1f283148a..000000000000
 -	}
 -]
 \ No newline at end of file
+diff --git a/Resource Crops/mutagen.json b/Resource Crops/mutagen.json
+new file mode 100644
+index 000000000000..2281eaaa1d94
+--- /dev/null
++++ b/Resource Crops/mutagen.json	
+@@ -0,0 +1,1823 @@
++[
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "abstract_mutagen_ball",
++    "copy-from": "abstract_liquid_ball",
++    "name": { "str": "mutagen ball" },
++    "weight": "250 g",
++    "color": "green",
++    "description": "A hard ball of congealed mutagen with a thin membrane."
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "abstract_iv_mutagen_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "mutagen ball" },
++    "weight": "10 g",
++    "volume": "10 ml",
++    "description": "A hard ball of congealed mutagen with a thin membrane."
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "iv_mutagen_ball",
++    "copy-from": "abstract_iv_mutagen_ball",
++    "name": { "str": "mutagenic catalyst ball" }
++  },
++  {
++    "result": "iv_mutagen_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "iv_mutagen",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "iv_mutagen_alpha_ball",
++    "copy-from": "abstract_iv_mutagen_ball",
++    "name": { "str": "alpha mutagenic primer ball" }
++  },
++  {
++    "result": "iv_mutagen_alpha_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_alpha", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "iv_mutagen_alpha",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_alpha_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "iv_mutagen_beast_ball",
++    "copy-from": "abstract_iv_mutagen_ball",
++    "name": { "str": "beast mutagenic primer ball" }
++  },
++  {
++    "result": "iv_mutagen_beast_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_beast", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "iv_mutagen_beast",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_beast_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "iv_mutagen_bird_ball",
++    "copy-from": "abstract_iv_mutagen_ball",
++    "name": { "str": "bird mutagenic primer ball" }
++  },
++  {
++    "result": "iv_mutagen_bird_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_bird", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "iv_mutagen_bird",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_bird_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "iv_mutagen_cattle_ball",
++    "copy-from": "abstract_iv_mutagen_ball",
++    "name": { "str": "cattle mutagenic primer ball" }
++  },
++  {
++    "result": "iv_mutagen_cattle_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_cattle", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "iv_mutagen_cattle",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_cattle_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "iv_mutagen_cephalopod_ball",
++    "copy-from": "abstract_iv_mutagen_ball",
++    "name": { "str": "cephalopod mutagenic primer ball" }
++  },
++  {
++    "result": "iv_mutagen_cephalopod_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_cephalopod", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "iv_mutagen_cephalopod",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_cephalopod_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "iv_mutagen_chimera_ball",
++    "copy-from": "abstract_iv_mutagen_ball",
++    "name": { "str": "chimera mutagenic primer ball" }
++  },
++  {
++    "result": "iv_mutagen_chimera_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_chimera", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "iv_mutagen_chimera",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_chimera_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "iv_mutagen_elfa_ball",
++    "copy-from": "abstract_iv_mutagen_ball",
++    "name": { "str": "elfa mutagenic primer ball" }
++  },
++  {
++    "result": "iv_mutagen_elfa_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_elfa", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "iv_mutagen_elfa",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_elfa_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "iv_mutagen_feline_ball",
++    "copy-from": "abstract_iv_mutagen_ball",
++    "name": { "str": "feline mutagenic primer ball" }
++  },
++  {
++    "result": "iv_mutagen_feline_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_feline", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "iv_mutagen_feline",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_feline_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "iv_mutagen_fish_ball",
++    "copy-from": "abstract_iv_mutagen_ball",
++    "name": { "str": "fish mutagenic primer ball" }
++  },
++  {
++    "result": "iv_mutagen_fish_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_fish", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "iv_mutagen_fish",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_fish_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "iv_mutagen_insect_ball",
++    "copy-from": "abstract_iv_mutagen_ball",
++    "name": { "str": "insect mutagenic primer ball" }
++  },
++  {
++    "result": "iv_mutagen_insect_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_insect", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "iv_mutagen_insect",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_insect_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "iv_mutagen_lizard_ball",
++    "copy-from": "abstract_iv_mutagen_ball",
++    "name": { "str": "lizard mutagenic primer ball" }
++  },
++  {
++    "result": "iv_mutagen_lizard_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_lizard", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "iv_mutagen_lizard",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_lizard_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "iv_mutagen_lupine_ball",
++    "copy-from": "abstract_iv_mutagen_ball",
++    "name": { "str": "lupine mutagenic primer ball" }
++  },
++  {
++    "result": "iv_mutagen_lupine_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_lupine", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "iv_mutagen_lupine",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_lupine_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "iv_mutagen_medical_ball",
++    "copy-from": "abstract_iv_mutagen_ball",
++    "name": { "str": "medical mutagenic primer ball" }
++  },
++  {
++    "result": "iv_mutagen_medical_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_medical", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "iv_mutagen_medical",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_medical_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "iv_mutagen_plant_ball",
++    "copy-from": "abstract_iv_mutagen_ball",
++    "name": { "str": "plant mutagenic primer ball" }
++  },
++  {
++    "result": "iv_mutagen_plant_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_plant", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "iv_mutagen_plant",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_plant_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "iv_mutagen_raptor_ball",
++    "copy-from": "abstract_iv_mutagen_ball",
++    "name": { "str": "raptor mutagenic primer ball" }
++  },
++  {
++    "result": "iv_mutagen_raptor_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_raptor", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "iv_mutagen_raptor",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_raptor_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "iv_mutagen_rat_ball",
++    "copy-from": "abstract_iv_mutagen_ball",
++    "name": { "str": "rat mutagenic primer ball" }
++  },
++  {
++    "result": "iv_mutagen_rat_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_rat", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "iv_mutagen_rat",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_rat_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "iv_mutagen_chiropteran_ball",
++    "copy-from": "abstract_iv_mutagen_ball",
++    "name": { "str": "chiropteran mutagenic primer ball" }
++  },
++  {
++    "result": "iv_mutagen_chiropteran_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_chiropteran", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "iv_mutagen_chiropteran",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_chiropteran_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "iv_mutagen_slime_ball",
++    "copy-from": "abstract_iv_mutagen_ball",
++    "name": { "str": "slime mutagenic primer ball" }
++  },
++  {
++    "result": "iv_mutagen_slime_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_slime", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "iv_mutagen_slime",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_slime_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "iv_mutagen_spider_ball",
++    "copy-from": "abstract_iv_mutagen_ball",
++    "name": { "str": "spider mutagenic primer ball" }
++  },
++  {
++    "result": "iv_mutagen_spider_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_spider", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "iv_mutagen_spider",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_spider_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "iv_mutagen_snail_ball",
++    "copy-from": "abstract_iv_mutagen_ball",
++    "name": { "str": "snail mutagenic primer ball" }
++  },
++  {
++    "result": "iv_mutagen_snail_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_snail", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "iv_mutagen_snail",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_snail_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "iv_mutagen_batrachian_ball",
++    "copy-from": "abstract_iv_mutagen_ball",
++    "name": { "str": "batrachian mutagenic primer ball" }
++  },
++  {
++    "result": "iv_mutagen_batrachian_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_batrachian", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "iv_mutagen_batrachian",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_batrachian_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "iv_mutagen_troglobite_ball",
++    "copy-from": "abstract_iv_mutagen_ball",
++    "name": { "str": "troglobite mutagenic primer ball" }
++  },
++  {
++    "result": "iv_mutagen_troglobite_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_troglobite", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "iv_mutagen_troglobite",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_troglobite_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "iv_mutagen_ursine_ball",
++    "copy-from": "abstract_iv_mutagen_ball",
++    "name": { "str": "ursine mutagenic primer ball" }
++  },
++  {
++    "result": "iv_mutagen_ursine_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_ursine", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "iv_mutagen_ursine",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_ursine_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "iv_mutagen_mouse_ball",
++    "copy-from": "abstract_iv_mutagen_ball",
++    "name": { "str": "mouse mutagenic primer ball" }
++  },
++  {
++    "result": "iv_mutagen_mouse_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_mouse", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "iv_mutagen_mouse",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_mouse_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "iv_mutagen_rabbit_ball",
++    "copy-from": "abstract_iv_mutagen_ball",
++    "name": { "str": "rabbit mutagenic primer ball" }
++  },
++  {
++    "result": "iv_mutagen_rabbit_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_rabbit", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "iv_mutagen_rabbit",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_rabbit_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "iv_mutagen_crustacean_ball",
++    "copy-from": "abstract_iv_mutagen_ball",
++    "name": { "str": "crustacean mutagenic primer ball" }
++  },
++  {
++    "result": "iv_mutagen_crustacean_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_crustacean", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "iv_mutagen_crustacean",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "iv_mutagen_crustacean_ball", 1 ] ] ]
++  },
++
++
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "mutagenic slurry ball" }
++  },
++  {
++    "result": "mutagen_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_alpha_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "alpha mutagen ball" }
++  },
++  {
++    "result": "mutagen_alpha_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_alpha", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_alpha",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_alpha_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_beast_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "beast mutagen ball" }
++  },
++  {
++    "result": "mutagen_beast_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_beast", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_beast",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_beast_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_bird_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "bird mutagen ball" }
++  },
++  {
++    "result": "mutagen_bird_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_bird", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_bird",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_bird_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_cattle_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "cattle mutagen ball" }
++  },
++  {
++    "result": "mutagen_cattle_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_cattle", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_cattle",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_cattle_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_cephalopod_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "cephalopod mutagen ball" }
++  },
++  {
++    "result": "mutagen_cephalopod_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_cephalopod", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_cephalopod",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_cephalopod_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_chimera_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "chimera mutagen ball" }
++  },
++  {
++    "result": "mutagen_chimera_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_chimera", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_chimera",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_chimera_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_elfa_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "elfa mutagen ball" }
++  },
++  {
++    "result": "mutagen_elfa_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_elfa", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_elfa",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_elfa_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_feline_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "feline mutagen ball" }
++  },
++  {
++    "result": "mutagen_feline_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_feline", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_feline",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_feline_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_fish_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "fish mutagen ball" }
++  },
++  {
++    "result": "mutagen_fish_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_fish", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_fish",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_fish_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_insect_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "insect mutagen ball" }
++  },
++  {
++    "result": "mutagen_insect_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_insect", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_insect",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_insect_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_lizard_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "lizard mutagen ball" }
++  },
++  {
++    "result": "mutagen_lizard_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_lizard", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_lizard",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_lizard_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_lupine_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "lupine mutagen ball" }
++  },
++  {
++    "result": "mutagen_lupine_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_lupine", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_lupine",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_lupine_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_medical_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "medical mutagen ball" }
++  },
++  {
++    "result": "mutagen_medical_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_medical", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_medical",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_medical_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_plant_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "plant mutagen ball" }
++  },
++  {
++    "result": "mutagen_plant_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_plant", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_plant",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_plant_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_raptor_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "raptor mutagen ball" }
++  },
++  {
++    "result": "mutagen_raptor_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_raptor", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_raptor",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_raptor_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_rat_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "rat mutagen ball" }
++  },
++  {
++    "result": "mutagen_rat_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_rat", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_rat",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_rat_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_chiropteran_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "chiropteran mutagen ball" }
++  },
++  {
++    "result": "mutagen_chiropteran_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_chiropteran", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_chiropteran",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_chiropteran_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_slime_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "slime mutagen ball" }
++  },
++  {
++    "result": "mutagen_slime_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_slime", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_slime",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_slime_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_spider_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "spider mutagen ball" }
++  },
++  {
++    "result": "mutagen_spider_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_spider", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_spider",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_spider_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_batrachian_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "batrachian mutagen ball" }
++  },
++  {
++    "result": "mutagen_batrachian_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_batrachian", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_batrachian",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_batrachian_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_interstice_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "interstice mutagen ball" }
++  },
++  {
++    "result": "mutagen_interstice_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_interstice", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_interstice",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_interstice_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_snail_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "snail mutagen ball" }
++  },
++  {
++    "result": "mutagen_snail_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_snail", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_snail",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_snail_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_troglobite_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "troglobite mutagen ball" }
++  },
++  {
++    "result": "mutagen_troglobite_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_troglobite", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_troglobite",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_troglobite_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_ursine_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "ursine mutagen ball" }
++  },
++  {
++    "result": "mutagen_ursine_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_ursine", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_ursine",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_ursine_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_mouse_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "mouse mutagen ball" }
++  },
++  {
++    "result": "mutagen_mouse_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_mouse", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_mouse",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_mouse_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_rabbit_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "rabbit mutagen ball" }
++  },
++  {
++    "result": "mutagen_rabbit_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_rabbit", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_rabbit",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_rabbit_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_crustacean_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "crustacean mutagen ball" }
++  },
++  {
++    "result": "mutagen_crustacean_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_crustacean", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_crustacean",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_crustacean_ball", 1 ] ] ]
++  },
++
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "purifier_ball",
++    "copy-from": "abstract_mutagen_ball",
++    "name": { "str": "purifier ball" }
++  },
++  {
++    "result": "purifier_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "purifier", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "purifier",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "purifier_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "iv_purifier_ball",
++    "copy-from": "abstract_iv_mutagen_ball",
++    "name": { "str": "purifier primer ball" }
++  },
++  {
++    "result": "iv_purifier_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "iv_purifier", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "iv_purifier",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "iv_purifier_ball", 1 ] ] ]
++  },
++  {
++    "type": "ITEM",
++    "subtypes": [ "COMESTIBLE" ],
++    "id": "mutagen_chelator_ball",
++    "copy-from": "abstract_iv_mutagen_ball",
++    "name": { "str": "mutagen chelator ball" }
++  },
++  {
++    "result": "mutagen_chelator_ball",
++    "type": "uncraft",
++    "activity_level": "LIGHT_EXERCISE",
++    "time": "10 s",
++    "qualities": [ { "id": "HAMMER", "level": 1 } ],
++    "components": [ [ [ "mutagen_chelator", 1 ] ] ]
++  },
++  {
++    "type": "recipe",
++    "activity_level": "LIGHT_EXERCISE",
++    "result": "mutagen_chelator",
++    "id_suffix": "from_plant_bundle",
++    "name": "%s from ball",
++    "category": "CC_OTHER",
++    "subcategory": "CSC_OTHER_MATERIALS",
++    "skill_used": "fabrication",
++    "difficulty": 0,
++    "time": "10 s",
++    "charges": 1,
++    "autolearn": true,
++    "qualities": [ { "id": "CUT", "level": 1 } ],
++    "components": [ [ [ "mutagen_chelator_ball", 1 ] ] ]
++  }
++]
 diff --git a/Resource Crops/obsolete.json b/Resource Crops/obsolete.json
 deleted file mode 100644
 index d2e40675584b..000000000000
@@ -10124,7 +12808,7 @@ index 056d35917941..0ab999fc9a2d 100644
 \ No newline at end of file
 +]
 diff --git a/Resource Crops/recipes/lootbox recipes.json b/Resource Crops/recipes/lootbox recipes.json
-index fa98ccf57c19..8014a2179b35 100644
+index fa98ccf57c19..1c398eea56cb 100644
 --- a/Resource Crops/recipes/lootbox recipes.json	
 +++ b/Resource Crops/recipes/lootbox recipes.json	
 @@ -2,10 +2,11 @@
@@ -10155,7 +12839,7 @@ index fa98ccf57c19..8014a2179b35 100644
      "book_learn": {
        "rc_textbook_infseeds": {
          "skill_level": 5,
-@@ -48,5 +50,441 @@
+@@ -48,5 +50,464 @@
          [ "paper", 100 ]
        ]
      ]
@@ -10593,6 +13277,29 @@ index fa98ccf57c19..8014a2179b35 100644
 +    "components": [
 +      [
 +        [ "rc_seed_mat", 1]
++      ]
++    ]
++  },
++  {
++    "type": "recipe",
++    "result": "rc_seed_mutagen",
++    "category": "CC_FOOD",
++    "subcategory": "CSC_FOOD_SEEDS",
++    "skill_used": "fabrication",
++    "skills_required": [["cooking", 5], ["fabrication", 5]],
++    "book_learn": {
++      "rc_textbook_infseeds": {
++        "skill_level": 5,
++        "recipe_name": "mutagen seeds"
++      }
++    },
++    "difficulty": 3,
++    "time": "20 m",
++    "activity_level": "NO_EXERCISE",
++    "components": [
++      [
++        [ "rc_seed_mat", 1],
++        [ "mutagen", 10]
 +      ]
 +    ]
    }
@@ -12142,7 +14849,7 @@ index acefc75df0a2..646e0faa84e8 100644
 +]
 diff --git a/Resource Crops/recipes/unbundle.json b/Resource Crops/recipes/unbundle.json
 new file mode 100644
-index 000000000000..4676f7d4da5d
+index 000000000000..f6c040d2d93d
 --- /dev/null
 +++ b/Resource Crops/recipes/unbundle.json	
 @@ -0,0 +1,529 @@
@@ -12167,7 +14874,7 @@ index 000000000000..4676f7d4da5d
 +    "type": "recipe",
 +    "activity_level": "LIGHT_EXERCISE",
 +    "result": "purifier",
-+    "id_suffix": "from_plant_bundle",
++    "id_suffix": "from_plant_bundle_fruit",
 +    "name": "%s from pure fruit",
 +    "category": "CC_OTHER",
 +    "subcategory": "CSC_OTHER_MATERIALS",
@@ -15769,10 +18476,10 @@ index 4b6a9ff1343e..ab0e189574d4 100644
 \ No newline at end of file
 +]
 diff --git a/Resource Crops/seeds/lootbox seeds.json b/Resource Crops/seeds/lootbox seeds.json
-index 83c7aca5e180..2f70bfdac101 100644
+index 83c7aca5e180..8513dab3cc89 100644
 --- a/Resource Crops/seeds/lootbox seeds.json	
 +++ b/Resource Crops/seeds/lootbox seeds.json	
-@@ -2,33 +2,442 @@
+@@ -2,33 +2,463 @@
    {
      "id": "rc_seed_lab_library",
      "copy-from": "seed",
@@ -16228,6 +18935,27 @@ index 83c7aca5e180..2f70bfdac101 100644
 +    "flags": [ "PLANTABLE_SEED", "NUTRIENT_OVERRIDE", "INEDIBLE" ],
 +    "plant_name": "wheel bush",
 +    "fruit": "rc_spawn_wheel_fungus",
++    "byproducts": [ "withered" ],
++    "growth_stages": [
++      { "GROWTH_SEED": "15 days" },
++      { "GROWTH_SEEDLING": "15 days" },
++      { "GROWTH_MATURE": "15 days" },
++      { "GROWTH_HARVEST": "15 days" },
++      { "GROWTH_OVERGROWN": "1 hour" }
++    ]
++  },
++  {
++    "id": "rc_seed_mutagen",
++    "copy-from": "seed",
++    "type": "ITEM",
++    "subtypes": [ "SEED", "COMESTIBLE" ],
++    "name": { "str_sp": "mutagen seeds" },
++    "description": "Infused seeds prepared in such a way that they grow into a bush with mutagen.",
++    "price": "1000 cent",
++    "price_postapoc": "250 cent",
++    "flags": [ "PLANTABLE_SEED", "NUTRIENT_OVERRIDE", "INEDIBLE" ],
++    "plant_name": "mutagen bush",
++    "fruit": "rc_spawn_mutagen_fungus",
 +    "byproducts": [ "withered" ],
 +    "growth_stages": [
 +      { "GROWTH_SEED": "15 days" },

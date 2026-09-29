@@ -141,6 +141,7 @@
         [ "rc_seed_metaltank", 4 ],
         [ "rc_seed_mineral", 4 ],
         [ "rc_seed_mortar", 4 ],
+        [ "rc_seed_mutagen", 4 ],
         [ "rc_seed_nail", 4 ],
         [ "rc_seed_neoprene", 4 ],
         [ "rc_seed_nomex", 4 ],

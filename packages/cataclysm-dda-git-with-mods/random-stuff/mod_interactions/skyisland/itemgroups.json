@@ -1,0 +1,13 @@
+[
+  {
+    "type": "item_group",
+    "subtype": "collection",
+    "id": "prepared_resource_seed",
+    "copy-from": "prepared_resource_seed",
+    "extend": {
+      "entries": [
+        { "item": "rc_seed_warp", "count": 4 }
+      ]
+    }
+  }
+]

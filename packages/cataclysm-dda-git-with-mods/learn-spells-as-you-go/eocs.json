@@ -7,7 +7,7 @@
       "and": [
         { "u_has_trait": "learn_as_you_go_magiclysm" },
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'ANIMIST') ) / max( 1, u_spell_level_max_sum('school': 'ANIMIST') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'ANIMIST') ) / max( 1, u_spell_level_max_sum('school': 'ANIMIST') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -38,7 +38,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 1" ] },
         { "math": [ "u_school_level('ANIMIST') >= 7" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'ANIMIST') ) / max( 1, u_spell_level_max_sum('school': 'ANIMIST') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'ANIMIST') ) / max( 1, u_spell_level_max_sum('school': 'ANIMIST') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -70,7 +70,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 2" ] },
         { "math": [ "u_school_level('ANIMIST') >= 9" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'ANIMIST') ) / max( 1, u_spell_level_max_sum('school': 'ANIMIST') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'ANIMIST') ) / max( 1, u_spell_level_max_sum('school': 'ANIMIST') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -102,7 +102,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 3" ] },
         { "math": [ "u_school_level('ANIMIST') >= 11" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'ANIMIST') ) / max( 1, u_spell_level_max_sum('school': 'ANIMIST') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'ANIMIST') ) / max( 1, u_spell_level_max_sum('school': 'ANIMIST') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -140,7 +140,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 4" ] },
         { "math": [ "u_school_level('ANIMIST') >= 13" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'ANIMIST') ) / max( 1, u_spell_level_max_sum('school': 'ANIMIST') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'ANIMIST') ) / max( 1, u_spell_level_max_sum('school': 'ANIMIST') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -173,7 +173,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 5" ] },
         { "math": [ "u_school_level('ANIMIST') >= 15" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'ANIMIST') ) / max( 1, u_spell_level_max_sum('school': 'ANIMIST') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'ANIMIST') ) / max( 1, u_spell_level_max_sum('school': 'ANIMIST') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -209,7 +209,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 6" ] },
         { "math": [ "u_school_level('ANIMIST') >= 17" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'ANIMIST') ) / max( 1, u_spell_level_max_sum('school': 'ANIMIST') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'ANIMIST') ) / max( 1, u_spell_level_max_sum('school': 'ANIMIST') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -242,7 +242,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 8" ] },
         { "math": [ "u_school_level('ANIMIST') >= 21" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'ANIMIST') ) / max( 1, u_spell_level_max_sum('school': 'ANIMIST') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'ANIMIST') ) / max( 1, u_spell_level_max_sum('school': 'ANIMIST') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -274,7 +274,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 9" ] },
         { "math": [ "u_school_level('ANIMIST') >= 23" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'ANIMIST') ) / max( 1, u_spell_level_max_sum('school': 'ANIMIST') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'ANIMIST') ) / max( 1, u_spell_level_max_sum('school': 'ANIMIST') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -306,7 +306,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 10" ] },
         { "math": [ "u_school_level('ANIMIST') >= 25" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'ANIMIST') ) / max( 1, u_spell_level_max_sum('school': 'ANIMIST') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'ANIMIST') ) / max( 1, u_spell_level_max_sum('school': 'ANIMIST') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -337,7 +337,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 10" ] },
         { "math": [ "u_school_level('ANIMIST') >= 25" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'ANIMIST') ) / max( 1, u_spell_level_max_sum('school': 'ANIMIST') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'ANIMIST') ) / max( 1, u_spell_level_max_sum('school': 'ANIMIST') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -367,7 +367,7 @@
         { "u_has_trait": "learn_as_you_go_magiclysm" },
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 2" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'BIOMANCER') ) / max( 1, u_spell_level_max_sum('school': 'BIOMANCER') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'BIOMANCER') ) / max( 1, u_spell_level_max_sum('school': 'BIOMANCER') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -399,7 +399,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 3" ] },
         { "math": [ "u_school_level('BIOMANCER') >= 11" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'BIOMANCER') ) / max( 1, u_spell_level_max_sum('school': 'BIOMANCER') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'BIOMANCER') ) / max( 1, u_spell_level_max_sum('school': 'BIOMANCER') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -432,7 +432,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 4" ] },
         { "math": [ "u_school_level('BIOMANCER') >= 13" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'BIOMANCER') ) / max( 1, u_spell_level_max_sum('school': 'BIOMANCER') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'BIOMANCER') ) / max( 1, u_spell_level_max_sum('school': 'BIOMANCER') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -471,7 +471,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 5" ] },
         { "math": [ "u_school_level('BIOMANCER') >= 15" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'BIOMANCER') ) / max( 1, u_spell_level_max_sum('school': 'BIOMANCER') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'BIOMANCER') ) / max( 1, u_spell_level_max_sum('school': 'BIOMANCER') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -503,7 +503,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 6" ] },
         { "math": [ "u_school_level('BIOMANCER') >= 17" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'BIOMANCER') ) / max( 1, u_spell_level_max_sum('school': 'BIOMANCER') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'BIOMANCER') ) / max( 1, u_spell_level_max_sum('school': 'BIOMANCER') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -537,7 +537,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 7" ] },
         { "math": [ "u_school_level('BIOMANCER') >= 19" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'BIOMANCER') ) / max( 1, u_spell_level_max_sum('school': 'BIOMANCER') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'BIOMANCER') ) / max( 1, u_spell_level_max_sum('school': 'BIOMANCER') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -568,7 +568,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 8" ] },
         { "math": [ "u_school_level('BIOMANCER') >= 21" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'BIOMANCER') ) / max( 1, u_spell_level_max_sum('school': 'BIOMANCER') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'BIOMANCER') ) / max( 1, u_spell_level_max_sum('school': 'BIOMANCER') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -599,7 +599,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 9" ] },
         { "math": [ "u_school_level('BIOMANCER') >= 23" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'BIOMANCER') ) / max( 1, u_spell_level_max_sum('school': 'BIOMANCER') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'BIOMANCER') ) / max( 1, u_spell_level_max_sum('school': 'BIOMANCER') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -630,7 +630,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 10" ] },
         { "math": [ "u_school_level('BIOMANCER') >= 25" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'BIOMANCER') ) / max( 1, u_spell_level_max_sum('school': 'BIOMANCER') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'BIOMANCER') ) / max( 1, u_spell_level_max_sum('school': 'BIOMANCER') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -662,7 +662,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 10" ] },
         { "math": [ "u_school_level('BIOMANCER') >= 25" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'BIOMANCER') ) / max( 1, u_spell_level_max_sum('school': 'BIOMANCER') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'BIOMANCER') ) / max( 1, u_spell_level_max_sum('school': 'BIOMANCER') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -692,7 +692,7 @@
         { "u_has_trait": "learn_as_you_go_magiclysm" },
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 1" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'DRUID') ) / max( 1, u_spell_level_max_sum('school': 'DRUID') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'DRUID') ) / max( 1, u_spell_level_max_sum('school': 'DRUID') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -724,7 +724,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 2" ] },
         { "math": [ "u_school_level('DRUID') >= 9" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'DRUID') ) / max( 1, u_spell_level_max_sum('school': 'DRUID') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'DRUID') ) / max( 1, u_spell_level_max_sum('school': 'DRUID') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -756,7 +756,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 3" ] },
         { "math": [ "u_school_level('DRUID') >= 11" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'DRUID') ) / max( 1, u_spell_level_max_sum('school': 'DRUID') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'DRUID') ) / max( 1, u_spell_level_max_sum('school': 'DRUID') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -788,7 +788,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 4" ] },
         { "math": [ "u_school_level('DRUID') >= 13" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'DRUID') ) / max( 1, u_spell_level_max_sum('school': 'DRUID') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'DRUID') ) / max( 1, u_spell_level_max_sum('school': 'DRUID') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -829,7 +829,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 5" ] },
         { "math": [ "u_school_level('DRUID') >= 15" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'DRUID') ) / max( 1, u_spell_level_max_sum('school': 'DRUID') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'DRUID') ) / max( 1, u_spell_level_max_sum('school': 'DRUID') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -866,7 +866,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 6" ] },
         { "math": [ "u_school_level('DRUID') >= 17" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'DRUID') ) / max( 1, u_spell_level_max_sum('school': 'DRUID') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'DRUID') ) / max( 1, u_spell_level_max_sum('school': 'DRUID') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -901,7 +901,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 8" ] },
         { "math": [ "u_school_level('DRUID') >= 21" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'DRUID') ) / max( 1, u_spell_level_max_sum('school': 'DRUID') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'DRUID') ) / max( 1, u_spell_level_max_sum('school': 'DRUID') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -934,7 +934,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 9" ] },
         { "math": [ "u_school_level('DRUID') >= 23" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'DRUID') ) / max( 1, u_spell_level_max_sum('school': 'DRUID') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'DRUID') ) / max( 1, u_spell_level_max_sum('school': 'DRUID') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -966,7 +966,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 10" ] },
         { "math": [ "u_school_level('DRUID') >= 25" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'DRUID') ) / max( 1, u_spell_level_max_sum('school': 'DRUID') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'DRUID') ) / max( 1, u_spell_level_max_sum('school': 'DRUID') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -998,7 +998,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 10" ] },
         { "math": [ "u_school_level('DRUID') >= 25" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'DRUID') ) / max( 1, u_spell_level_max_sum('school': 'DRUID') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'DRUID') ) / max( 1, u_spell_level_max_sum('school': 'DRUID') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -1028,7 +1028,7 @@
         { "u_has_trait": "learn_as_you_go_magiclysm" },
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 1" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'EARTHSHAPER') ) / max( 1, u_spell_level_max_sum('school': 'EARTHSHAPER') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'EARTHSHAPER') ) / max( 1, u_spell_level_max_sum('school': 'EARTHSHAPER') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -1059,7 +1059,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 2" ] },
         { "math": [ "u_school_level('EARTHSHAPER') >= 9" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'EARTHSHAPER') ) / max( 1, u_spell_level_max_sum('school': 'EARTHSHAPER') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'EARTHSHAPER') ) / max( 1, u_spell_level_max_sum('school': 'EARTHSHAPER') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -1094,7 +1094,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 3" ] },
         { "math": [ "u_school_level('EARTHSHAPER') >= 11" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'EARTHSHAPER') ) / max( 1, u_spell_level_max_sum('school': 'EARTHSHAPER') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'EARTHSHAPER') ) / max( 1, u_spell_level_max_sum('school': 'EARTHSHAPER') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -1128,7 +1128,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 4" ] },
         { "math": [ "u_school_level('EARTHSHAPER') >= 13" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'EARTHSHAPER') ) / max( 1, u_spell_level_max_sum('school': 'EARTHSHAPER') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'EARTHSHAPER') ) / max( 1, u_spell_level_max_sum('school': 'EARTHSHAPER') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -1166,7 +1166,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 5" ] },
         { "math": [ "u_school_level('EARTHSHAPER') >= 15" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'EARTHSHAPER') ) / max( 1, u_spell_level_max_sum('school': 'EARTHSHAPER') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'EARTHSHAPER') ) / max( 1, u_spell_level_max_sum('school': 'EARTHSHAPER') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -1199,7 +1199,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 6" ] },
         { "math": [ "u_school_level('EARTHSHAPER') >= 17" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'EARTHSHAPER') ) / max( 1, u_spell_level_max_sum('school': 'EARTHSHAPER') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'EARTHSHAPER') ) / max( 1, u_spell_level_max_sum('school': 'EARTHSHAPER') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -1232,7 +1232,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 7" ] },
         { "math": [ "u_school_level('EARTHSHAPER') >= 19" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'EARTHSHAPER') ) / max( 1, u_spell_level_max_sum('school': 'EARTHSHAPER') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'EARTHSHAPER') ) / max( 1, u_spell_level_max_sum('school': 'EARTHSHAPER') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -1264,7 +1264,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 8" ] },
         { "math": [ "u_school_level('EARTHSHAPER') >= 21" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'EARTHSHAPER') ) / max( 1, u_spell_level_max_sum('school': 'EARTHSHAPER') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'EARTHSHAPER') ) / max( 1, u_spell_level_max_sum('school': 'EARTHSHAPER') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -1297,7 +1297,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 9" ] },
         { "math": [ "u_school_level('EARTHSHAPER') >= 23" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'EARTHSHAPER') ) / max( 1, u_spell_level_max_sum('school': 'EARTHSHAPER') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'EARTHSHAPER') ) / max( 1, u_spell_level_max_sum('school': 'EARTHSHAPER') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -1326,7 +1326,7 @@
       "and": [
         { "u_has_trait": "learn_as_you_go_magiclysm" },
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'KELVINIST') ) / max( 1, u_spell_level_max_sum('school': 'KELVINIST') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'KELVINIST') ) / max( 1, u_spell_level_max_sum('school': 'KELVINIST') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -1357,7 +1357,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 1" ] },
         { "math": [ "u_school_level('KELVINIST') >= 7" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'KELVINIST') ) / max( 1, u_spell_level_max_sum('school': 'KELVINIST') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'KELVINIST') ) / max( 1, u_spell_level_max_sum('school': 'KELVINIST') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -1389,7 +1389,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 2" ] },
         { "math": [ "u_school_level('KELVINIST') >= 9" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'KELVINIST') ) / max( 1, u_spell_level_max_sum('school': 'KELVINIST') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'KELVINIST') ) / max( 1, u_spell_level_max_sum('school': 'KELVINIST') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -1423,7 +1423,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 3" ] },
         { "math": [ "u_school_level('KELVINIST') >= 11" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'KELVINIST') ) / max( 1, u_spell_level_max_sum('school': 'KELVINIST') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'KELVINIST') ) / max( 1, u_spell_level_max_sum('school': 'KELVINIST') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -1455,7 +1455,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 4" ] },
         { "math": [ "u_school_level('KELVINIST') >= 13" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'KELVINIST') ) / max( 1, u_spell_level_max_sum('school': 'KELVINIST') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'KELVINIST') ) / max( 1, u_spell_level_max_sum('school': 'KELVINIST') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -1492,7 +1492,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 5" ] },
         { "math": [ "u_school_level('KELVINIST') >= 15" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'KELVINIST') ) / max( 1, u_spell_level_max_sum('school': 'KELVINIST') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'KELVINIST') ) / max( 1, u_spell_level_max_sum('school': 'KELVINIST') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -1525,7 +1525,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 6" ] },
         { "math": [ "u_school_level('KELVINIST') >= 17" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'KELVINIST') ) / max( 1, u_spell_level_max_sum('school': 'KELVINIST') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'KELVINIST') ) / max( 1, u_spell_level_max_sum('school': 'KELVINIST') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -1557,7 +1557,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 7" ] },
         { "math": [ "u_school_level('KELVINIST') >= 19" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'KELVINIST') ) / max( 1, u_spell_level_max_sum('school': 'KELVINIST') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'KELVINIST') ) / max( 1, u_spell_level_max_sum('school': 'KELVINIST') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -1588,7 +1588,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 8" ] },
         { "math": [ "u_school_level('KELVINIST') >= 21" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'KELVINIST') ) / max( 1, u_spell_level_max_sum('school': 'KELVINIST') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'KELVINIST') ) / max( 1, u_spell_level_max_sum('school': 'KELVINIST') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -1620,7 +1620,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 10" ] },
         { "math": [ "u_school_level('KELVINIST') >= 25" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'KELVINIST') ) / max( 1, u_spell_level_max_sum('school': 'KELVINIST') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'KELVINIST') ) / max( 1, u_spell_level_max_sum('school': 'KELVINIST') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -1650,7 +1650,7 @@
         { "u_has_trait": "learn_as_you_go_magiclysm" },
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 1" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'MAGUS') ) / max( 1, u_spell_level_max_sum('school': 'MAGUS') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'MAGUS') ) / max( 1, u_spell_level_max_sum('school': 'MAGUS') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -1682,7 +1682,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 2" ] },
         { "math": [ "u_school_level('MAGUS') >= 9" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'MAGUS') ) / max( 1, u_spell_level_max_sum('school': 'MAGUS') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'MAGUS') ) / max( 1, u_spell_level_max_sum('school': 'MAGUS') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -1717,7 +1717,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 3" ] },
         { "math": [ "u_school_level('MAGUS') >= 11" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'MAGUS') ) / max( 1, u_spell_level_max_sum('school': 'MAGUS') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'MAGUS') ) / max( 1, u_spell_level_max_sum('school': 'MAGUS') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -1749,7 +1749,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 4" ] },
         { "math": [ "u_school_level('MAGUS') >= 13" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'MAGUS') ) / max( 1, u_spell_level_max_sum('school': 'MAGUS') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'MAGUS') ) / max( 1, u_spell_level_max_sum('school': 'MAGUS') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -1781,7 +1781,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 5" ] },
         { "math": [ "u_school_level('MAGUS') >= 15" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'MAGUS') ) / max( 1, u_spell_level_max_sum('school': 'MAGUS') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'MAGUS') ) / max( 1, u_spell_level_max_sum('school': 'MAGUS') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -1818,7 +1818,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 6" ] },
         { "math": [ "u_school_level('MAGUS') >= 17" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'MAGUS') ) / max( 1, u_spell_level_max_sum('school': 'MAGUS') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'MAGUS') ) / max( 1, u_spell_level_max_sum('school': 'MAGUS') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -1850,7 +1850,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 7" ] },
         { "math": [ "u_school_level('MAGUS') >= 19" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'MAGUS') ) / max( 1, u_spell_level_max_sum('school': 'MAGUS') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'MAGUS') ) / max( 1, u_spell_level_max_sum('school': 'MAGUS') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -1881,7 +1881,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 8" ] },
         { "math": [ "u_school_level('MAGUS') >= 21" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'MAGUS') ) / max( 1, u_spell_level_max_sum('school': 'MAGUS') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'MAGUS') ) / max( 1, u_spell_level_max_sum('school': 'MAGUS') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -1916,7 +1916,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 10" ] },
         { "math": [ "u_school_level('MAGUS') >= 25" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'MAGUS') ) / max( 1, u_spell_level_max_sum('school': 'MAGUS') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'MAGUS') ) / max( 1, u_spell_level_max_sum('school': 'MAGUS') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -1947,7 +1947,7 @@
         { "u_has_trait": "learn_as_you_go_magiclysm" },
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 1" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'NONE') ) / max( 1, u_spell_level_max_sum('school': 'NONE') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'NONE') ) / max( 1, u_spell_level_max_sum('school': 'NONE') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -1980,7 +1980,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 2" ] },
         { "math": [ "u_school_level('NONE') >= 9" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'NONE') ) / max( 1, u_spell_level_max_sum('school': 'NONE') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'NONE') ) / max( 1, u_spell_level_max_sum('school': 'NONE') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -2013,7 +2013,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 3" ] },
         { "math": [ "u_school_level('NONE') >= 11" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'NONE') ) / max( 1, u_spell_level_max_sum('school': 'NONE') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'NONE') ) / max( 1, u_spell_level_max_sum('school': 'NONE') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -2048,7 +2048,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 4" ] },
         { "math": [ "u_school_level('NONE') >= 13" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'NONE') ) / max( 1, u_spell_level_max_sum('school': 'NONE') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'NONE') ) / max( 1, u_spell_level_max_sum('school': 'NONE') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -2079,7 +2079,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 5" ] },
         { "math": [ "u_school_level('NONE') >= 15" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'NONE') ) / max( 1, u_spell_level_max_sum('school': 'NONE') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'NONE') ) / max( 1, u_spell_level_max_sum('school': 'NONE') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -2110,7 +2110,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 6" ] },
         { "math": [ "u_school_level('NONE') >= 17" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'NONE') ) / max( 1, u_spell_level_max_sum('school': 'NONE') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'NONE') ) / max( 1, u_spell_level_max_sum('school': 'NONE') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -2145,7 +2145,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 9" ] },
         { "math": [ "u_school_level('NONE') >= 23" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'NONE') ) / max( 1, u_spell_level_max_sum('school': 'NONE') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'NONE') ) / max( 1, u_spell_level_max_sum('school': 'NONE') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -2178,7 +2178,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 10" ] },
         { "math": [ "u_school_level('NONE') >= 25" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'NONE') ) / max( 1, u_spell_level_max_sum('school': 'NONE') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'NONE') ) / max( 1, u_spell_level_max_sum('school': 'NONE') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -2210,7 +2210,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 10" ] },
         { "math": [ "u_school_level('NONE') >= 25" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'NONE') ) / max( 1, u_spell_level_max_sum('school': 'NONE') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'NONE') ) / max( 1, u_spell_level_max_sum('school': 'NONE') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -2239,7 +2239,7 @@
       "and": [
         { "u_has_trait": "learn_as_you_go_magiclysm" },
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'STORMSHAPER') ) / max( 1, u_spell_level_max_sum('school': 'STORMSHAPER') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'STORMSHAPER') ) / max( 1, u_spell_level_max_sum('school': 'STORMSHAPER') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -2271,7 +2271,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 1" ] },
         { "math": [ "u_school_level('STORMSHAPER') >= 7" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'STORMSHAPER') ) / max( 1, u_spell_level_max_sum('school': 'STORMSHAPER') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'STORMSHAPER') ) / max( 1, u_spell_level_max_sum('school': 'STORMSHAPER') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -2305,7 +2305,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 2" ] },
         { "math": [ "u_school_level('STORMSHAPER') >= 9" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'STORMSHAPER') ) / max( 1, u_spell_level_max_sum('school': 'STORMSHAPER') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'STORMSHAPER') ) / max( 1, u_spell_level_max_sum('school': 'STORMSHAPER') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -2337,7 +2337,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 3" ] },
         { "math": [ "u_school_level('STORMSHAPER') >= 11" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'STORMSHAPER') ) / max( 1, u_spell_level_max_sum('school': 'STORMSHAPER') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'STORMSHAPER') ) / max( 1, u_spell_level_max_sum('school': 'STORMSHAPER') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -2371,7 +2371,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 4" ] },
         { "math": [ "u_school_level('STORMSHAPER') >= 13" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'STORMSHAPER') ) / max( 1, u_spell_level_max_sum('school': 'STORMSHAPER') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'STORMSHAPER') ) / max( 1, u_spell_level_max_sum('school': 'STORMSHAPER') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -2406,7 +2406,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 5" ] },
         { "math": [ "u_school_level('STORMSHAPER') >= 15" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'STORMSHAPER') ) / max( 1, u_spell_level_max_sum('school': 'STORMSHAPER') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'STORMSHAPER') ) / max( 1, u_spell_level_max_sum('school': 'STORMSHAPER') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -2439,7 +2439,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 6" ] },
         { "math": [ "u_school_level('STORMSHAPER') >= 17" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'STORMSHAPER') ) / max( 1, u_spell_level_max_sum('school': 'STORMSHAPER') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'STORMSHAPER') ) / max( 1, u_spell_level_max_sum('school': 'STORMSHAPER') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -2474,7 +2474,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 7" ] },
         { "math": [ "u_school_level('STORMSHAPER') >= 19" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'STORMSHAPER') ) / max( 1, u_spell_level_max_sum('school': 'STORMSHAPER') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'STORMSHAPER') ) / max( 1, u_spell_level_max_sum('school': 'STORMSHAPER') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -2506,7 +2506,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 8" ] },
         { "math": [ "u_school_level('STORMSHAPER') >= 21" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'STORMSHAPER') ) / max( 1, u_spell_level_max_sum('school': 'STORMSHAPER') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'STORMSHAPER') ) / max( 1, u_spell_level_max_sum('school': 'STORMSHAPER') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -2537,7 +2537,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 9" ] },
         { "math": [ "u_school_level('STORMSHAPER') >= 23" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'STORMSHAPER') ) / max( 1, u_spell_level_max_sum('school': 'STORMSHAPER') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'STORMSHAPER') ) / max( 1, u_spell_level_max_sum('school': 'STORMSHAPER') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -2567,7 +2567,7 @@
         { "u_has_trait": "learn_as_you_go_magiclysm" },
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 1" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'TECHNOMANCER') ) / max( 1, u_spell_level_max_sum('school': 'TECHNOMANCER') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'TECHNOMANCER') ) / max( 1, u_spell_level_max_sum('school': 'TECHNOMANCER') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -2600,7 +2600,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 2" ] },
         { "math": [ "u_school_level('TECHNOMANCER') >= 9" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'TECHNOMANCER') ) / max( 1, u_spell_level_max_sum('school': 'TECHNOMANCER') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'TECHNOMANCER') ) / max( 1, u_spell_level_max_sum('school': 'TECHNOMANCER') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -2632,7 +2632,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 3" ] },
         { "math": [ "u_school_level('TECHNOMANCER') >= 11" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'TECHNOMANCER') ) / max( 1, u_spell_level_max_sum('school': 'TECHNOMANCER') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'TECHNOMANCER') ) / max( 1, u_spell_level_max_sum('school': 'TECHNOMANCER') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -2664,7 +2664,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 4" ] },
         { "math": [ "u_school_level('TECHNOMANCER') >= 13" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'TECHNOMANCER') ) / max( 1, u_spell_level_max_sum('school': 'TECHNOMANCER') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'TECHNOMANCER') ) / max( 1, u_spell_level_max_sum('school': 'TECHNOMANCER') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -2698,7 +2698,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 5" ] },
         { "math": [ "u_school_level('TECHNOMANCER') >= 15" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'TECHNOMANCER') ) / max( 1, u_spell_level_max_sum('school': 'TECHNOMANCER') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'TECHNOMANCER') ) / max( 1, u_spell_level_max_sum('school': 'TECHNOMANCER') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -2739,7 +2739,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 6" ] },
         { "math": [ "u_school_level('TECHNOMANCER') >= 17" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'TECHNOMANCER') ) / max( 1, u_spell_level_max_sum('school': 'TECHNOMANCER') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'TECHNOMANCER') ) / max( 1, u_spell_level_max_sum('school': 'TECHNOMANCER') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -2774,7 +2774,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 7" ] },
         { "math": [ "u_school_level('TECHNOMANCER') >= 19" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'TECHNOMANCER') ) / max( 1, u_spell_level_max_sum('school': 'TECHNOMANCER') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'TECHNOMANCER') ) / max( 1, u_spell_level_max_sum('school': 'TECHNOMANCER') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -2808,7 +2808,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 8" ] },
         { "math": [ "u_school_level('TECHNOMANCER') >= 21" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'TECHNOMANCER') ) / max( 1, u_spell_level_max_sum('school': 'TECHNOMANCER') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'TECHNOMANCER') ) / max( 1, u_spell_level_max_sum('school': 'TECHNOMANCER') ) >= 0.75" ] }
       ]
     },
     "effect": [
@@ -2839,7 +2839,7 @@
         { "math": [ "u_vitamin('learn_as_you_go_exhaustion') <= 0" ] },
         { "math": [ "u_skill('spellcraft') >= 10" ] },
         { "math": [ "u_school_level('TECHNOMANCER') >= 25" ] },
-        { "math": [ "( 20 + u_spell_level_sum('school': 'TECHNOMANCER') ) / max( 1, u_spell_level_max_sum('school': 'TECHNOMANCER') ) >= 0.8" ] }
+        { "math": [ "( 35 + u_spell_level_sum('school': 'TECHNOMANCER') ) / max( 1, u_spell_level_max_sum('school': 'TECHNOMANCER') ) >= 0.75" ] }
       ]
     },
     "effect": [

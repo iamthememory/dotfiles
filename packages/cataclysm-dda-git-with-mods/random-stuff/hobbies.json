@@ -721,7 +721,62 @@
     "type": "profession",
     "subtype": "hobby",
     "id": "prepared_bio",
-    "name": "Prepared (bionics)",
+    "name": "Prepared (Bionics)",
+    "description": "You were lucky enough to have some equipment.",
+    "points": 8
+  },
+  {
+    "type": "item_group",
+    "subtype": "collection",
+    "id": "prepared_resource_seed",
+    "entries": [
+      { "item": "rc_seed_bodypart", "count": 4 },
+      { "item": "rc_seed_forage", "count": 4 },
+      { "item": "rc_seed_harvest", "count": 4 },
+      { "item": "rc_seed_log", "count": 4 },
+      { "item": "rc_seed_longstout", "count": 4 },
+      { "item": "rc_seed_mineral", "count": 4 },
+      { "item": "rc_seed_mutagen", "count": 2 },
+      { "item": "rc_seed_seeds", "count": 4 },
+      { "item": "rc_seed_water_berry", "count": 4 },
+      { "item": "seed_cotton_boll", "count": 4 }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "hobby_prepared_resource_seed",
+    "effect": [
+      {
+        "u_spawn_item": "prepared_resource_seed",
+        "use_item_group": true
+      }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "hobby_prepared_resource_seed_trigger",
+    "eoc_type": "EVENT",
+    "required_event": "game_start",
+    "effect": [
+      {
+        "if": {
+          "and": [
+            { "u_has_profession": "prepared_resource_seed" },
+            { "math": [ "!has_var(u_hobby_prepared_resource_seed_init)" ] }
+          ]
+        },
+        "then": [
+          { "run_eocs": "hobby_prepared_resource_seed", "time_in_future": 2 },
+          { "math": [ "u_hobby_prepared_resource_seed_init = 1" ] }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "profession",
+    "subtype": "hobby",
+    "id": "prepared_resource_seed",
+    "name": "Prepared (Resource Seeds)",
     "description": "You were lucky enough to have some equipment.",
     "points": 8
   }

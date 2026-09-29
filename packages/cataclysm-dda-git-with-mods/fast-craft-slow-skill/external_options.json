@@ -43,21 +43,21 @@
     "name": "PROFICIENCY_TRAINING_SPEED",
     "//": "Scales experience gained from practicing proficiencies.  0.5 is half as fast as default, 2.0 is twice as fast, 0.0 disables proficiency training except for NPC training.",
     "stype": "float",
-    "value": 0.25
+    "value": 0.5
   },
   {
     "type": "EXTERNAL_OPTION",
     "name": "UNSTABLE_TRAIT_MUTATION_TIME",
     "//": "The average hours between mutations with the unstable trait.",
     "stype": "int",
-    "value": 48
+    "value": 480
   },
   {
     "type": "EXTERNAL_OPTION",
     "name": "CHAOTIC_TRAIT_MUTATION_TIME",
     "//": "The average hours between mutations with the chaotic trait.",
     "stype": "int",
-    "value": 12
+    "value": 120
   },
   {
     "type": "EXTERNAL_OPTION",
@@ -216,7 +216,7 @@
     "name": "CROP_GROWTH_TIME_SCALER",
     "//": "A scaler for how long crops take to grow. 0.5 will make crops take half as much time to grow.",
     "stype": "float",
-    "value": 1.0
+    "value": 0.5
   },
   {
     "type": "EXTERNAL_OPTION",
@@ -363,14 +363,14 @@
     "name": "KILOGRAMS_PER_STRENGTH",
     "//": "The weight in kilograms a character can carry per point of strength.",
     "stype": "int",
-    "value": 5
+    "value": 4
   },
   {
     "type": "EXTERNAL_OPTION",
     "name": "BASE_CARRY_CAPACITY",
     "//": "The weight in kilograms a character can carry regardless of strength.",
     "stype": "int",
-    "value": 10
+    "value": 0
   },
   {
     "type": "EXTERNAL_OPTION",
@@ -398,7 +398,7 @@
     "name": "PLANTS_REGROWTH_ATTEMPTS_PER_SEASON",
     "//": "How many attempts on average should be made to regrow grass per season.",
     "stype": "float",
-    "value": 1.0
+    "value": 4.0
   },
   {
     "type": "EXTERNAL_OPTION",
