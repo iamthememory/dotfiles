@@ -4,6 +4,7 @@
     "copy-from": "chem_ethanol",
     "type": "recipe",
     "autolearn": true,
+    "batch_time_factors": [ 95, 1 ],
     "qualities": [ { "id": "BOIL", "level": 2 }, { "id": "DISTILL", "level": 2 } ],
     "tools": [ [ [ "surface_heat", 30, "LIST" ] ], [ [ "thermometer", -1 ], [ "glass_thermometer", -1 ] ] ],
     "components": [ [ [ "mixed_alcohol_strong", 14 ], [ "mixed_alcohol_weak", 10 ], [ "wash_liquor", 42, "LIST" ] ] ]
@@ -13,6 +14,7 @@
     "copy-from": "methed_alcohol",
     "type": "recipe",
     "autolearn": true,
+    "batch_time_factors": [ 95, 1 ],
     "qualities": [ { "id": "BOIL", "level": 2 }, { "id": "DISTILL", "level": 1 } ],
     "tools": [ [ [ "surface_heat", 60, "LIST" ] ] ],
     "components": [ [ [ "moonshine", 40 ] ] ]

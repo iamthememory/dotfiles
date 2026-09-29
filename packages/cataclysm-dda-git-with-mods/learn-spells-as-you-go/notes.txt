@@ -59,7 +59,7 @@ with open('/tmp/output.json', 'w') as f:
                 print('        { "math": [ "u_skill(\'spellcraft\') >= ', min(10, spelllevel), '" ] },', sep='', file=f)
             if spelllevel > 2 or (spelllevel - 1) in spellclasses[spellclass]:
                 print('        { "math": [ "u_school_level(\'', spellclass, '\') >= ', 5 + 2*min(10, spelllevel), '" ] },', sep='', file=f)
-            print('        { "math": [ "( 20 + u_spell_level_sum(\'school\': \'', spellclass, '\') ) / max( 1, u_spell_level_max_sum(\'school\': \'', spellclass, '\') ) >= 0.9" ] }', sep='', file=f)
+            print('        { "math": [ "( 20 + u_spell_level_sum(\'school\': \'', spellclass, '\') ) / max( 1, u_spell_level_max_sum(\'school\': \'', spellclass, '\') ) >= 0.8" ] }', sep='', file=f)
             print('      ]', file=f)
             print('    },', file=f)
             print('    "effect": [', file=f)

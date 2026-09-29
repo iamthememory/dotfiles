@@ -1,0 +1,73 @@
+[
+  {
+    "result": "yarn",
+    "copy-from": "yarn",
+    "type": "recipe",
+    "charges": 200,
+    "result_mult": 1,
+    "proficiencies": [ { "proficiency": "prof_spinning", "time_multiplier": 6 } ],
+    "qualities": [ { "id": "CUT", "level": 2 } ],
+    "tools": [ [ [ "distaff_spindle", -1 ] ] ],
+    "components": [ [ [ "wool_staple", 1 ] ] ]
+  },
+  {
+    "result": "yarn",
+    "copy-from": "yarn_spinningwheel",
+    "type": "recipe",
+    "charges": 200,
+    "result_mult": 1,
+    "id_suffix": "spinningwheel",
+    "proficiencies": [ { "proficiency": "prof_spinning", "time_multiplier": 6 } ],
+    "qualities": [ { "id": "CUT", "level": 1 } ],
+    "tools": [ [ [ "spinwheelitem", -1 ] ] ],
+    "components": [ [ [ "wool_staple", 1 ] ] ]
+  },
+  {
+    "result": "yarn",
+    "copy-from": "yarn_electric_spinwheel",
+    "charges": 200,
+    "result_mult": 1,
+    "id_suffix": "electric_spinwheel",
+    "type": "recipe",
+    "proficiencies": [ { "proficiency": "prof_spinning", "time_multiplier": 6 } ],
+    "qualities": [ { "id": "CUT", "level": 1 } ],
+    "tools": [ [ [ "electric_spinwheel", 4 ] ] ],
+    "components": [ [ [ "wool_staple", 1 ] ] ]
+  },
+  {
+    "type": "recipe",
+    "result": "felt_patch",
+    "copy-from": "felt_patch",
+    "charges": 60,
+    "result_mult": 1,
+    "autolearn": true,
+    "components": [ [ [ "soap", 1 ] ], [ [ "water_clean", 1 ] ], [ [ "wool_staple", 1 ] ] ]
+  },
+  {
+    "type": "recipe",
+    "result": "sheet_felt",
+    "copy-from": "felt_patch",
+    "batch_time_factors": [ 50, 1 ],
+    "time": "45 m",
+    "charges": 7,
+    "result_mult": 1,
+    "byproducts": [ [ "felt_patch", 4 ] ],
+    "autolearn": true,
+    "components": [ [ [ "soap", 1 ] ], [ [ "water_clean", 1 ] ], [ [ "wool_staple", 1 ] ] ]
+  },
+  {
+    "type": "recipe",
+    "result": "wool_staple",
+    "copy-from": "wool_staple",
+    "tools": [ [ [ "carding_paddles", -1 ] ] ],
+    "components": [ [ [ "felt_patch", 60 ] ] ]
+  },
+  {
+    "result": "scrap_felt",
+    "type": "uncraft",
+    "activity_level": "NO_EXERCISE",
+    "time": "1 m",
+    "qualities": [ { "id": "CUT", "level": 2 } ],
+    "components": [ ]
+  }
+]
