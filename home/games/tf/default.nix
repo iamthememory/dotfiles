@@ -13,7 +13,7 @@
           inherit openssl;
           sslSupport = true;
 
-          configureFlags = "--enable-ssl --enable-python --enable-256colors --enable-atcp --enable-gmcp --enable-option102 --enable-lua --enable-widechar";
+          configureFlags = "--enable-ssl --enable-python --enable-256colors --enable-atcp --enable-gmcp --enable-option102 --enable-lua --enable-widechar --enable-msdp";
 
           patches = [
             ./0001-bold-is-bright.patch

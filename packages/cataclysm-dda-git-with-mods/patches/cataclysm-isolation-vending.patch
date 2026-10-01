@@ -1,29 +1,30 @@
 diff --git a/data/mods/Isolation-Protocol/Map/mapgen/hallway.json b/data/mods/Isolation-Protocol/Map/mapgen/hallway.json
-index 77a5f651ca9f..ccd4e46e7369 100644
+index 612330c24822..28a0a651bd16 100644
 --- a/data/mods/Isolation-Protocol/Map/mapgen/hallway.json
 +++ b/data/mods/Isolation-Protocol/Map/mapgen/hallway.json
-@@ -41,28 +41,29 @@
-         "|#|b  5YYb bb bYY5  b|#|",
+@@ -42,27 +42,28 @@
          "|#|b@@|   ms A   |@@b|#|",
          "|#|||||          |||||#|",
+         "|#|iY PPPPPPPPPPPP Yi|#|",
 -        "|#|iY PPPPPPPPPPPP Yi|#|",
--        "|#|iY PPPPPPPPPPPP Yi|#|",
-+        "|#|iY PPzzzzzzzzPP Yi|#|",
-+        "|#|iY PPzzzzzzzzPP Yi|#|",
-         "|#||| PP ====== PP |||#|",
-         "|#|Y2 PPY=XXXX=YPP |;|#|",
-         "|#|;| PPY=XXXX=YPP 2Y|#|",
-         "|#||| PP ====== PP |||#|",
--        "|#|úY PPPPPPPPPPPP Yú|#|",
--        "|#|úY PPPPPPPPPPPP Yú|#|",
+-        "|#||| PP ====== PP |||#|",
+-        "|#|Y2 PPY=XXXX=YPP |;|#|",
+-        "|#|;| PPY=XXXX=YPP 2Y|#|",
+-        "|#||| PP ====== PP |||#|",
+-        "|#|úY PPPÃãÃÃÃÃPPP Yú|#|",
++        "|#|iY PzzzzzzzzzzP Yi|#|",
++        "|#||| Pz ====== zP |||#|",
++        "|#|Y2 PzY=XXXX=YzP |;|#|",
++        "|#|;| PzY=XXXX=YzP 2Y|#|",
++        "|#||| Pz ====== zP |||#|",
++        "|#|úY PzzÃãÃÃÃÃzzP Yú|#|",
+         "|#|úY PPPPPPPPPPPP Yú|#|",
 -        "|#||||| A   s    |||||#|",
 -        "|#|b@@|    m    A|@@b|#|",
 -        "|#|b  5YYb bb bYY5  b|#|",
 -        "|#|b@@|  b bb b  |@@b|#|",
-+        "|#|úY PPzzzzzzzzPP Yú|#|",
-+        "|#|úY PPzzzzzzzzPP Yú|#|",
-+        "|#|     A   s        |#|",
-+        "|#|        m    A    |#|",
++        "|#|z    A   s       z|#|",
++        "|#|z       m    A   z|#|",
 +        "|#|v   YYb bb bYY   v|#|",
 +        "|#|vv    b bb b    vv|#|",
          "|#|||||55||||||55|||||#|",
@@ -35,7 +36,7 @@ index 77a5f651ca9f..ccd4e46e7369 100644
 -      "terrain": { "5": "t_door_metal_c" },
 +      "terrain": { "5": "t_door_metal_c", "z": "t_dirt_underground" },
 +      "vendingmachines": { "v": { "item_group": "isolation_master_vending_actual", "reinforced": true, "powered": true } },
-       "furniture": { "A": "f_xedra_antenna" },
+       "furniture": { "A": "f_xedra_antenna", "Ã": "f_experimental_crafter", "ã": "f_experimental_crafter_terminal" },
        "item": { "m": { "item": "xedra_microphone", "chance": 90 }, "s": { "item": "xedra_seismograph", "chance": 90 } },
 -      "items": { "ú": { "item": "SUS_evac_shelter_locker_used", "chance": 95 } },
 +      "items": { "ú": { "item": "SUS_evac_shelter_locker", "chance": 95 } },
@@ -54,10 +55,10 @@ index 5ea8a2b89e3e..21c0402c8dc4 100644
 +    "vendingmachines": { "F": { "item_group": "default_vending_machine", "reinforced": true, "powered": true } }
    }
  ]
-diff --git a/data/mods/Isolation-Protocol/item_groups.json b/data/mods/Isolation-Protocol/item_groups.json
+diff --git a/data/mods/Isolation-Protocol/item_groups/item_groups.json b/data/mods/Isolation-Protocol/item_groups/item_groups.json
 index 94dd8d490a0e..519e94628f54 100644
---- a/data/mods/Isolation-Protocol/item_groups.json
-+++ b/data/mods/Isolation-Protocol/item_groups.json
+--- a/data/mods/Isolation-Protocol/item_groups/item_groups.json
++++ b/data/mods/Isolation-Protocol/item_groups/item_groups.json
 @@ -9,5 +9,19 @@
        { "item": "xedra_rubber_mantle", "count": 2, "prob": 15 },
        { "item": "grenade", "count": 2, "prob": 50 }
