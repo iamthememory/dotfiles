@@ -1,8 +1,8 @@
 diff --git a/data/core/external_options.json b/data/core/external_options.json
-index 42cfdd9b02df..2942ebf3dcd9 100644
+index e99b7e03b905..dd74dd0108c6 100644
 --- a/data/core/external_options.json
 +++ b/data/core/external_options.json
-@@ -520,5 +520,313 @@
+@@ -527,5 +527,320 @@
      "//": "The maximum number of overmaps that an intersection can deviate from its gridded position. Cannot be greater than or equal to row / 2 or column / 2, may cause bugs for > row / 4, column / 4.",
      "stype": "int",
      "value": 2
@@ -69,6 +69,13 @@ index 42cfdd9b02df..2942ebf3dcd9 100644
 +    "//": "How to scale crop yields. 2.0 will double crop yields.",
 +    "stype": "float",
 +    "value": 1.0
++  },
++  {
++    "type": "EXTERNAL_OPTION",
++    "name": "DIRT_CHURN_SECONDS",
++    "//": "How long churning dirt for planting should take, in seconds.",
++    "stype": "int",
++    "value": 180
 +  },
 +  {
 +    "type": "EXTERNAL_OPTION",
@@ -343,6 +350,20 @@ index a8213cdc2e69..d2ecf55cf28a 100644
          /** Expected battery life while reading with common ereaders:
                  integrated_ar       - implant                                         = potentially infinite
                  ar_glasses_advanced - max 300 charges from disposable light battery   = 25 hours of reading
+diff --git a/src/activity_item_handling.cpp b/src/activity_item_handling.cpp
+index e9f0b2c57bb1..2df5b15dfa7f 100644
+--- a/src/activity_item_handling.cpp
++++ b/src/activity_item_handling.cpp
+@@ -3814,7 +3814,8 @@ bool multi_farm_activity_actor::multi_activity_do( Character &you,
+     } else if( reason == do_activity_reason::NEEDS_TILLING &&
+                here.has_flag( ter_furn_flag::TFLAG_PLOWABLE, src_loc ) &&
+                you.has_unreserved_quality( qual_DIG, 1 ) && !here.has_furn( src_loc ) ) {
+-        you.assign_activity( churn_activity_actor( 18000, item_location() ) );
++        you.assign_activity( churn_activity_actor(
++                    ::get_option<int>( "DIRT_CHURN_SECONDS" ) * 100, item_location() ) );
+         you.activity.placement = src;
+         return false;
+     } else if( reason == do_activity_reason::NEEDS_PLANTING ) {
 diff --git a/src/butchery.cpp b/src/butchery.cpp
 index 36817b6c8b3a..6e718a3e6987 100644
 --- a/src/butchery.cpp
@@ -676,6 +697,20 @@ index a912d8c10050..bde4467fde9b 100644
  }
  
  units::volume item_pocket::remaining_volume() const
+diff --git a/src/iuse.cpp b/src/iuse.cpp
+index e48ea2f715fc..cf5adbd7237f 100644
+--- a/src/iuse.cpp
++++ b/src/iuse.cpp
+@@ -2571,7 +2571,8 @@ std::optional<int> iuse::makemound( Character *p, item *it, const tripoint_bub_m
+     if( here.has_flag( ter_furn_flag::TFLAG_PLOWABLE, pnt ) &&
+         !here.has_flag( ter_furn_flag::TFLAG_PLANT, pnt ) ) {
+         p->add_msg_if_player( _( "You start churning up the earth here." ) );
+-        p->assign_activity( churn_activity_actor( 18000, item_location( *p, it ) ) );
++        p->assign_activity( churn_activity_actor(
++                    ::get_option<int>( "DIRT_CHURN_SECONDS" ) * 100, item_location( *p, it ) ) );
+         p->activity.placement = here.get_abs( pnt );
+         return 1;
+     } else {
 diff --git a/src/magic.cpp b/src/magic.cpp
 index acd1ca60046e..f9ab210f4bff 100644
 --- a/src/magic.cpp
