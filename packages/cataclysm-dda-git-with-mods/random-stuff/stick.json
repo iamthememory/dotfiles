@@ -1,0 +1,8 @@
+[
+  {
+    "type": "ITEM",
+    "id": "stick",
+    "copy-from": "stick",
+    "name": { "str": "straight stick" }
+  }
+]

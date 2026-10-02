@@ -2222,7 +2222,7 @@ index d52300a7328b..4fce9b5504a2 100644
 +}
 +]
 diff --git a/Resource Crops/itemgroups/fungusdrops.json b/Resource Crops/itemgroups/fungusdrops.json
-index df4ffa673168..d3ef7d1cf74e 100644
+index df4ffa673168..5e7e656d5ba7 100644
 --- a/Resource Crops/itemgroups/fungusdrops.json	
 +++ b/Resource Crops/itemgroups/fungusdrops.json	
 @@ -3,7 +3,10 @@
@@ -3003,7 +3003,7 @@ index df4ffa673168..d3ef7d1cf74e 100644
 +      { "item": "clay_lump", "prob": 5 },
 +      { "item": "concrete", "prob": 5 },
 +      { "item": "cookies", "prob": 5 },
-+      { "item": "copper", "prob": 5 },
++      { "item": "copper", "prob": 5, "count": 200 },
 +      { "item": "demihuman_flesh", "prob": 5 },
 +      { "item": "duct_tape_bundle", "prob": 5 },
 +      { "item": "e_scrap", "prob": 5 },
@@ -6668,7 +6668,7 @@ index ce70e9badaf0..272d10abd433 100644
 +]
 diff --git a/Resource Crops/mod_interactions/Arcana/fungusdrops.json b/Resource Crops/mod_interactions/Arcana/fungusdrops.json
 new file mode 100644
-index 000000000000..b9687deb1b46
+index 000000000000..abea4eab57a1
 --- /dev/null
 +++ b/Resource Crops/mod_interactions/Arcana/fungusdrops.json	
 @@ -0,0 +1,77 @@
@@ -6701,7 +6701,7 @@ index 000000000000..b9687deb1b46
 +        { "item": "engraved_stone", "prob": 67, "count": [ 4, 5 ] },
 +        { "item": "essence", "prob": 169, "count": [ 1, 10 ] },
 +        { "item": "essence_blood", "prob": 69, "count": [ 3, 30 ] },
-+        { "item": "essence_dull", "prob": 15507, "count": [ 15, 150 ] },
++        { "item": "essence_dull", "prob": 200, "count": [ 15, 150 ] },
 +        { "item": "essence_pure", "prob": 90, "count": [ 1, 5 ] },
 +        { "item": "fat_tainted", "prob": 100, "count": [ 2, 2 ] },
 +        { "item": "graboid_fang", "prob": 75, "count": [ 1, 1 ] },
