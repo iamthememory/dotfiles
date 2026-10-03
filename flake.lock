@@ -3,11 +3,11 @@
     "cataclysm-dda": {
       "flake": false,
       "locked": {
-        "lastModified": 1790860328,
-        "narHash": "sha256-2/UkIOx2MVPrToRj6Xg2ERuEqIl0QrXxTKtFiFC3xoM=",
+        "lastModified": 1790968941,
+        "narHash": "sha256-p+Q+NgStW67FbVoFza1NfIq97VmgJV+DGf2Y0XX4rCk=",
         "owner": "CleverRaven",
         "repo": "Cataclysm-DDA",
-        "rev": "c19e95bc96d27d8bef8e2e246a63cd4cd6f89974",
+        "rev": "935fe5fe297ef19430f140d99d03e8115414e34f",
         "type": "github"
       },
       "original": {
@@ -291,11 +291,11 @@
     "cataclysm-dda-mst-extra": {
       "flake": false,
       "locked": {
-        "lastModified": 1790791630,
-        "narHash": "sha256-ALxRQRj5hg8uE6Dey75A+cY0BBO4q4xPs5O311i/Qmw=",
+        "lastModified": 1790984563,
+        "narHash": "sha256-8eKNXR1oAN/Km9xbGSUseJbEu3ww7FQLKVjVHnP1hlE=",
         "owner": "chaosvolt",
         "repo": "MST_Extra_Mod",
-        "rev": "2e9e1b5ab06f13358d92bdd954ef334f20a695e8",
+        "rev": "27c10b70690db67bec3707f8d9a19a4511a743ee",
         "type": "github"
       },
       "original": {
@@ -323,11 +323,11 @@
     "cataclysm-dda-nocts": {
       "flake": false,
       "locked": {
-        "lastModified": 1790792210,
-        "narHash": "sha256-54+R7U2dMBxjVfwzUWx4jJolojpJN/n6EKrAqwMLaVk=",
+        "lastModified": 1790984561,
+        "narHash": "sha256-j6IGG014W2BsdYMjPLsY1u8jTO7J0ZLmKarlTAHp9mY=",
         "owner": "Noctifer-de-Mortem",
         "repo": "nocts_cata_mod",
-        "rev": "a4371864c77bf4dd089e280b2813aa67383561c9",
+        "rev": "7b2d99dd99c457efd410443a31d5bbf8bf48328e",
         "type": "github"
       },
       "original": {
@@ -562,11 +562,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1790819692,
-        "narHash": "sha256-rvubAPbh3QCliic3sAK+CXTrPCGgJstY52OTs/5H1J4=",
+        "lastModified": 1790989254,
+        "narHash": "sha256-ZN+riaeFuE+DZ5zfqJiXlM12jLwZzeIXiNkU1YeHMXI=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "c8ecc29e5175452bee4a2aa1ba2383856d795338",
+        "rev": "acd21c5a3420a9d5fd0ed06299b10828267ef9ba",
         "type": "github"
       },
       "original": {
@@ -698,11 +698,11 @@
     },
     "nixpkgs-master": {
       "locked": {
-        "lastModified": 1790875078,
-        "narHash": "sha256-QyVRK7CQCxbUMFd9bjercAxPN/62IyIzGXiT6wKlUY4=",
+        "lastModified": 1790990247,
+        "narHash": "sha256-EXBig0+XKnL+6Kc6IjmWIx3WTosV2b0uZpQbpQiW84M=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "4b0f5c22978871a446f42bf18e221b5861468cc6",
+        "rev": "b6b4035ae18d572b48abbd7c96fe314fc2b04599",
         "type": "github"
       },
       "original": {
@@ -766,11 +766,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1790873184,
-        "narHash": "sha256-hc/WmhxJaMfQRYt6pNsvR3JRnvbv7V+y8mvgVg7xO7A=",
+        "lastModified": 1790990610,
+        "narHash": "sha256-+oVeaY12++vXbdb+XtHUrvEfwSiSxn2BP4fS8bPN4I8=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "e2d1ba45baa4999512aa64ae3728ec4906c79f41",
+        "rev": "9e1bc9264d3f07f7316adc3c45a3f52d10d60024",
         "type": "github"
       },
       "original": {
@@ -833,11 +833,11 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1790843958,
-        "narHash": "sha256-jtYAaAXT1gxEtzmeYmOGu0IvKPle5J39BOFbgl6os+A=",
+        "lastModified": 1790928989,
+        "narHash": "sha256-5r3MN/Rx7N9tLapCBmUq6/zCc3C9J7gNif1HybD1fJQ=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "b2ccad3b67335d368eef49ec48b9c8166858e73d",
+        "rev": "368fee9beaab04ca6fe7af28db63caa9badb22fa",
         "type": "github"
       },
       "original": {
@@ -879,11 +879,11 @@
     "tinyfugue-patched": {
       "flake": false,
       "locked": {
-        "lastModified": 1790844513,
-        "narHash": "sha256-G8J4qv0m5FfLdDt2VRPU6zmna/d5YINhqQkKTENB4vo=",
+        "lastModified": 1790930275,
+        "narHash": "sha256-7WWxIv9mYkVfiO/zkptiW1U7Sn4SxtLsezsXc05xZSE=",
         "owner": "ingwarsw",
         "repo": "tinyfugue",
-        "rev": "b5c682227251c3a23f0a29c491de078e89000296",
+        "rev": "6b4046a20f79360867ef4b6fc23fd3f0b9f70e81",
         "type": "github"
       },
       "original": {
