@@ -17,8 +17,8 @@
     "type": "effect_on_condition",
     "id": "EOC_TRICKLE_EXP_DAILY_EXP",
     "effect": [
-      { "math": [ "u_stk_exp_current += 10" ] },
-      { "math": [ "u_val('exp') += 10" ] }
+      { "math": [ "u_stk_exp_current += 5" ] },
+      { "math": [ "u_val('exp') += 5" ] }
     ]
   },
   {

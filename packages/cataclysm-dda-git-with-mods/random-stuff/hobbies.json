@@ -730,18 +730,7 @@
     "subtype": "collection",
     "id": "prepared_resource_seed",
     "entries": [
-      { "item": "rc_seed_bodypart", "count": 8 },
-      { "item": "rc_seed_forage", "count": 8 },
-      { "item": "rc_seed_harvest", "count": 8 },
-      { "item": "rc_seed_log", "count": 8 },
-      { "item": "rc_seed_longstout", "count": 8 },
-      { "item": "rc_seed_mineral", "count": 8 },
-      { "item": "rc_seed_mutagen", "count": 4 },
-      { "item": "rc_seed_roe", "count": 8 },
-      { "item": "rc_seed_seeds", "count": 8 },
-      { "item": "rc_seed_water_berry", "count": 8 },
-      { "item": "rc_seed_gamble", "count": 8 },
-      { "item": "seed_cotton_boll", "count": 8 }
+      { "item": "rc_seed_seeds", "count": 4 }
     ]
   },
   {
