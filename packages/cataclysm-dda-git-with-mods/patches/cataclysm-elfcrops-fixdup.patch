@@ -100,7 +100,7 @@ index baa1bb0d5c51..e58ba455a734 100644
 \ No newline at end of file
 +]
 diff --git a/Plant Crops/recipes.json b/Plant Crops/recipes.json
-index 61189c799240..da885df8dc98 100644
+index 61189c799240..28763947fa00 100644
 --- a/Plant Crops/recipes.json	
 +++ b/Plant Crops/recipes.json	
 @@ -36,30 +36,10 @@
@@ -108,7 +108,7 @@ index 61189c799240..da885df8dc98 100644
      "components": [
        [
 -        [ "rc_rice", 10]
-+        [ "rc_rice", 2]
++        [ "rc_rice", 1 ]
        ]
      ]
    },

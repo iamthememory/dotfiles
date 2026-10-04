@@ -181,7 +181,7 @@
     "type": "EXTERNAL_OPTION",
     "name": "EVOLUTION_INVERSE_MULTIPLIER",
     "stype": "float",
-    "value": 1.0
+    "value": 4.0
   },
   {
     "type": "EXTERNAL_OPTION",

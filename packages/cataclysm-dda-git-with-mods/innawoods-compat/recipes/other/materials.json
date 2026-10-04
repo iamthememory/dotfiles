@@ -74,6 +74,7 @@
     "copy-from": "sheet_cotton",
     "autolearn": true,
     "time": "30 m",
+    "batch_time_factors": [ 70, 1 ],
     "tools": [ [ [ "loom_frame", -1 ] ], [ [ "shed_stick", -1 ] ] ],
     "qualities": [ { "id": "CUT", "level": 2 } ],
     "components": [ [ [ "thread", 50 ] ] ]
@@ -83,7 +84,8 @@
     "result": "sheet_canvas",
     "copy-from": "sheet_canvas",
     "autolearn": true,
-    "time": "1 h",
+    "time": "60 m",
+    "batch_time_factors": [ 70, 1 ],
     "tools": [ [ [ "loom_frame", -1 ] ], [ [ "shed_stick", -1 ] ] ],
     "qualities": [ { "id": "CUT", "level": 2 } ],
     "components": [ [ [ "thread_canvas", 80 ] ], [ [ "wax_any", 1, "LIST" ] ] ]
@@ -93,6 +95,7 @@
     "result": "sheet_fibercloth",
     "copy-from": "sheet_cotton",
     "time": "30 m",
+    "batch_time_factors": [ 70, 1 ],
     "autolearn": true,
     "tools": [ [ [ "loom_frame", -1 ] ], [ [ "shed_stick", -1 ] ] ],
     "qualities": [ { "id": "CUT", "level": 2 } ],
@@ -104,7 +107,8 @@
     "copy-from": "sheet_cotton",
     "difficulty": 4,
     "autolearn": true,
-    "time": "1 h",
+    "time": "60 m",
+    "batch_time_factors": [ 70, 1 ],
     "tools": [ [ [ "loom_frame", -1 ] ], [ [ "shed_stick", -1 ] ] ],
     "qualities": [ { "id": "CUT", "level": 2 } ],
     "components": [ [ [ "thread", 200 ] ] ]
