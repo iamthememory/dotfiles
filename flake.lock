@@ -3,11 +3,11 @@
     "cataclysm-dda": {
       "flake": false,
       "locked": {
-        "lastModified": 1790968941,
-        "narHash": "sha256-p+Q+NgStW67FbVoFza1NfIq97VmgJV+DGf2Y0XX4rCk=",
+        "lastModified": 1791059222,
+        "narHash": "sha256-XfRktho1qB6iPfo2xK2aGBMGn5ttdLbNzFnc/V9H0Jg=",
         "owner": "CleverRaven",
         "repo": "Cataclysm-DDA",
-        "rev": "935fe5fe297ef19430f140d99d03e8115414e34f",
+        "rev": "3404685ca249977e0158f23dd4c437b401719d00",
         "type": "github"
       },
       "original": {
@@ -419,11 +419,11 @@
     "cdda-sounds": {
       "flake": false,
       "locked": {
-        "lastModified": 1767195739,
-        "narHash": "sha256-bMllT8yOs/JqZTGr7Xm6isZ4N90SxYs4OPEDHv/LTJc=",
+        "lastModified": 1791048545,
+        "narHash": "sha256-S5aZjQYG2LHnC2lJcVkcNn4p3CA/iAed99w250K/Wp4=",
         "ref": "refs/heads/main",
-        "rev": "88586bb600eae4b053a8928bddbd5371d0b1ecc6",
-        "revCount": 102,
+        "rev": "02b65460a808624b500013d4b9aa71dccd968817",
+        "revCount": 103,
         "submodules": true,
         "type": "git",
         "url": "https://github.com/Fris0uman/CDDA-Soundpacks"
@@ -698,11 +698,11 @@
     },
     "nixpkgs-master": {
       "locked": {
-        "lastModified": 1791045730,
-        "narHash": "sha256-bzGVgBQQoJgQ/aK6T5uH0mg4ZIrTORwmLzaJuHMmm9s=",
+        "lastModified": 1791072768,
+        "narHash": "sha256-6mx5YglDU3Ryk1n+PDJumJqjsyzwuzf+GJKFkoPxdLE=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "ae2f437e6658ea16398a57fd93f98d293fc46c08",
+        "rev": "1f290c76fdb2da871e5d78bf806fb304d34c7959",
         "type": "github"
       },
       "original": {
@@ -766,11 +766,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1791045902,
-        "narHash": "sha256-3pyTa2TovZY77HA1yI3phSk5jSiU85HxZXacfOp27oE=",
+        "lastModified": 1791072348,
+        "narHash": "sha256-4FF+hz5I0gDys8hyr0dD7PjhPCtwnLyzuTlVWwn3HEg=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "0f7fc035b3a6c1570c0fd12f3aa5383f9952fa10",
+        "rev": "9091190be13f87cc30d81dd0c43ae860af082aaa",
         "type": "github"
       },
       "original": {
