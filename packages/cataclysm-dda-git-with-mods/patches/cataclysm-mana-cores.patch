@@ -187,10 +187,17 @@ index e3e11ae90912..8b27703a8251 100644
 \ No newline at end of file
 +]
 diff --git a/Mana-Cores/eoc.json b/Mana-Cores/eoc.json
-index b618315b7997..ae64fbe0d107 100644
+index b618315b7997..73f606cddf8f 100644
 --- a/Mana-Cores/eoc.json
 +++ b/Mana-Cores/eoc.json
-@@ -15,24 +15,21 @@
+@@ -9,30 +9,27 @@
+ 		"effect": [
+ 			{ "u_add_trait": "MANACORE1" },
+ 			{ "u_message": "Your mana condenses into a core."},
+-			{ "math": [ "u_vitamin('impurities')", "=", "450" ] },
++			{ "math": [ "u_vitamin('impurities')", "=", "0" ] },
+ 			{ "math": [ "u_impurities_soft_cap", "=", "500" ] },
+ 			{ "math": [ "u_manacoretier", "=", "1" ] },
  			{ "run_eocs": [ "CORE1_DEGRADE_CHECK" ] }
  		]
  	},

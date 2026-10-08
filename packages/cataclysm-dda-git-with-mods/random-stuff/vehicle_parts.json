@@ -3,49 +3,56 @@
     "type": "vehicle_part",
     "id": "veh_forge",
     "copy-from": "veh_forge",
+    "looks_like": "f_forge_rock",
     "size": "1000 L"
   },
   {
     "type": "vehicle_part",
     "id": "veh_kiln",
     "copy-from": "veh_kiln",
+    "looks_like": "f_kiln_empty",
     "size": "1000 L"
   },
   {
     "type": "vehicle_part",
     "id": "trunk_floor",
     "copy-from": "trunk_floor",
+    "looks_like": "t_carpet_red",
     "size": "1000 L"
   },
   {
     "type": "vehicle_part",
     "id": "bed",
     "copy-from": "bed",
+    "looks_like": "f_bed",
     "size": "1000 L"
   },
   {
     "type": "vehicle_part",
     "id": "washing_machine",
     "copy-from": "washing_machine",
+    "looks_like": "f_washer",
     "size": "1000 L"
   },
   {
     "type": "vehicle_part",
     "id": "dishwasher",
     "copy-from": "dishwasher",
+    "looks_like": "washing_machine",
     "size": "1000 L"
   },
   {
     "type": "vehicle_part",
     "id": "autoclave",
     "copy-from": "autoclave",
+    "looks_like": "dishwasher",
     "size": "1000 L"
   },
   {
     "type": "vehicle_part",
     "id": "trunk",
     "copy-from": "trunk",
-    "looks_like": "trunk",
+    "looks_like": "f_locker",
     "size": "1000 L"
   },
   {
@@ -59,18 +66,21 @@
     "type": "vehicle_part",
     "id": "travois",
     "copy-from": "travois",
+    "looks_like": "frame_wood_light_cross",
     "size": "1000 L"
   },
   {
     "type": "vehicle_part",
     "id": "wood box",
     "copy-from": "wood box",
+    "looks_like": "f_crate_o",
     "size": "1000 L"
   },
   {
     "type": "vehicle_part",
     "id": "folding wood box",
     "copy-from": "folding wood box",
+    "looks_like": "wood box",
     "size": "1000 L"
   },
   {
@@ -116,36 +126,42 @@
     "type": "vehicle_part",
     "id": "inflatable_section",
     "copy-from": "inflatable_section",
+    "looks_like": "inflatable_airbag",
     "size": "250 L"
   },
   {
     "type": "vehicle_part",
     "id": "cargo_space",
     "copy-from": "cargo_space",
+    "looks_like": "box",
     "size": "2000 L"
   },
   {
     "type": "vehicle_part",
     "id": "livestock_stall",
     "copy-from": "livestock_stall",
+    "looks_like": "cargo_space",
     "size": "1000 L"
   },
   {
     "type": "vehicle_part",
     "id": "animal_compartment",
     "copy-from": "animal_compartment",
+    "looks_like": "cargo_space",
     "size": "500 L"
   },
   {
     "type": "vehicle_part",
     "id": "seat_wood",
     "copy-from": "seat_wood",
+    "looks_like": "seat",
     "size": "250 L"
   },
   {
     "type": "vehicle_part",
     "id": "seat_wood_bench",
     "copy-from": "seat_wood_bench",
+    "looks_like": "seat",
     "size": "300 L"
   },
   {
@@ -176,12 +192,14 @@
     "type": "vehicle_part",
     "id": "seat",
     "copy-from": "seat",
+    "looks_like": "reclining_seat",
     "size": "250 L"
   },
   {
     "type": "vehicle_part",
     "id": "seat_leather",
     "copy-from": "seat_leather",
+    "looks_like": "reclining_seat",
     "size": "250 L"
   },
   {
@@ -194,24 +212,28 @@
     "type": "vehicle_part",
     "id": "reclining_seat_leather",
     "copy-from": "reclining_seat_leather",
+    "looks_like": "seat_leather",
     "size": "250 L"
   },
   {
     "type": "vehicle_part",
     "id": "seat_back",
     "copy-from": "seat_back",
+    "looks_like": "reclining_seat",
     "size": "250 L"
   },
   {
     "type": "vehicle_part",
     "id": "seat_back_leather",
     "copy-from": "seat_back_leather",
+    "looks_like": "seat_leather",
     "size": "250 L"
   },
   {
     "type": "vehicle_part",
     "id": "metal_bench",
     "copy-from": "metal_bench",
+    "looks_like": "reclining_seat",
     "size": "250 L"
   },
   {

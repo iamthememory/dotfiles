@@ -1,0 +1,56 @@
+[
+  {
+    "id": "civilian_manual_efiles",
+    "type": "item_group",
+    "subtype": "collection",
+    "entries": [
+      { "group": "homebooks", "prob": 100, "count": [ 1, 5 ] },
+      { "group": "manuals", "prob": 5 },
+      { "group": "mansion_books", "prob": 5 }
+    ]
+  },
+  {
+    "id": "civilian_portable_efiles",
+    "copy-from": "civilian_portable_efiles",
+    "type": "item_group",
+    "subtype": "collection",
+    "extend": {
+      "entries": [
+        { "group": "civilian_manual_efiles", "prob": 10 }
+      ]
+    }
+  },
+  {
+    "id": "civilian_smartphone_efiles",
+    "copy-from": "civilian_smartphone_efiles",
+    "type": "item_group",
+    "subtype": "collection",
+    "extend": {
+      "entries": [
+        { "group": "civilian_manual_efiles", "prob": 10 }
+      ]
+    }
+  },
+  {
+    "id": "civilian_laptop_efiles",
+    "copy-from": "civilian_laptop_efiles",
+    "type": "item_group",
+    "subtype": "collection",
+    "extend": {
+      "entries": [
+        { "group": "civilian_manual_efiles", "prob": 10 }
+      ]
+    }
+  },
+  {
+    "id": "civilian_einktablet_efiles",
+    "copy-from": "civilian_einktablet_efiles",
+    "type": "item_group",
+    "subtype": "collection",
+    "extend": {
+      "entries": [
+        { "group": "civilian_manual_efiles", "prob": 10 }
+      ]
+    }
+  }
+]

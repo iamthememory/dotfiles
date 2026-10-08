@@ -113,7 +113,7 @@
     "name": "DONT_AUTOLEARN_BOOK_RECIPES",
     "//": "Whether to prevent autolearning recipes which can be learned via a book.",
     "stype": "bool",
-    "value": false
+    "value": true
   },
   {
     "type": "EXTERNAL_OPTION",
@@ -127,7 +127,7 @@
     "name": "REQUIRE_THEORETICAL_KNOWLEDGE_TO_LEARN",
     "//": "Learning practical skill will no longer increase your theoretical skill, so you need to learn from books to get any skill.",
     "stype": "bool",
-    "value": false
+    "value": true
   },
   {
     "type": "EXTERNAL_OPTION",
@@ -293,7 +293,7 @@
     "name": "FOCUS_EQUILIBRIUM_READING_PENALTY",
     "//": "How much of a penalty to give to the focus equilibrium point while reading. 40 will aim focus towards 100 - 40 = 60.",
     "stype": "int",
-    "value": 0
+    "value": 25
   },
   {
     "type": "EXTERNAL_OPTION",
@@ -321,7 +321,7 @@
     "name": "SEED_GROWTH_TEMP_LIMIT",
     "//": "In Celsius, if a seed's temperature requirement is above this limit, it will be lowered to this limit.",
     "stype": "int",
-    "value": 2
+    "value": 999
   },
   {
     "type": "EXTERNAL_OPTION",
@@ -370,14 +370,14 @@
     "name": "KILOGRAMS_PER_STRENGTH",
     "//": "The weight in kilograms a character can carry per point of strength.",
     "stype": "int",
-    "value": 4
+    "value": 8
   },
   {
     "type": "EXTERNAL_OPTION",
     "name": "BASE_CARRY_CAPACITY",
     "//": "The weight in kilograms a character can carry regardless of strength.",
     "stype": "int",
-    "value": 5
+    "value": 10
   },
   {
     "type": "EXTERNAL_OPTION",

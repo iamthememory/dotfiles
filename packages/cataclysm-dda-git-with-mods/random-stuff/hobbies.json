@@ -4,8 +4,16 @@
     "subtype": "distribution",
     "id": "prepared_backpack",
     "entries": [
-      { "item": "backpack_hunting", "prob": 1 },
+      { "item": "backpack_hunting", "prob": 1, "contents-group": "backpack_hunting_full_sustainment" },
       { "item": "molle_large_rucksack", "prob": 0 }
+    ]
+  },
+  {
+    "type": "item_group",
+    "subtype": "collection",
+    "id": "backpack_hunting_full_sustainment",
+    "entries": [
+      { "item": "sustainment_pouch", "count": 5 }
     ]
   },
   {
