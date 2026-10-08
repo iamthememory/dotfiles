@@ -478,6 +478,47 @@ index 34fcae237491..45e7078fbcfc 100644
      "maintainers": [ "Jackledead" ],
      "description": "Adds different drug crops that would not grow in New England, but work great with TropiCataclysm. Successor mod to Climate Defying Farming by Maddremor. Plants/seeds: Coca, coffee, tea, poppy, tobacco.",
      "category": "items",
+diff --git a/mods/grow_more_drugs/recipes/cdf_recipes_drink.json b/mods/grow_more_drugs/recipes/cdf_recipes_drink.json
+index 1a96d8e173aa..7008c151fac0 100644
+--- a/mods/grow_more_drugs/recipes/cdf_recipes_drink.json
++++ b/mods/grow_more_drugs/recipes/cdf_recipes_drink.json
+@@ -1,33 +1,18 @@
+ [
+   {
+     "type": "recipe",
+-    "activity_level": "NO_EXERCISE",
+     "result": "coca_tea",
++    "copy-from": "abstract_tea",
+     "category": "CC_CHEM",
+     "subcategory": "CSC_CHEM_DRUGS",
+-    "skill_used": "cooking",
+-    "autolearn": true,
+-    "//": "2 minutes to boil per 250ml, then simultaneous steeping time of 4 minutes.",
+-    "time": "6 m",
+-    "batch_time_factors": [ 65, 1 ],
+-    "qualities": [ { "id": "BOIL", "level": 1 } ],
+-    "tools": [ [ [ "water_boiling_heat", 1, "LIST" ] ] ],
+     "components": [ [ [ "cdf_coca_raw", 3 ] ], [ [ "water", 1 ], [ "water_clean", 1 ] ] ]
+   },
+   {
+     "type": "recipe",
+-    "activity_level": "NO_EXERCISE",
+     "result": "coca_tea_sugar",
++    "copy-from": "abstract_tea",
+     "category": "CC_CHEM",
+     "subcategory": "CSC_CHEM_DRUGS",
+-    "skill_used": "cooking",
+-    "autolearn": true,
+-    "//": "2 minutes to boil per 250ml, then simultaneous steeping time of 4 minutes.",
+-    "time": "6 m",
+-    "batch_time_factors": [ 65, 1 ],
+-    "qualities": [ { "id": "BOIL", "level": 1 } ],
+-    "tools": [ [ [ "water_boiling_heat", 1, "LIST" ] ] ],
+-    "components": [ [ [ "cdf_coca_raw", 3 ] ], [ [ "water", 1 ], [ "water_clean", 1 ] ], [ [ "sugar_standard_half", 1, "LIST" ] ] ],
+-    "copy-from": "coca_tea"
++    "components": [ [ [ "cdf_coca_raw", 3 ] ], [ [ "water", 1 ], [ "water_clean", 1 ] ], [ [ "sugar_standard_half", 1, "LIST" ] ] ]
+   }
+ ]
 diff --git a/mods/grow_more_drugs/recipes/cdf_recipes_refining.json b/mods/grow_more_drugs/recipes/cdf_recipes_refining.json
 index 7aa7fc3f246c..962da8f6ba43 100644
 --- a/mods/grow_more_drugs/recipes/cdf_recipes_refining.json

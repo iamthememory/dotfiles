@@ -45,8 +45,6 @@
     "result": "pine_tea",
     "copy-from": "pine_tea",
     "autolearn": true,
-    "qualities": [ { "id": "CUT", "level": 2 }, { "id": "BOIL", "level": 1 } ],
-    "tools": [ [ [ "water_boiling_heat", 2, "LIST" ] ] ],
     "components": [ [ [ "pine_bough", 1 ] ], [ [ "water", 1 ], [ "water_clean", 1 ] ] ]
   },
   {
@@ -54,8 +52,6 @@
     "result": "dandelion_tea",
     "copy-from": "dandelion_tea",
     "autolearn": true,
-    "qualities": [ { "id": "BOIL", "level": 1 }, { "id": "CUT", "level": 1 } ],
-    "tools": [ [ [ "water_boiling_heat", 2, "LIST" ] ] ],
     "components": [ [ [ "raw_dandelion", 1 ] ], [ [ "water", 1 ], [ "water_clean", 1 ] ] ]
   },
   {
@@ -63,8 +59,6 @@
     "result": "dandelionburdock_tea",
     "copy-from": "dandelionburdock_tea",
     "autolearn": true,
-    "qualities": [ { "id": "BOIL", "level": 1 }, { "id": "CUT", "level": 1 } ],
-    "tools": [ [ [ "water_boiling_heat", 2, "LIST" ] ] ],
     "components": [ [ [ "raw_dandelion", 1 ] ], [ [ "raw_burdock", 1 ] ], [ [ "water", 1 ], [ "water_clean", 1 ] ] ]
   },
   {
@@ -81,8 +75,6 @@
     "result": "chamomile_tea",
     "copy-from": "chamomile_tea",
     "autolearn": true,
-    "qualities": [ { "id": "BOIL", "level": 1 } ],
-    "tools": [ [ [ "water_boiling_heat", 1, "LIST" ] ] ],
     "components": [ [ [ "chamomile", 1 ] ], [ [ "water", 1 ], [ "water_clean", 1 ] ] ]
   },
   {
@@ -90,8 +82,6 @@
     "result": "lotus_tea",
     "copy-from": "lotus_tea",
     "autolearn": true,
-    "qualities": [ { "id": "BOIL", "level": 1 } ],
-    "tools": [ [ [ "water_boiling_heat", 4, "LIST" ] ] ],
     "components": [ [ [ "lotus", 1 ] ], [ [ "water", 4 ], [ "water_clean", 4 ] ] ]
   },
   {
@@ -99,8 +89,6 @@
     "result": "spurge_tea",
     "copy-from": "spurge_tea",
     "autolearn": true,
-    "qualities": [ { "id": "BOIL", "level": 1 } ],
-    "tools": [ [ [ "water_boiling_heat", 2, "LIST" ] ] ],
     "components": [ [ [ "spurge", 1 ] ], [ [ "water", 1 ], [ "water_clean", 1 ] ] ]
   },
   {
@@ -115,10 +103,11 @@
   {
     "type": "recipe",
     "result": "tea_bark",
-    "copy-from": "tea_bark",
+    "copy-from": "abstract_tea_with_chop",
+    "skill_used": "cooking",
+    "skills_required": [ "survival", 6 ],
+    "difficulty": 5,
     "autolearn": true,
-    "qualities": [ { "id": "BOIL", "level": 1 }, { "id": "CUT", "level": 2 } ],
-    "tools": [ [ [ "water_boiling_heat", 1, "LIST" ] ] ],
     "components": [ [ [ "water", 1 ], [ "water_clean", 1 ] ], [ [ "tanbark", 2 ] ] ]
   },
   {

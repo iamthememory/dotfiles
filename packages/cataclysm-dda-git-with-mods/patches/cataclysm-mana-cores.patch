@@ -187,7 +187,7 @@ index e3e11ae90912..8b27703a8251 100644
 \ No newline at end of file
 +]
 diff --git a/Mana-Cores/eoc.json b/Mana-Cores/eoc.json
-index b618315b7997..6d8e97ea554b 100644
+index b618315b7997..ae64fbe0d107 100644
 --- a/Mana-Cores/eoc.json
 +++ b/Mana-Cores/eoc.json
 @@ -15,24 +15,21 @@
@@ -259,7 +259,7 @@ index b618315b7997..6d8e97ea554b 100644
  					{ "run_eocs": [ "CORE7_DEGRADE_CHECK" ] },
  					{ "math": [ "u_impurities_soft_cap", "=", "5000" ] },
  					{ "math": [ "u_vitamin('impurities')", "=", "4500" ] }
-@@ -95,14 +87,26 @@
+@@ -95,254 +87,261 @@
  				}
  			]
  			}
@@ -287,7 +287,45 @@ index b618315b7997..6d8e97ea554b 100644
  				{
  				"case": 1,
  				"effect": [
-@@ -142,207 +146,194 @@
+-					{ "math": [ "u_vitamin('impurities')", "+=", "225" ] }
++					{ "math": [ "u_vitamin('impurities')", "+=", "225/2" ] }
+ 				]
+ 				},
+ 				{
+ 				"case": 2,
+ 				"effect": [
+-					{ "math": [ "u_vitamin('impurities')", "+=", "338" ] }
++					{ "math": [ "u_vitamin('impurities')", "+=", "338/2" ] }
+ 				]
+ 				},
+ 				{
+ 				"case": 3,
+ 				"effect": [
+-					{ "math": [ "u_vitamin('impurities')", "+=", "450" ] }
++					{ "math": [ "u_vitamin('impurities')", "+=", "450/2" ] }
+ 				]
+ 				},
+ 				{
+ 				"case": 4,
+ 				"effect": [
+-					{ "math": [ "u_vitamin('impurities')", "+=", "675" ] }
++					{ "math": [ "u_vitamin('impurities')", "+=", "675/2" ] }
+ 				]
+ 				},
+ 				{
+ 				"case": 5,
+ 				"effect": [
+-					{ "math": [ "u_vitamin('impurities')", "+=", "900" ] }
++					{ "math": [ "u_vitamin('impurities')", "+=", "900/2" ] }
+ 				]
+ 				},
+ 				{
+ 				"case": 6,
+ 				"effect": [
+-					{ "math": [ "u_vitamin('impurities')", "+=", "1575" ] }
++					{ "math": [ "u_vitamin('impurities')", "+=", "1575/2" ] }
+ 				]
+ 				}
  			] }
  		]
  	},
@@ -325,9 +363,10 @@ index b618315b7997..6d8e97ea554b 100644
  		"false_effect":
  		[
  		{ "u_message": "You fail your breakthrough!", "type": "bad"	},
+-		{ "math": [ "u_vitamin('impurities')", "+=", "2250" ] }
 +		{ "math": [ "u_pain() += rand(100) + 40" ] },
 +		{ "u_add_effect": "stunned", "duration": { "math": [ "2 + rand(8)" ] } },
- 		{ "math": [ "u_vitamin('impurities')", "+=", "2250" ] }
++		{ "math": [ "u_vitamin('impurities')", "+=", "2250/2" ] }
  		]
  	},
 -	
@@ -348,6 +387,7 @@ index b618315b7997..6d8e97ea554b 100644
 -			{ "u_lose_trait": "MANACORE1" }
 +			{ "u_add_effect": "stunned", "duration": { "math": [ "2 + rand(4)" ] } },
 +			{ "math": [ "u_vitamin('impurities') -= u_impurities_soft_cap / 16" ] },
++			{ "math": [ "u_hp('torso') -= rand(2)" ] },
 +			{ "math": [ "u_pain() += rand(20) + 10" ] }
  		]
  	},
@@ -369,6 +409,7 @@ index b618315b7997..6d8e97ea554b 100644
 -			{ "u_lose_trait": "MANACORE2" }
 +			{ "u_add_effect": "stunned", "duration": { "math": [ "2 + rand(4)" ] } },
 +			{ "math": [ "u_vitamin('impurities') -= u_impurities_soft_cap / 16" ] },
++			{ "math": [ "u_hp('torso') -= rand(2)" ] },
 +			{ "math": [ "u_pain() += rand(25) + 10" ] }
  		]
  	},
@@ -390,6 +431,7 @@ index b618315b7997..6d8e97ea554b 100644
 -			{ "u_lose_trait": "MANACORE3" }
 +			{ "u_add_effect": "stunned", "duration": { "math": [ "2 + rand(4)" ] } },
 +			{ "math": [ "u_vitamin('impurities') -= u_impurities_soft_cap / 16" ] },
++			{ "math": [ "u_hp('torso') -= rand(2)" ] },
 +			{ "math": [ "u_pain() += rand(30) + 10" ] }
  		]
  	},
@@ -411,6 +453,7 @@ index b618315b7997..6d8e97ea554b 100644
 -			{ "u_lose_trait": "MANACORE4" }
 +			{ "u_add_effect": "stunned", "duration": { "math": [ "2 + rand(4)" ] } },
 +			{ "math": [ "u_vitamin('impurities') -= u_impurities_soft_cap / 16" ] },
++			{ "math": [ "u_hp('torso') -= rand(2)" ] },
 +			{ "math": [ "u_pain() += rand(35) + 10" ] }
  		]
  	},
@@ -432,6 +475,7 @@ index b618315b7997..6d8e97ea554b 100644
 -			{ "u_lose_trait": "MANACORE5" }
 +			{ "u_add_effect": "stunned", "duration": { "math": [ "2 + rand(4)" ] } },
 +			{ "math": [ "u_vitamin('impurities') -= u_impurities_soft_cap / 16" ] },
++			{ "math": [ "u_hp('torso') -= rand(2)" ] },
 +			{ "math": [ "u_pain() += rand(40) + 10" ] }
  		]
  	},
@@ -453,6 +497,7 @@ index b618315b7997..6d8e97ea554b 100644
 -			{ "u_lose_trait": "MANACORE6" }
 +			{ "u_add_effect": "stunned", "duration": { "math": [ "2 + rand(4)" ] } },
 +			{ "math": [ "u_vitamin('impurities') -= u_impurities_soft_cap / 16" ] },
++			{ "math": [ "u_hp('torso') -= rand(2)" ] },
 +			{ "math": [ "u_pain() += rand(45) + 10" ] }
  		]
  	},
@@ -474,6 +519,7 @@ index b618315b7997..6d8e97ea554b 100644
 -			{ "u_lose_trait": "MANACORE7" }
 +			{ "u_add_effect": "stunned", "duration": { "math": [ "2 + rand(4)" ] } },
 +			{ "math": [ "u_vitamin('impurities') -= u_impurities_soft_cap / 16" ] },
++			{ "math": [ "u_hp('torso') -= rand(2)" ] },
 +			{ "math": [ "u_pain() += rand(50) + 10" ] }
  		]
  	},
@@ -495,6 +541,7 @@ index b618315b7997..6d8e97ea554b 100644
 -			{ "u_lose_trait": "MANACORE8" }
 +			{ "u_add_effect": "stunned", "duration": { "math": [ "2 + rand(4)" ] } },
 +			{ "math": [ "u_vitamin('impurities') -= u_impurities_soft_cap / 16" ] },
++			{ "math": [ "u_hp('torso') -= rand(2)" ] },
 +			{ "math": [ "u_pain() += rand(55) + 10" ] }
  		]
  	},
@@ -566,13 +613,13 @@ index b618315b7997..6d8e97ea554b 100644
  			{ "u_message": "Your Mana Core expels mana!", "type": "good" },
 -			{ "math": [ "u_val('mana')", "+=", "u_val('mana_max')*u_manacoretier/10" ] },
 -			{ "math": [ "u_vitamin('impurities')", "+=", "u_impurities_soft_cap/5" ] },
-+			{ "math": [ "u_val('mana') += u_val('mana_max') * ( 0.5 + u_manacoretier / 8.0 )" ] },
-+			{ "math": [ "u_vitamin('impurities')", "+=", "u_impurities_soft_cap/2" ] },
-+			{ "math": [ "u_pain() += rand(10) + 5" ] },
++			{ "math": [ "u_val('mana') += u_val('mana_max')" ] },
++			{ "math": [ "u_vitamin('impurities')", "+=", "rand(u_impurities_soft_cap) + rand(u_impurities_soft_cap)" ] },
++			{ "math": [ "u_pain() += rand(20) + 5" ] },
  			{ "u_message": "Your Mana Core trembles slightly!", "type": "bad" }
  		],
  		"false_effect":
-@@ -350,7 +341,7 @@
+@@ -350,7 +349,7 @@
  			{ "u_message": "Your Mana Core refuses to expel mana!", "type": "bad" }
  		]
  	},
@@ -581,7 +628,7 @@ index b618315b7997..6d8e97ea554b 100644
  	{
  		"type": "effect_on_condition",
  		"id": "PURGE_IMPURITIES",
-@@ -362,4 +353,4 @@
+@@ -362,4 +361,4 @@
  			{ "math": [ "u_vitamin('impurities')", "=", "0" ] }
  		]
  	}
@@ -617,7 +664,7 @@ index 29e8a1a1c223..0fb3bd7d1403 100644
 \ No newline at end of file
 +]
 diff --git a/Mana-Cores/traits.json b/Mana-Cores/traits.json
-index fc9f6bd6eca1..f4ce0cd4334d 100644
+index fc9f6bd6eca1..0e8905e41381 100644
 --- a/Mana-Cores/traits.json
 +++ b/Mana-Cores/traits.json
 @@ -1,212 +1,233 @@
@@ -799,7 +846,8 @@ index fc9f6bd6eca1..f4ce0cd4334d 100644
  		"purifiable": false,
  		"player_display": true,
 -		"active": true,
- 		"flags": [ "SILENT_SPELL" ],
+-		"flags": [ "SILENT_SPELL" ],
++		"flags": [ "SILENT_SPELL", "SUBTLE_SPELL" ],
  		"enchantments": [ "MANACORE6_BUFF" ],
 -		"activated_eocs": [ "BEGIN_BREAKTHROUGH" ]
 +		"spells_learned": [ [ "generate_mana", 1 ] ]
