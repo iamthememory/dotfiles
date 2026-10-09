@@ -31,6 +31,16 @@
     ]
   },
   {
+    "id": "xedra_chronomancer_chronal_acceleration",
+    "copy-from": "xedra_chronomancer_chronal_acceleration",
+    "type": "SPELL",
+    "base_energy_cost": {
+      "math": [
+        "u_effect_intensity('effect_xedra_chronomancer_chronal_accel') > -1 ? 0 : max( ( 400 - ( 10 * u_spell_level('xedra_chronomancer_chronal_acceleration') ) ), 100 ) "
+      ]
+    }
+  },
+  {
     "type": "effect_type",
     "id": "effect_xedra_chronomancer_destabilizing_strikes",
     "name": [ "Destabilizing Strikes" ],
@@ -51,6 +61,16 @@
         ]
       }
     ]
+  },
+  {
+    "id": "xedra_chronomancer_destabilizing_strikes",
+    "copy-from": "xedra_chronomancer_destabilizing_strikes",
+    "type": "SPELL",
+    "base_energy_cost": {
+      "math": [
+        "u_effect_intensity('effect_xedra_chronomancer_destabilizing_strikes') > -1 ? 0 : max( ( 400 - ( 10 * u_spell_level('xedra_chronomancer_destabilizing_strikes') ) ), 100 ) "
+      ]
+    }
   },
   {
     "type": "effect_type",
@@ -75,6 +95,16 @@
     ]
   },
   {
+    "id": "xedra_chronomancer_stabilize_timeline",
+    "copy-from": "xedra_chronomancer_stabilize_timeline",
+    "type": "SPELL",
+    "base_energy_cost": {
+      "math": [
+        "u_effect_intensity('effect_xedra_chronomancer_stabilize_timeline') > -1 ? 0 : max( ( 200 - ( 5 * u_spell_level('xedra_chronomancer_stabilize_timeline') ) ), 50 ) "
+      ]
+    }
+  },
+  {
     "type": "effect_type",
     "id": "effect_xedra_chronomancer_reverse_entropy",
     "name": [ "Reversed Entropy" ],
@@ -94,6 +124,16 @@
         ]
       }
     ]
+  },
+  {
+    "id": "xedra_chronomancer_reverse_entropy",
+    "copy-from": "xedra_chronomancer_reverse_entropy",
+    "type": "SPELL",
+    "base_energy_cost": {
+      "math": [
+        "u_effect_intensity('effect_xedra_chronomancer_reverse_entropy') > -1 ? 0 : max( ( 400 - ( 10 * u_spell_level('xedra_chronomancer_reverse_entropy') ) ), 100 ) "
+      ]
+    }
   },
   {
     "type": "effect_type",
@@ -225,18 +265,6 @@
         "run_eocs": "EOC_XEDRA_CHRONOMANCER_REWRITE_EQUIPMENT_CAUSALITY_ONGOING_REPAIR",
         "time_in_future": { "math": [ "900 - ( u_spell_level('xedra_chronomancer_rewrite_equipment_causality') * 12 )" ] }
       }
-    ]
-  },
-  {
-    "type": "effect_on_condition",
-    "id": "EOC_CHECK_GAMESTART_CHRONOMANCER",
-    "eoc_type": "EVENT",
-    "required_event": "game_start",
-    "condition": { "u_has_trait": "XEDRA_CHRONOMANCER" },
-    "effect": [
-      { "run_eocs": "EOC_XEDRA_LOOPING_WOUND_BEGIN" },
-      { "run_eocs": "EOC_XEDRA_CHRONOMANCER_UNSTABLE_POWERS" },
-      { "math": [ "u_vitamin('xedra_chronomancer_insight') = 101" ] }
     ]
   }
 ]

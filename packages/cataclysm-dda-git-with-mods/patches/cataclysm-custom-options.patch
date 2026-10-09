@@ -1,8 +1,8 @@
 diff --git a/data/core/external_options.json b/data/core/external_options.json
-index e99b7e03b905..dd74dd0108c6 100644
+index e99b7e03b905..bec725ed3f38 100644
 --- a/data/core/external_options.json
 +++ b/data/core/external_options.json
-@@ -527,5 +527,320 @@
+@@ -527,5 +527,334 @@
      "//": "The maximum number of overmaps that an intersection can deviate from its gridded position. Cannot be greater than or equal to row / 2 or column / 2, may cause bugs for > row / 4, column / 4.",
      "stype": "int",
      "value": 2
@@ -139,6 +139,20 @@ index e99b7e03b905..dd74dd0108c6 100644
 +    "//": "How much longer than normal working on vehicles will take. 0.5 will cause working on vehicles to take half as long.",
 +    "stype": "float",
 +    "value": 1.0
++  },
++  {
++    "type": "EXTERNAL_OPTION",
++    "name": "RESPECT_NO_MODIFY_VEHICLE",
++    "//": "Whether to enforce restrictions on vehicles which can't be modified.",
++    "stype": "bool",
++    "value": true
++  },
++  {
++    "type": "EXTERNAL_OPTION",
++    "name": "RESPECT_NO_INSTALL_PLAYER",
++    "//": "Whether to enforce restrictions on vehicle parts which can't be installed by the player.",
++    "stype": "bool",
++    "value": true
 +  },
 +  {
 +    "type": "EXTERNAL_OPTION",
@@ -338,7 +352,7 @@ index 322fed71216e..6bb6915c88a4 100644
    {
      "type": "mapgen",
 diff --git a/src/activity_actor.cpp b/src/activity_actor.cpp
-index a8213cdc2e69..d2ecf55cf28a 100644
+index 1f5bf0cc250d..5b843dd75622 100644
 --- a/src/activity_actor.cpp
 +++ b/src/activity_actor.cpp
 @@ -2193,7 +2193,7 @@ void read_activity_actor::do_turn( player_activity &act, Character &who )
@@ -351,7 +365,7 @@ index a8213cdc2e69..d2ecf55cf28a 100644
                  integrated_ar       - implant                                         = potentially infinite
                  ar_glasses_advanced - max 300 charges from disposable light battery   = 25 hours of reading
 diff --git a/src/activity_item_handling.cpp b/src/activity_item_handling.cpp
-index e9f0b2c57bb1..2df5b15dfa7f 100644
+index dfe57ea5bfae..bf22fb648f45 100644
 --- a/src/activity_item_handling.cpp
 +++ b/src/activity_item_handling.cpp
 @@ -3814,7 +3814,8 @@ bool multi_farm_activity_actor::multi_activity_do( Character &you,
@@ -365,7 +379,7 @@ index e9f0b2c57bb1..2df5b15dfa7f 100644
          return false;
      } else if( reason == do_activity_reason::NEEDS_PLANTING ) {
 diff --git a/src/butchery.cpp b/src/butchery.cpp
-index 36817b6c8b3a..6e718a3e6987 100644
+index e38a1ee6bcaa..cd409eaeb878 100644
 --- a/src/butchery.cpp
 +++ b/src/butchery.cpp
 @@ -34,6 +34,7 @@
@@ -376,7 +390,7 @@ index 36817b6c8b3a..6e718a3e6987 100644
  #include "output.h"
  #include "player_activity.h"
  #include "pocket_type.h"
-@@ -417,6 +418,8 @@ int butcher_time_to_cut( Character &you, const item &corpse_item, const butcher_
+@@ -421,6 +422,8 @@ int butcher_time_to_cut( Character &you, const item &corpse_item, const butcher_
      // At factor 0, base 100 time_to_cut remains 100. At factor 50, it's 50 , at factor 75 it's 25
      time_to_cut *= std::max( 25, 100 - factor );
  
@@ -385,7 +399,7 @@ index 36817b6c8b3a..6e718a3e6987 100644
      switch( action ) {
          case butcher_type::QUICK:
              break;
-@@ -426,11 +429,13 @@ int butcher_time_to_cut( Character &you, const item &corpse_item, const butcher_
+@@ -430,11 +433,13 @@ int butcher_time_to_cut( Character &you, const item &corpse_item, const butcher_
              }
              break;
          case butcher_type::FULL:
@@ -403,7 +417,7 @@ index 36817b6c8b3a..6e718a3e6987 100644
              break;
          case butcher_type::FIELD_DRESS:
          case butcher_type::SKIN:
-@@ -490,6 +495,7 @@ int butcher_time_to_cut( Character &you, const item &corpse_item, const butcher_
+@@ -494,6 +499,7 @@ int butcher_time_to_cut( Character &you, const item &corpse_item, const butcher_
      }
  
      time_to_cut *= ( 1.0f - ( get_player_character().get_num_crafting_helpers( 3 ) / 10.0f ) );
@@ -411,7 +425,7 @@ index 36817b6c8b3a..6e718a3e6987 100644
      return time_to_cut;
  }
  
-@@ -601,6 +607,7 @@ static std::vector<item> create_charge_items( const itype *drop, int count,
+@@ -605,6 +611,7 @@ static std::vector<item> create_charge_items( const itype *drop, int count,
          const harvest_entry &entry, const item *corpse_item, const Character &you )
  {
      std::vector<item> objs;
@@ -419,7 +433,7 @@ index 36817b6c8b3a..6e718a3e6987 100644
      while( count > 0 ) {
          item obj( drop, calendar::turn, 1 );
          obj.charges = std::min( count, DEFAULT_TILE_VOLUME / obj.volume() );
-@@ -609,7 +616,7 @@ static std::vector<item> create_charge_items( const itype *drop, int count,
+@@ -613,7 +620,7 @@ static std::vector<item> create_charge_items( const itype *drop, int count,
          if( obj.has_temperature() ) {
              obj.set_item_temperature( corpse_item->temperature );
              if( obj.goes_bad() ) {
@@ -428,7 +442,7 @@ index 36817b6c8b3a..6e718a3e6987 100644
              }
          }
          for( const flag_id &flg : entry.flags ) {
-@@ -693,6 +700,8 @@ bool butchery_drops_harvest( butchery_data bt, Character &you )
+@@ -697,6 +704,8 @@ bool butchery_drops_harvest( butchery_data bt, Character &you )
      map &here = get_map();
      const tripoint_bub_ms corpse_loc = bt.corpse.pos_bub( here );
  
@@ -437,7 +451,7 @@ index 36817b6c8b3a..6e718a3e6987 100644
      for( const harvest_entry &entry : ( action == butcher_type::DISSECT &&
                                          !mt.dissect.is_empty() ) ? *mt.dissect : *mt.harvest ) {
          const int skill_level = butchery_dissect_skill_level( you, tool_quality, entry.type );
-@@ -852,7 +861,7 @@ bool butchery_drops_harvest( butchery_data bt, Character &you )
+@@ -856,7 +865,7 @@ bool butchery_drops_harvest( butchery_data bt, Character &you )
                  if( obj.has_temperature() ) {
                      obj.set_item_temperature( corpse_item.temperature );
                      if( obj.goes_bad() ) {
@@ -446,7 +460,7 @@ index 36817b6c8b3a..6e718a3e6987 100644
                      }
                  }
                  for( const flag_id &flg : entry.flags ) {
-@@ -884,7 +893,7 @@ bool butchery_drops_harvest( butchery_data bt, Character &you )
+@@ -888,7 +897,7 @@ bool butchery_drops_harvest( butchery_data bt, Character &you )
                  if( obj.has_temperature() ) {
                      obj.set_item_temperature( corpse_item.temperature );
                      if( obj.goes_bad() ) {
@@ -455,7 +469,7 @@ index 36817b6c8b3a..6e718a3e6987 100644
                      }
                  }
                  for( const flag_id &flg : entry.flags ) {
-@@ -938,7 +947,7 @@ bool butchery_drops_harvest( butchery_data bt, Character &you )
+@@ -942,7 +951,7 @@ bool butchery_drops_harvest( butchery_data bt, Character &you )
              item ruined_parts( leftover_id, calendar::turn );
              ruined_parts.set_mtype( &mt );
              ruined_parts.set_item_temperature( corpse_item.temperature );
@@ -465,7 +479,7 @@ index 36817b6c8b3a..6e718a3e6987 100644
                  ruined_parts.set_var( "activity_var", you.name );
              }
 diff --git a/src/character.cpp b/src/character.cpp
-index 4dac6df7a58c..eadd3f507b64 100644
+index 54564daa1a36..834b6cc1e697 100644
 --- a/src/character.cpp
 +++ b/src/character.cpp
 @@ -381,6 +381,7 @@ static const trait_id trait_VISCOUS( "VISCOUS" );
@@ -547,7 +561,7 @@ index 4dac6df7a58c..eadd3f507b64 100644
      return ret;
  }
 diff --git a/src/character_health.cpp b/src/character_health.cpp
-index 1075811c1790..86a6cfc52922 100644
+index 9d7453568d64..4c74cfa3f8c1 100644
 --- a/src/character_health.cpp
 +++ b/src/character_health.cpp
 @@ -528,7 +528,7 @@ int Character::calc_focus_equilibrium( bool ignore_pain ) const
@@ -560,7 +574,7 @@ index 1075811c1790..86a6cfc52922 100644
          }
      }
 diff --git a/src/creature.cpp b/src/creature.cpp
-index 0ab8460d624b..e8e94e033a05 100644
+index 4677e4003b43..628f6a544aec 100644
 --- a/src/creature.cpp
 +++ b/src/creature.cpp
 @@ -240,6 +240,10 @@ void Creature::setpos( const tripoint_abs_ms &p, bool check_gravity/* = true*/ )
@@ -575,7 +589,7 @@ index 0ab8460d624b..e8e94e033a05 100644
      if( !vp_there ) {
          return false;
 diff --git a/src/iexamine.cpp b/src/iexamine.cpp
-index ae1f6694d2fb..852872de19d8 100644
+index ac9d607dc55e..7ee2e9edc545 100644
 --- a/src/iexamine.cpp
 +++ b/src/iexamine.cpp
 @@ -2898,11 +2898,16 @@ void iexamine::harvest_plant( Character &you, const tripoint_bub_ms &examp, bool
@@ -598,7 +612,7 @@ index ae1f6694d2fb..852872de19d8 100644
              for( item &i : get_harvest_items( type, plant_count, seedCount, true ) ) {
                  if( from_activity ) {
                      i.set_var( "activity_var", you.name );
-@@ -7638,7 +7643,10 @@ iexamine_functions iexamine_functions_from_string( const std::string &function_n
+@@ -7639,7 +7644,10 @@ iexamine_functions iexamine_functions_from_string( const std::string &function_n
  void iexamine::practice_survival_while_foraging( Character &who )
  {
      ///\EFFECT_INT Intelligence caps survival skill gains from foraging
@@ -611,7 +625,7 @@ index ae1f6694d2fb..852872de19d8 100644
      const int max_exp = 2 * ( max_forage_skill - static_cast<int>( who.get_skill_level(
                                    skill_survival ) ) );
 diff --git a/src/item_degrade.cpp b/src/item_degrade.cpp
-index 265ee39b8397..b458be0fa22b 100644
+index 38bc8ca551d2..e2dc55d61eaa 100644
 --- a/src/item_degrade.cpp
 +++ b/src/item_degrade.cpp
 @@ -449,7 +449,7 @@ time_duration item::get_shelf_life() const
@@ -670,8 +684,21 @@ index fea3fcea8e06..a0d40339ff7e 100644
      }
  
      // recurse into subtypes, adding self as substitution for all items in the subtypes chain
+diff --git a/src/item_info.cpp b/src/item_info.cpp
+index fe5468dd3461..2d1591422f34 100644
+--- a/src/item_info.cpp
++++ b/src/item_info.cpp
+@@ -4332,7 +4332,7 @@ void item::final_info( std::vector<iteminfo> &info, const iteminfo_query *parts,
+         []( const vpart_info & vp ) {
+             return !vp.has_flag( vpart_bitflags::VPFLAG_APPLIANCE ) &&
+                    !vp.has_flag( "NO_INSTALL_HIDDEN" ) &&
+-                   !vp.has_flag( "NO_INSTALL_PLAYER" );
++                   !( vp.has_flag( "NO_INSTALL_PLAYER" ) && ::get_option<bool>( "RESPECT_NO_INSTALL_PLAYER" ) );
+         } );
+ 
+         print_parts( vparts, _( "You could install it as an appliance: %s" ),
 diff --git a/src/item_pocket.cpp b/src/item_pocket.cpp
-index a912d8c10050..bde4467fde9b 100644
+index 1564eaa8d7ff..5217976c3140 100644
 --- a/src/item_pocket.cpp
 +++ b/src/item_pocket.cpp
 @@ -41,6 +41,7 @@
@@ -698,7 +725,7 @@ index a912d8c10050..bde4467fde9b 100644
  
  units::volume item_pocket::remaining_volume() const
 diff --git a/src/iuse.cpp b/src/iuse.cpp
-index e48ea2f715fc..cf5adbd7237f 100644
+index 1f65e8e87da9..819d32796429 100644
 --- a/src/iuse.cpp
 +++ b/src/iuse.cpp
 @@ -2571,7 +2571,8 @@ std::optional<int> iuse::makemound( Character *p, item *it, const tripoint_bub_m
@@ -747,10 +774,10 @@ index acd1ca60046e..f9ab210f4bff 100644
      mod_mana( guy, std::floor( ratio * std::max( 0.0,
                                 guy.calculate_by_enchantment( static_cast<double>( max_mana(
 diff --git a/src/map.cpp b/src/map.cpp
-index 845bfeef333a..e80055a1929e 100644
+index 342fb18df819..fff98fd6c318 100644
 --- a/src/map.cpp
 +++ b/src/map.cpp
-@@ -80,6 +80,7 @@
+@@ -81,6 +81,7 @@
  #include "mongroup.h"
  #include "monster.h"
  #include "mtype.h"
@@ -758,7 +785,7 @@ index 845bfeef333a..e80055a1929e 100644
  #include "output.h"
  #include "overmap.h"
  #include "overmap_map_data_cache.h"
-@@ -89,6 +90,7 @@
+@@ -90,6 +91,7 @@
  #include "power_network.h"
  #include "projectile.h"
  #include "ranged.h"
@@ -766,7 +793,7 @@ index 845bfeef333a..e80055a1929e 100644
  #include "relic.h"
  #include "ret_val.h"
  #include "rng.h"
-@@ -222,6 +224,8 @@ static const material_id material_glass( "glass" );
+@@ -223,6 +225,8 @@ static const material_id material_glass( "glass" );
  
  static const mtype_id mon_zombie( "mon_zombie" );
  
@@ -775,7 +802,7 @@ index 845bfeef333a..e80055a1929e 100644
  static const species_id species_FERAL( "FERAL" );
  
  static const ter_str_id ter_t_bars( "t_bars" );
-@@ -242,11 +246,22 @@ static const ter_str_id ter_t_door_locked_alarm( "t_door_locked_alarm" );
+@@ -243,11 +247,22 @@ static const ter_str_id ter_t_door_locked_alarm( "t_door_locked_alarm" );
  static const ter_str_id ter_t_door_locked_peep( "t_door_locked_peep" );
  static const ter_str_id ter_t_floor( "t_floor" );
  static const ter_str_id ter_t_floor_wax( "t_floor_wax" );
@@ -798,7 +825,7 @@ index 845bfeef333a..e80055a1929e 100644
  static const ter_str_id ter_t_rock_floor( "t_rock_floor" );
  static const ter_str_id ter_t_rootcellar( "t_rootcellar" );
  static const ter_str_id ter_t_stump( "t_stump" );
-@@ -9551,7 +9566,7 @@ void map::grow_plant( const tripoint_bub_ms &p )
+@@ -9682,7 +9697,7 @@ void map::grow_plant( const tripoint_bub_ms &p )
              target_stage = pair.first;
          } // Don't break the loop for the case where time has been rewound.
          // Advance to the time of the next stage for the next iteration.
@@ -807,7 +834,7 @@ index 845bfeef333a..e80055a1929e 100644
      }
  
      const auto check_flag = []( const std::string & to_check ) {
-@@ -9592,6 +9607,128 @@ void map::grow_plant( const tripoint_bub_ms &p )
+@@ -9723,6 +9738,128 @@ void map::grow_plant( const tripoint_bub_ms &p )
      }
  }
  
@@ -936,7 +963,7 @@ index 845bfeef333a..e80055a1929e 100644
  void map::restock_fruits( const tripoint_bub_ms &p, const time_duration &time_since_last_actualize )
  {
      const ter_t &ter = this->ter( p ).obj();
-@@ -9873,6 +10010,8 @@ void map::actualize( const tripoint_rel_sm &grid )
+@@ -10004,6 +10141,8 @@ void map::actualize( const tripoint_rel_sm &grid )
  
              restock_fruits( pnt, time_since_last_actualize );
  
@@ -946,10 +973,10 @@ index 845bfeef333a..e80055a1929e 100644
  
              rad_scorch( pnt, time_since_last_actualize );
 diff --git a/src/map.h b/src/map.h
-index dd372d0e2fa9..e1d6466d30f4 100644
+index 2629bc285226..384f82208891 100644
 --- a/src/map.h
 +++ b/src/map.h
-@@ -2026,6 +2026,9 @@ class map
+@@ -2086,6 +2086,9 @@ class map
           * called the last time.
           */
          void restock_fruits( const tripoint_bub_ms &p, const time_duration &time_since_last_actualize );
@@ -1101,10 +1128,10 @@ index efcb5f4904d4..52c173caed69 100644
      //Browsers eat fruit/nuts/etc off of seasonally harvestable plants and trees.
      for( const tripoint_bub_ms &p : here.points_in_radius( z->pos_bub(), 1 ) ) {
 diff --git a/src/mutation.cpp b/src/mutation.cpp
-index 31b6b4cce274..9fb8841e20a0 100644
+index eadbf3f16f50..094036960380 100644
 --- a/src/mutation.cpp
 +++ b/src/mutation.cpp
-@@ -96,6 +96,7 @@ static const trait_id trait_M_BLOOM( "M_BLOOM" );
+@@ -99,6 +99,7 @@ static const trait_id trait_M_BLOOM( "M_BLOOM" );
  static const trait_id trait_M_FERTILE( "M_FERTILE" );
  static const trait_id trait_M_PROVENANCE( "M_PROVENANCE" );
  static const trait_id trait_NAUSEA( "NAUSEA" );
@@ -1112,7 +1139,7 @@ index 31b6b4cce274..9fb8841e20a0 100644
  static const trait_id trait_SLIMESPAWNER( "SLIMESPAWNER" );
  static const trait_id trait_SNAIL_TRAIL( "SNAIL_TRAIL" );
  static const trait_id trait_TREE_COMMUNION( "TREE_COMMUNION" );
-@@ -1352,6 +1353,26 @@ void Character::mutate( const int &true_random_chance, bool use_vitamins )
+@@ -1369,6 +1370,26 @@ void Character::mutate( const int &true_random_chance, bool use_vitamins )
              if( mut_vit != vitamin_id::NULL_ID() &&
                  vitamin_get( mut_vit ) >= mutation_category_trait::get_category( cat ).threshold_min ) {
                  try_crossing_threshold( cat );
@@ -1139,7 +1166,7 @@ index 31b6b4cce274..9fb8841e20a0 100644
              }
              if( mutate_towards( valid, cat, 2, use_vitamins ) ) {
                  add_msg_if_player( m_mixed, mutation_category_trait::get_category( cat ).mutagen_message() );
-@@ -1525,7 +1546,27 @@ bool Character::mutation_selector( const std::vector<trait_id> &prospective_trai
+@@ -1542,7 +1563,27 @@ bool Character::mutation_selector( const std::vector<trait_id> &prospective_trai
          }
      }
  
@@ -1169,10 +1196,10 @@ index 31b6b4cce274..9fb8841e20a0 100644
                      cat );
          const trait_id &mutation_thresh = m_category.threshold_mut;
 diff --git a/src/npc.cpp b/src/npc.cpp
-index eef674de3087..302a010d4308 100644
+index f519c5de1828..a05e0bc5cad8 100644
 --- a/src/npc.cpp
 +++ b/src/npc.cpp
-@@ -2201,15 +2201,16 @@ ret_val<void> npc::wants_to_buy( const item &it, int at_price ) const
+@@ -2204,15 +2204,16 @@ ret_val<void> npc::wants_to_buy( const item &it, int at_price ) const
      }
  
  
@@ -1192,7 +1219,7 @@ index eef674de3087..302a010d4308 100644
          const shopkeeper_whitelist &wl = myclass->get_shopkeeper_whitelist();
          icg_entry const *wl_icg = myclass->get_shopkeeper_whitelist().matches( it, *this );
          if( wl_icg != nullptr ) {
-@@ -2220,7 +2221,7 @@ ret_val<void> npc::wants_to_buy( const item &it, int at_price ) const
+@@ -2223,7 +2224,7 @@ ret_val<void> npc::wants_to_buy( const item &it, int at_price ) const
      }
  
      icg_entry const *bl = myclass->get_shopkeeper_blacklist().matches( it, *this );
@@ -1201,7 +1228,7 @@ index eef674de3087..302a010d4308 100644
          return ret_val<void>::make_failure( bl->message.translated() );
      }
  
-@@ -4401,5 +4402,3 @@ std::unique_ptr<talker> get_talker_for( npc *guy )
+@@ -4404,5 +4405,3 @@ std::unique_ptr<talker> get_talker_for( npc *guy )
  {
      return std::make_unique<talker_npc>( guy );
  }
@@ -1232,10 +1259,10 @@ index 197e2dd204b1..c0bc1f424d0a 100644
          case oter_flags::num_oter_flags:
              break;
 diff --git a/src/recipe.cpp b/src/recipe.cpp
-index a672dfd2f3b2..137bab93ced0 100644
+index 35bbed7e36d8..1122772d34eb 100644
 --- a/src/recipe.cpp
 +++ b/src/recipe.cpp
-@@ -41,6 +41,7 @@
+@@ -42,6 +42,7 @@
  #include "mapgendata.h"
  #include "math_defines.h"
  #include "npc.h"
@@ -1243,7 +1270,7 @@ index a672dfd2f3b2..137bab93ced0 100644
  #include "output.h"
  #include "proficiency.h"
  #include "recipe_dictionary.h"
-@@ -873,6 +874,15 @@ void recipe::finalize()
+@@ -874,6 +875,15 @@ void recipe::finalize()
          check_blueprint_requirements();
      }
  
@@ -1259,7 +1286,7 @@ index a672dfd2f3b2..137bab93ced0 100644
      if( !blueprint.is_empty() ) {
          incorporate_build_reqs();
      } else if( has_steps() ) {
-@@ -991,6 +1001,18 @@ void recipe::finalize()
+@@ -992,6 +1002,18 @@ void recipe::finalize()
          }
      }
  
@@ -1311,6 +1338,49 @@ index 074b994d89d7..307dced7d391 100644
      if( should_mutate ) {
          you.mutate();
      }
+diff --git a/src/veh_interact.cpp b/src/veh_interact.cpp
+index 6d6c4c503142..a1c825c36890 100644
+--- a/src/veh_interact.cpp
++++ b/src/veh_interact.cpp
+@@ -47,6 +47,7 @@
+ #include "messages.h"
+ #include "monster.h"
+ #include "npc.h"
++#include "options.h"
+ #include "output.h"
+ #include "overmapbuffer.h"
+ #include "pimpl.h"
+@@ -823,10 +824,10 @@ bool veh_interact::update_part_requirements( map &here )
+         msg = string_format( _( "Only one %1$s powered engine can be installed." ), conflict.value() );
+         return false;
+     }
+-    if( veh->has_part( "NO_MODIFY_VEHICLE" ) && !sel_vpart_info->has_flag( "SIMPLE_PART" ) ) {
++    if( veh->has_part( "NO_MODIFY_VEHICLE" ) && !sel_vpart_info->has_flag( "SIMPLE_PART" ) && ::get_option<bool>( "RESPECT_NO_MODIFY_VEHICLE" ) ) {
+         msg = _( "This vehicle cannot be modified in this way.\n" );
+         return false;
+-    } else if( sel_vpart_info->has_flag( "NO_INSTALL_PLAYER" ) ) {
++    } else if( sel_vpart_info->has_flag( "NO_INSTALL_PLAYER" ) && ::get_option<bool>( "RESPECT_NO_INSTALL_PLAYER" ) ) {
+         msg = _( "This part cannot be installed.\n" );
+         return false;
+     }
+@@ -1183,7 +1184,7 @@ void veh_interact::do_repair( map &here )
+             if( !pt.is_repairable() ) {
+                 nmsg += colorize( _( "This part cannot be repaired.\n" ), c_light_red );
+                 ok = false;
+-            } else if( veh->has_part( "NO_MODIFY_VEHICLE" ) && !vp.has_flag( "SIMPLE_PART" ) ) {
++            } else if( veh->has_part( "NO_MODIFY_VEHICLE" ) && !vp.has_flag( "SIMPLE_PART" ) && ::get_option<bool>( "RESPECT_NO_MODIFY_VEHICLE" ) ) {
+                 nmsg += colorize( _( "This vehicle cannot be repaired.\n" ), c_light_red );
+                 ok = false;
+             } else {
+@@ -1796,7 +1797,7 @@ bool veh_interact::can_remove_part( map &here, int idx, const Character &you )
+         return false;
+     }
+ 
+-    if( veh->has_part( "NO_MODIFY_VEHICLE" ) && !sel_vpart_info->has_flag( "SIMPLE_PART" ) &&
++    if( veh->has_part( "NO_MODIFY_VEHICLE" ) && !sel_vpart_info->has_flag( "SIMPLE_PART" ) && ::get_option<bool>( "RESPECT_NO_MODIFY_VEHICLE" ) &&
+         !smash_remove ) {
+         msg = _( "This vehicle cannot be modified in this way.\n" );
+         return false;
 diff --git a/src/veh_type.cpp b/src/veh_type.cpp
 index 38df502c0f85..524e1ee53fb6 100644
 --- a/src/veh_type.cpp
@@ -1335,8 +1405,21 @@ index 38df502c0f85..524e1ee53fb6 100644
      if( removal_moves < 0_seconds ) {
          removal_moves = install_moves / 2;
      }
+diff --git a/src/vehicle.cpp b/src/vehicle.cpp
+index 0b43ba781437..fba23e0b0cf0 100644
+--- a/src/vehicle.cpp
++++ b/src/vehicle.cpp
+@@ -1369,7 +1369,7 @@ ret_val<void> vehicle::can_mount( const point_rel_ms &dp, const vpart_info &vpi
+         std::set<std::string> possible_parts;
+         for( const vpart_info &vpi_option : vehicles::parts::get_all() ) {
+             if( vpi_option.has_flag( required_flag ) &&
+-                !vpi_option.has_flag( "NO_INSTALL_PLAYER" ) &&
++                !( vpi_option.has_flag( "NO_INSTALL_PLAYER" ) && ::get_option<bool>( "RESPECT_NO_INSTALL_PLAYER" ) )&&
+                 !vpi_option.has_flag( "NO_INSTALL_HIDDEN" ) ) {
+                 possible_parts.emplace( vpi_option.name() );
+             }
 diff --git a/src/weather.cpp b/src/weather.cpp
-index 95029c1a31e6..9e9c5d6ddcec 100644
+index f4bbccb65800..df96dc0bfd26 100644
 --- a/src/weather.cpp
 +++ b/src/weather.cpp
 @@ -912,7 +912,7 @@ static units::temperature highest_temp_on_day( time_point &base_date, const trip

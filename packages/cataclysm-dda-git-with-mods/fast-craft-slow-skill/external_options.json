@@ -283,6 +283,20 @@
   },
   {
     "type": "EXTERNAL_OPTION",
+    "name": "RESPECT_NO_MODIFY_VEHICLE",
+    "//": "Whether to enforce restrictions on vehicles which can't be modified.",
+    "stype": "bool",
+    "value": false
+  },
+  {
+    "type": "EXTERNAL_OPTION",
+    "name": "RESPECT_NO_INSTALL_PLAYER",
+    "//": "Whether to enforce restrictions on vehicle parts which can't be installed by the player.",
+    "stype": "bool",
+    "value": false
+  },
+  {
+    "type": "EXTERNAL_OPTION",
     "name": "CONSTRUCTION_SCALING",
     "//": "Sets the time of construction in percents.  '50' is two times faster than default, '200' is two times longer.  '0' automatically scales construction time to match the world's season length.",
     "stype": "int",
