@@ -384,14 +384,14 @@
     "name": "KILOGRAMS_PER_STRENGTH",
     "//": "The weight in kilograms a character can carry per point of strength.",
     "stype": "int",
-    "value": 8
+    "value": 4
   },
   {
     "type": "EXTERNAL_OPTION",
     "name": "BASE_CARRY_CAPACITY",
     "//": "The weight in kilograms a character can carry regardless of strength.",
     "stype": "int",
-    "value": 10
+    "value": 0
   },
   {
     "type": "EXTERNAL_OPTION",

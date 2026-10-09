@@ -6,6 +6,6 @@
     "name": { "str": "Magically Exhaustion" },
     "min": -100000,
     "max": 100000,
-    "rate": "1 h"
+    "rate": "30 m"
   }
 ]

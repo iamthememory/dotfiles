@@ -295,5 +295,24 @@
       },
       { "run_eocs": "EOC_XEDRA_CHRONOMANCER_UNSTABLE_POWERS", "time_in_future": [ "30 minutes", "2 hours" ] }
     ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_on_kill_award_chrono_exp",
+    "eoc_type": "EVENT",
+    "required_event": "character_kills_monster",
+    "condition": {
+      "or": [
+        { "math": [ "xedra_chron_toggled_spell_count() > 0" ] },
+        { "u_has_effect": "effect_chronomancy_field" }
+      ]
+    },
+    "effect": [
+      { "math": [ "u_vitamin('xedra_chronomancer_insight') += 1" ] },
+      {
+        "if": { "math": [ "global_xedra_chronomancy_setting_hide_insight_messages != 1" ] },
+        "then": { "u_message": "You gain a tiny amount of insight into the workings of time.", "type": "info" }
+      }
+    ]
   }
 ]

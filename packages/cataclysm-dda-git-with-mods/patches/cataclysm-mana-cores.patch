@@ -940,10 +940,16 @@ index fc9f6bd6eca1..0e8905e41381 100644
  	}
  ]
 diff --git a/Mana-Cores/vitamin.json b/Mana-Cores/vitamin.json
-index 9a9ea9c51e89..a77fa614c8b5 100644
+index 9a9ea9c51e89..d300e554692b 100644
 --- a/Mana-Cores/vitamin.json
 +++ b/Mana-Cores/vitamin.json
-@@ -9,4 +9,4 @@
+@@ -4,9 +4,9 @@
+ 	"type": "vitamin",
+ 	"vit_type": "counter",
+ 	"name": "Impurities",
+-	"rate": "15 m",
++	"rate": "10 m",
+ 	"min": 0,
  	"max": 50000,
  	"flags": [ "NO_DISPLAY" ]
  	}
