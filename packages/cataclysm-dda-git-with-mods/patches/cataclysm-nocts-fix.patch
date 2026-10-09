@@ -459,7 +459,7 @@ index 3fd8aa698dee..c8282c80bf99 100644
    {
      "type": "item_group",
 diff --git a/nocts_cata_mod_DDA/Surv_help/c_item_groups_vanilla.json b/nocts_cata_mod_DDA/Surv_help/c_item_groups_vanilla.json
-index 97c30a99854e..698745fa0965 100644
+index 97c30a99854e..02259d6bb92f 100644
 --- a/nocts_cata_mod_DDA/Surv_help/c_item_groups_vanilla.json
 +++ b/nocts_cata_mod_DDA/Surv_help/c_item_groups_vanilla.json
 @@ -1,8 +1,9 @@
@@ -474,6 +474,17 @@ index 97c30a99854e..698745fa0965 100644
      "extend": { "items": [ [ "hammer_multitool", 10 ], [ "parawatch", 10 ], [ "parabracelets", 10 ] ] }
    },
    {
+@@ -99,8 +100,8 @@
+     "extend": { "items": [ { "group": "c_military_spawn_special", "prob": 250 } ] }
+   },
+   {
+-    "id": "mil_surplus",
+-    "copy-from": "mil_surplus",
++    "id": "mil_accessories",
++    "copy-from": "mil_accessories",
+     "type": "item_group",
+     "extend": { "items": [ [ "mil_surp_pack_1", 1 ], [ "mil_surp_pack_2", 1 ], [ "mil_surp_pack_3", 1 ] ] }
+   },
 @@ -179,19 +180,19 @@
      "id": "homebooks",
      "copy-from": "homebooks",

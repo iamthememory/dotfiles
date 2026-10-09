@@ -3,11 +3,11 @@
     "cataclysm-dda": {
       "flake": false,
       "locked": {
-        "lastModified": 1791455816,
-        "narHash": "sha256-2jcR8W1lmioiSyfkv8moDopVBhz2vb2JNQejkEQyfaM=",
+        "lastModified": 1791559815,
+        "narHash": "sha256-f7w2Wb7DNUpQ8mUJaSAW6Ywm3WzmdHPuNCwkXO6Gc8A=",
         "owner": "CleverRaven",
         "repo": "Cataclysm-DDA",
-        "rev": "1d0db7c75849d762808637f9b9517d809c2f7437",
+        "rev": "26358549bc3259700ae449b6199800e327c832e8",
         "type": "github"
       },
       "original": {
@@ -211,11 +211,11 @@
     "cataclysm-dda-medieval": {
       "flake": false,
       "locked": {
-        "lastModified": 1785623058,
-        "narHash": "sha256-KZd2BRGYEPFQvSnNvJiZWL7gOKD0Zl3Buo9YTQuQsOk=",
+        "lastModified": 1791517499,
+        "narHash": "sha256-/ZSXcYk5VFfAuxhQqsVNL39sRIJYX+4MzC5aPW3Umgg=",
         "owner": "chaosvolt",
         "repo": "cdda_medieval_mod_reborn",
-        "rev": "1b270e80127c23f8905c6ff4d980cb7f182f5ffe",
+        "rev": "364a66e93a52a3eb2e0edd09cccb936f80e16f2b",
         "type": "github"
       },
       "original": {
@@ -323,11 +323,11 @@
     "cataclysm-dda-nocts": {
       "flake": false,
       "locked": {
-        "lastModified": 1791420100,
-        "narHash": "sha256-vq/e2gBTfN8jZFcdRUnwZNc6lFejZwUpWkbR5V3pvDk=",
+        "lastModified": 1791509842,
+        "narHash": "sha256-YXMIx1xtaf1LNuXiZS7qwyqbr4o3iLH/TBwlR6phPoQ=",
         "owner": "Noctifer-de-Mortem",
         "repo": "nocts_cata_mod",
-        "rev": "3052ccf8de500a7dd8969a4f79b9b987379087be",
+        "rev": "d5b283a0e07debccc3541cf347d9f4f93a37e33d",
         "type": "github"
       },
       "original": {
@@ -440,11 +440,11 @@
         "utils": "utils"
       },
       "locked": {
-        "lastModified": 1790765482,
-        "narHash": "sha256-F9o+dzp0Ae4wZP5fvhnW3TNy4gtLZfyDdVSSD/CvEDk=",
+        "lastModified": 1791549212,
+        "narHash": "sha256-Q9VO3gcRIfDBzNDpfpJHd/rMGXchTtHWsGSpa4pQlFY=",
         "owner": "I-am-Erk",
         "repo": "CDDA-Tilesets",
-        "rev": "bd5d9c6f7aa8df8c23a378b61a81185c00f9ea4c",
+        "rev": "6879b6b94922f82713e14737664183952a6ff2a3",
         "type": "github"
       },
       "original": {
@@ -562,11 +562,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1791465139,
-        "narHash": "sha256-hXTjOf2VQDXrNt4aU9rmNhc0qdOhnjy9FcA4tlPEdq8=",
+        "lastModified": 1791484883,
+        "narHash": "sha256-iKxFHJrg7Sltwhq3ssCZYQ4CFEDVvReVVuVuO9dj3sE=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "678e6c11cd5d24226087dc758d17f705c7c4106a",
+        "rev": "dfadbe5162d5e86bc0808badec8f346f81b4b3f0",
         "type": "github"
       },
       "original": {
@@ -698,11 +698,11 @@
     },
     "nixpkgs-master": {
       "locked": {
-        "lastModified": 1791471972,
-        "narHash": "sha256-dvXnNa49rWKUrKYa8VNs7hbR7NtrtkZJX81w2Ia8dSY=",
+        "lastModified": 1791563682,
+        "narHash": "sha256-lhk8h6IatfZA91ynHpuuOVgu6NgnEQEbO6qBoN0f/2I=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "ce048a78b94a9ec72310a7a4e1a266f3451750aa",
+        "rev": "77e644b938930f41f7078bf411b863856ef63b3b",
         "type": "github"
       },
       "original": {
@@ -766,11 +766,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1791472525,
-        "narHash": "sha256-FEToIIY6/ePITSlr9CBSEfsbEurHVajTub1nCQGX3Sg=",
+        "lastModified": 1791565007,
+        "narHash": "sha256-lkcn63dVuG2X/4zov8x5SOVrTtpJDZiThaG8GW32MHc=",
         "owner": "nix-community",
         "repo": "NUR",
-        "rev": "4f49fa7c632eb3bbfbf8728f7aa179f8440a767e",
+        "rev": "aaf465be9ddf19861361524890c090ce4fe6f026",
         "type": "github"
       },
       "original": {
@@ -833,11 +833,11 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1791448976,
-        "narHash": "sha256-HJ4TEF3j7HmLYeEP/PtqjeiBX/6TppXB2qY53HcrWbs=",
+        "lastModified": 1791535654,
+        "narHash": "sha256-QFgGi6Wgh7AgqPFdAXEmkTgnR0B5M0omheIHvo/02dU=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "f91010a5c1b6125b715eb78a84fb5dd8fb74a2b0",
+        "rev": "4ca2963243427cb86bd6b4d9ca6010db0162a619",
         "type": "github"
       },
       "original": {

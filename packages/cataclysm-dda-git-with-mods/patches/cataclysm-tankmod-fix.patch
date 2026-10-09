@@ -20,7 +20,7 @@ index 405360352e04..3412ad73a9d4 100644
      "type": "ammunition_type",
      "id": "105mm",
 diff --git a/Tankmod_Revived/item_groups.json b/Tankmod_Revived/item_groups.json
-index fdadbda441ad..ae059e73e3ba 100644
+index fdadbda441ad..45eb0607e869 100644
 --- a/Tankmod_Revived/item_groups.json
 +++ b/Tankmod_Revived/item_groups.json
 @@ -1,8 +1,8 @@
@@ -61,6 +61,17 @@ index fdadbda441ad..ae059e73e3ba 100644
        ]
      }
    },
+@@ -95,8 +96,8 @@
+   },
+   {
+     "type": "item_group",
+-    "id": "mil_surplus",
+-    "copy-from": "mil_surplus",
++    "id": "mil_accessories",
++    "copy-from": "mil_accessories",
+     "extend": { "items": [ [ "textbook_launcher", 2 ], [ "105mm_casing", 12 ], [ "120mm_case_base", 4 ] ] }
+   },
+   {
 diff --git a/Tankmod_Revived/items.json b/Tankmod_Revived/items.json
 index 5e1d0f398afa..3569a107c403 100644
 --- a/Tankmod_Revived/items.json
