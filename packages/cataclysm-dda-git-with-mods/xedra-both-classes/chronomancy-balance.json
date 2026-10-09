@@ -266,5 +266,34 @@
         "time_in_future": { "math": [ "900 - ( u_spell_level('xedra_chronomancer_rewrite_equipment_causality') * 12 )" ] }
       }
     ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_XEDRA_CHRONOMANCER_UNSTABLE_POWERS",
+    "condition": { "u_has_trait": "XEDRA_CHRONOMANCER_UNSTABLE_POWERS" },
+    "//": "Fix the reversed check that made it easier to maintain powers when more are active.",
+    "effect": [
+      {
+        "if": {
+          "and": [
+            { "math": [ "xedra_chron_toggled_spell_count() > 0" ] },
+            { "math": [ "rng(0, 5) < xedra_chron_toggled_spell_count()" ] }
+          ]
+        },
+        "then": [
+          { "u_message": "Your chronomantic powers destabilize and you lose their effects!" },
+          {
+            "u_lose_effect": [
+              "effect_xedra_chronomancer_chronal_accel",
+              "effect_xedra_chronomancer_destabilizing_strikes",
+              "effect_xedra_chronomancer_stabilize_timeline",
+              "effect_xedra_chronomancer_reverse_entropy",
+              "effect_xedra_chronomancer_stable_timeloop"
+            ]
+          }
+        ]
+      },
+      { "run_eocs": "EOC_XEDRA_CHRONOMANCER_UNSTABLE_POWERS", "time_in_future": [ "30 minutes", "2 hours" ] }
+    ]
   }
 ]
