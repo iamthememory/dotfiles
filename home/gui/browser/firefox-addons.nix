@@ -2,10 +2,10 @@
   {
     "adblock-plus" = buildMozillaXpiAddon {
       pname = "adblock-plus";
-      version = "4.46.0";
+      version = "4.48.0";
       addonId = "{d10d0bf8-f5b5-c8b4-a8b2-2b9879e08c5d}";
-      url = "https://addons.mozilla.org/firefox/downloads/file/5091646/adblock_plus-4.46.0.xpi";
-      sha256 = "1a720376e6a23f2314daf1588e2de4e3eed14fe8e32a4dfd94daa34e24151895";
+      url = "https://addons.mozilla.org/firefox/downloads/file/5138876/adblock_plus-4.48.0.xpi";
+      sha256 = "ec20f0a176b5f478663f7e1011c7e709804225d83afbc6eb16c4a90759770855";
       meta = with lib;
       {
         homepage = "https://adblockplus.org/";
@@ -84,10 +84,10 @@
     };
     "downthemall" = buildMozillaXpiAddon {
       pname = "downthemall";
-      version = "4.15.1";
+      version = "4.16.1";
       addonId = "{DDC359D1-844A-42a7-9AA1-88A850A938A8}";
-      url = "https://addons.mozilla.org/firefox/downloads/file/4825019/downthemall-4.15.1.xpi";
-      sha256 = "a6f53822b708b4cb595195f25818fb0eeb690e1244ca2d7fc0d0b645c4dc5de9";
+      url = "https://addons.mozilla.org/firefox/downloads/file/5133532/downthemall-4.16.1.xpi";
+      sha256 = "c5249ec3e5441b5a7c6515762d612c720d2b835e517cdc93dd2a00b257f2f456";
       meta = with lib;
       {
         homepage = "https://www.downthemall.org/";

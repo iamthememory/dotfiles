@@ -2222,7 +2222,7 @@ index d52300a7328b..4fce9b5504a2 100644
 +}
 +]
 diff --git a/Resource Crops/itemgroups/fungusdrops.json b/Resource Crops/itemgroups/fungusdrops.json
-index df4ffa673168..568431777d1f 100644
+index df4ffa673168..3f235dcb69e3 100644
 --- a/Resource Crops/itemgroups/fungusdrops.json	
 +++ b/Resource Crops/itemgroups/fungusdrops.json	
 @@ -3,7 +3,10 @@
@@ -2329,7 +2329,7 @@ index df4ffa673168..568431777d1f 100644
        { "item": "bio_power_storage", "prob":5}
      ]
    },
-@@ -615,9 +571,1218 @@
+@@ -615,9 +571,1219 @@
      "subtype": "distribution",
      "id": "rc_drop_batterydispos",
      "items": [
@@ -3344,6 +3344,7 @@ index df4ffa673168..568431777d1f 100644
 +      { "item": "i6_diesel", "prob": 60 },
 +      { "item": "v12_combustion", "prob": 50 },
 +      { "item": "v12_diesel", "prob": 50 },
++      { "item": "i6_diesel_multifuel", "prob": 30 },
 +      { "item": "small_turbine_engine", "prob": 30 },
 +      { "item": "medium_turbine_engine", "prob": 20 },
 +      { "item": "large_turbine_engine", "prob": 10 },
