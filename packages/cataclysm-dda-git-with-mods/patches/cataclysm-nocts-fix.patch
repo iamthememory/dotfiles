@@ -1367,10 +1367,10 @@ index 8fffc2fd1b61..1959abc450da 100644
    {
 diff --git a/nocts_cata_mod_DDA/mod_interactions/Arcana/books.json b/nocts_cata_mod_DDA/mod_interactions/Arcana/books.json
 new file mode 100644
-index 000000000000..331788077b20
+index 000000000000..edb36a7b2730
 --- /dev/null
 +++ b/nocts_cata_mod_DDA/mod_interactions/Arcana/books.json
-@@ -0,0 +1,135 @@
+@@ -0,0 +1,169 @@
 +[
 +  {
 +    "id": "encyclopedia_arcana",
@@ -1396,12 +1396,36 @@ index 000000000000..331788077b20
 +    "read_fun": -5
 +  },
 +  {
++    "id": "encyclopedia_incantation",
++    "type": "ITEM",
++    "subtypes": [ "BOOK" ],
++    "category": "manuals",
++    "looks_like": "textbook_chemistry",
++    "name": { "str_sp": "Rebuilding Civilization: Incantation" },
++    "description": "The incantation volume of the Rebuilding Civilization encyclopedia.  This book contains everything about invoking otherworldly forces in extremely fine detail.  This book is so technical, longwinded and dry that even bookworms and fast readers would find it hard to read.  Literally any other book on the subject would be a more efficient way to learn but if the books you have are missing specific information then this is a good substitute until you find something better.",
++    "weight": "1800 g",
++    "volume": "2000 ml",
++    "price": "100 USD",
++    "price_postapoc": "10 USD",
++    "melee_damage": { "bash": 4 },
++    "material": [ "paper" ],
++    "symbol": "?",
++    "color": "blue",
++    "read_skill": "magic",
++    "required_level": 0,
++    "max_level": 10,
++    "intelligence": 12,
++    "time": "60 m",
++    "read_fun": -5
++  },
++  {
 +    "id": "encylopedias_rare",
 +    "copy-from": "encylopedias_rare",
 +    "type": "item_group",
 +    "extend": {
 +      "items": [
-+        [ "encyclopedia_arcana", 1 ]
++        [ "encyclopedia_arcana", 1 ],
++        [ "encyclopedia_incantation", 1 ]
 +      ]
 +    }
 +  },
@@ -1411,7 +1435,8 @@ index 000000000000..331788077b20
 +    "type": "item_group",
 +    "extend": {
 +      "items": [
-+        [ "encyclopedia_arcana", 1 ]
++        [ "encyclopedia_arcana", 1 ],
++        [ "encyclopedia_incantation", 1 ]
 +      ]
 +    }
 +  },
@@ -1421,7 +1446,8 @@ index 000000000000..331788077b20
 +    "type": "item_group",
 +    "extend": {
 +      "items": [
-+        [ "encyclopedia_arcana", 1 ]
++        [ "encyclopedia_arcana", 1 ],
++        [ "encyclopedia_incantation", 1 ]
 +      ]
 +    }
 +  },
@@ -1431,7 +1457,8 @@ index 000000000000..331788077b20
 +    "type": "item_group",
 +    "extend": {
 +      "items": [
-+        { "item": "encyclopedia_arcana", "prob": 1 }
++        [ "encyclopedia_arcana", 1 ],
++        [ "encyclopedia_incantation", 1 ]
 +      ]
 +    }
 +  },
@@ -1441,7 +1468,8 @@ index 000000000000..331788077b20
 +    "type": "item_group",
 +    "extend": {
 +      "items": [
-+        { "item": "encyclopedia_arcana", "prob": 1 }
++        [ "encyclopedia_arcana", 1 ],
++        [ "encyclopedia_incantation", 1 ]
 +      ]
 +    }
 +  },
@@ -1451,7 +1479,8 @@ index 000000000000..331788077b20
 +    "type": "item_group",
 +    "extend": {
 +      "items": [
-+        { "item": "encyclopedia_arcana", "prob": 1 }
++        [ "encyclopedia_arcana", 1 ],
++        [ "encyclopedia_incantation", 1 ]
 +      ]
 +    }
 +  },
@@ -1461,7 +1490,8 @@ index 000000000000..331788077b20
 +    "type": "item_group",
 +    "extend": {
 +      "items": [
-+        { "item": "encyclopedia_arcana", "prob": 1 }
++        [ "encyclopedia_arcana", 1 ],
++        [ "encyclopedia_incantation", 1 ]
 +      ]
 +    }
 +  },
@@ -1471,7 +1501,8 @@ index 000000000000..331788077b20
 +    "type": "item_group",
 +    "extend": {
 +      "items": [
-+        { "item": "encyclopedia_arcana", "prob": 5 }
++        [ "encyclopedia_arcana", 1 ],
++        [ "encyclopedia_incantation", 1 ]
 +      ]
 +    }
 +  },
@@ -1481,7 +1512,8 @@ index 000000000000..331788077b20
 +    "type": "item_group",
 +    "extend": {
 +      "items": [
-+        { "item": "encyclopedia_arcana", "prob": 5 }
++        [ "encyclopedia_arcana", 1 ],
++        [ "encyclopedia_incantation", 1 ]
 +      ]
 +    }
 +  },
@@ -1491,7 +1523,8 @@ index 000000000000..331788077b20
 +    "type": "item_group",
 +    "extend": {
 +      "items": [
-+        { "item": "encyclopedia_arcana", "prob": 1 }
++        [ "encyclopedia_arcana", 1 ],
++        [ "encyclopedia_incantation", 1 ]
 +      ]
 +    }
 +  },
@@ -1501,7 +1534,8 @@ index 000000000000..331788077b20
 +    "type": "item_group",
 +    "extend": {
 +      "items": [
-+        { "item": "encyclopedia_arcana", "prob": 1 }
++        [ "encyclopedia_arcana", 1 ],
++        [ "encyclopedia_incantation", 1 ]
 +      ]
 +    }
 +  }
