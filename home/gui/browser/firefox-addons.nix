@@ -2,10 +2,10 @@
   {
     "adblock-plus" = buildMozillaXpiAddon {
       pname = "adblock-plus";
-      version = "4.49.0";
+      version = "4.50.0";
       addonId = "{d10d0bf8-f5b5-c8b4-a8b2-2b9879e08c5d}";
-      url = "https://addons.mozilla.org/firefox/downloads/file/5173498/adblock_plus-4.49.0.xpi";
-      sha256 = "e4657d0c1fc81910a379c3745e8e9be7362880cbf86735d47d9b5c01118bfe51";
+      url = "https://addons.mozilla.org/firefox/downloads/file/5203135/adblock_plus-4.50.0.xpi";
+      sha256 = "9be34c192276bbe27e13a1e13e2ac449c521d16d7a137594cd5ee30c77a826a2";
       meta = with lib;
       {
         homepage = "https://adblockplus.org/";

@@ -110,7 +110,7 @@ in
     hybridreverb2
     infamousplugins
     ingen
-    ir-lv2
+    #ir-lv2
     jamin
     jc303
     kapitonov-plugins-pack
@@ -131,7 +131,7 @@ in
     magnetophonDSP.pluginUtils
     magnetophonDSP.RhythmDelay
     magnetophonDSP.shelfMultiBand
-    magnetophonDSP.VoiceOfFaust
+    #magnetophonDSP.VoiceOfFaust
     master_me
     mda_lv2
     melmatcheq-lv2
@@ -159,7 +159,7 @@ in
     open-music-kontrollers.orbit
     open-music-kontrollers.router
     open-music-kontrollers.sherlock
-    open-music-kontrollers.synthpod
+    #open-music-kontrollers.synthpod
     open-music-kontrollers.vm
     openutau
     opnplug
