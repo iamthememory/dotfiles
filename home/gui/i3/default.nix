@@ -43,6 +43,9 @@
     "9:misc" = [ ];
   };
 
+  # Allow using regular alt-click, hopefully.
+  xsession.windowManager.i3.config.floating.modifier = "Mod1+Control";
+
   # Don't change window focus to follow the mouse.
   # Steam doesn't like this, and leaving the mouse over where notifications
   # appear can lead to unexpected focus switching.
@@ -96,4 +99,9 @@
 
   # Start new workspaces with a tabbed layout.
   xsession.windowManager.i3.config.workspaceLayout = "tabbed";
+
+  # Disable tiling drag.
+  xsession.windowManager.i3.extraConfig = ''
+    tiling_drag off
+  '';
 }
