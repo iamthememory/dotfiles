@@ -2,10 +2,10 @@
   {
     "adblock-plus" = buildMozillaXpiAddon {
       pname = "adblock-plus";
-      version = "4.50.0";
+      version = "4.54.0";
       addonId = "{d10d0bf8-f5b5-c8b4-a8b2-2b9879e08c5d}";
-      url = "https://addons.mozilla.org/firefox/downloads/file/5203135/adblock_plus-4.50.0.xpi";
-      sha256 = "9be34c192276bbe27e13a1e13e2ac449c521d16d7a137594cd5ee30c77a826a2";
+      url = "https://addons.mozilla.org/firefox/downloads/file/5336349/adblock_plus-4.54.0.xpi";
+      sha256 = "44f2cf68c1db0f623f0288c037d7816b99c27f78cfa1cf8e067dafb940ec5e33";
       meta = with lib;
       {
         homepage = "https://adblockplus.org/";
@@ -44,10 +44,10 @@
     };
     "adnauseam" = buildMozillaXpiAddon {
       pname = "adnauseam";
-      version = "3.29.2";
+      version = "3.29.4";
       addonId = "adnauseam@rednoise.org";
-      url = "https://addons.mozilla.org/firefox/downloads/file/5058842/adnauseam-3.29.2.xpi";
-      sha256 = "a8384213e05e87b7d18a7e710604c482a91e1dcc45205b074bf7d9b9454b1064";
+      url = "https://addons.mozilla.org/firefox/downloads/file/5248814/adnauseam-3.29.4.xpi";
+      sha256 = "dfd9f2f5e81abf89907d5ddb5038fe5c0972bf24c520b5fd58d8109a50b18804";
       meta = with lib;
       {
         homepage = "https://adnauseam.io";
@@ -58,6 +58,7 @@
           "dns"
           "menus"
           "privacy"
+          "publicSuffix"
           "storage"
           "tabs"
           "unlimitedStorage"

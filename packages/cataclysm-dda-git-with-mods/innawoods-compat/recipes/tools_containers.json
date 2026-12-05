@@ -73,23 +73,5 @@
       [ [ "forge", 5 ] ]
     ],
     "components": [ [ [ "glass_shard", 1 ], [ "flask_glass", 1 ], [ "marble", 25 ] ] ]
-  },
-  {
-    "type": "recipe",
-    "result": "bag_canvas_small",
-    "id_suffix": "innawoods",
-    "copy-from": "bag_canvas_small",
-    "autolearn": true,
-    "using": [ [ "filament", 50 ], [ "cordage_short", 1 ] ],
-    "components": [ [ [ "sheet_cotton_patchwork", 1 ], [ "sheet_cotton", 1 ], [ "sheet_fibercloth", 1 ] ] ]
-  },
-  {
-    "type": "recipe",
-    "result": "bag_canvas",
-    "id_suffix": "innawoods",
-    "copy-from": "bag_canvas",
-    "autolearn": true,
-    "using": [ [ "filament", 300 ], [ "cordage", 1 ] ],
-    "components": [ [ [ "sheet_cotton_patchwork", 4 ], [ "sheet_cotton", 4 ], [ "sheet_fibercloth", 4 ] ] ]
   }
 ]
