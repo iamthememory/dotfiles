@@ -1,8 +1,8 @@
 diff --git a/src/crafting_gui_helpers.cpp b/src/crafting_gui_helpers.cpp
-index b6a2ba6b7746..4e835df5e02d 100644
+index 64bfa7ae282d..1379b262b7e9 100644
 --- a/src/crafting_gui_helpers.cpp
 +++ b/src/crafting_gui_helpers.cpp
-@@ -261,7 +261,8 @@ craft_confirm_result can_start_craft(
+@@ -303,7 +303,8 @@ craft_confirm_result can_start_craft(
      if( !avail.can_craft_recipe || !avail.crafter_has_primary_skill ) {
          return craft_confirm_result::cannot_craft;
      }

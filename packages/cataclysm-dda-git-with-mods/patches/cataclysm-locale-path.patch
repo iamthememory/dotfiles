@@ -1,5 +1,5 @@
 diff --git a/src/translations.cpp b/src/translations.cpp
-index 84f1ec26860b..2b0833319590 100644
+index 6efab4ba25fb..b58f13326486 100644
 --- a/src/translations.cpp
 +++ b/src/translations.cpp
 @@ -52,13 +52,11 @@ std::string locale_dir()

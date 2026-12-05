@@ -1,8 +1,8 @@
 diff --git a/src/item.h b/src/item.h
-index 42294e59c9e0..dafa9ab29c8b 100644
+index 841b2d258e38..e0d647c975c6 100644
 --- a/src/item.h
 +++ b/src/item.h
-@@ -1194,7 +1194,7 @@ class item : public visitable
+@@ -1225,7 +1225,7 @@ class item
           * Set item @ref rot to a random value. If the item is a container
           * (such as MRE) - processes its contents recursively.
           */
@@ -12,10 +12,10 @@ index 42294e59c9e0..dafa9ab29c8b 100644
          /**
           * Get minimum time for this item or any of its contents to rot, ignoring
 diff --git a/src/item_degrade.cpp b/src/item_degrade.cpp
-index b127a4969ee8..3e24dacd7d32 100644
+index 127567c20b2a..54f4ac9f993f 100644
 --- a/src/item_degrade.cpp
 +++ b/src/item_degrade.cpp
-@@ -474,8 +474,18 @@ void item::set_rot( time_duration val )
+@@ -492,8 +492,18 @@ void item::set_rot( time_duration val )
      rot = val;
  }
  
@@ -35,7 +35,7 @@ index b127a4969ee8..3e24dacd7d32 100644
      if( is_comestible() && get_comestible()->spoils > 0_turns ) {
          const time_duration age_from_zero = calendar::turn - calendar::start_of_cataclysm;
          const time_duration cap = get_shelf_life() * 2;
-@@ -494,7 +504,7 @@ void item::randomize_rot()
+@@ -512,7 +522,7 @@ void item::randomize_rot()
      for( item_pocket *pocket : contents.get_container_pockets() ) {
          if( pocket->spoil_multiplier() > 0.0f ) {
              for( item *subitem : pocket->all_items_top() ) {
@@ -44,11 +44,11 @@ index b127a4969ee8..3e24dacd7d32 100644
              }
          }
      }
-diff --git a/src/map.cpp b/src/map.cpp
-index e91afeb55ad4..603de7e72c5b 100644
---- a/src/map.cpp
-+++ b/src/map.cpp
-@@ -6358,11 +6358,13 @@ void map::process_items_in_submap( submap &current_submap, const tripoint_rel_sm
+diff --git a/src/map_items.cpp b/src/map_items.cpp
+index 06fff83a1440..d97a31dee304 100644
+--- a/src/map_items.cpp
++++ b/src/map_items.cpp
+@@ -1175,11 +1175,13 @@ void map::process_items_in_submap( submap &current_submap, const tripoint_rel_sm
  
          float spoil_multiplier = 1.0f;
  
@@ -63,12 +63,12 @@ index e91afeb55ad4..603de7e72c5b 100644
 +            furn.has_flag( ter_furn_flag::TFLAG_SEALED );
  
          map_stack items = i_at( map_location );
-         process_map_items( *this, items, active_item_ref.item_ref, active_item_ref.parent,
+         process_map_items( *this, items, active_item_ref.item_ref, active_item_ref.parent, map_location,
 diff --git a/src/mapgen.cpp b/src/mapgen.cpp
-index 65e186381c14..189eaebf5ed6 100644
+index 7ac1a5d96786..516e176438c2 100644
 --- a/src/mapgen.cpp
 +++ b/src/mapgen.cpp
-@@ -6969,6 +6969,7 @@ std::vector<item *> map::place_items(
+@@ -6714,6 +6714,7 @@ std::vector<item *> map::place_items(
      const int ammo, const std::string &faction )
  {
      std::vector<item *> res;
@@ -76,7 +76,7 @@ index 65e186381c14..189eaebf5ed6 100644
  
      if( chance > 100 || chance <= 0 ) {
          debugmsg( "map::place_items() called with an invalid chance (%d)", chance );
-@@ -7004,10 +7005,11 @@ std::vector<item *> map::place_items(
+@@ -6749,10 +6750,11 @@ std::vector<item *> map::place_items(
              tries++;
          } while( is_valid_terrain( p ) && tries < 20 );
          if( tries < 20 ) {
@@ -89,7 +89,7 @@ index 65e186381c14..189eaebf5ed6 100644
                  }
              };
  
-@@ -7045,7 +7047,9 @@ std::vector<item *> map::place_items(
+@@ -6790,7 +6792,9 @@ std::vector<item *> map::place_items(
              }
          }
      }
@@ -98,9 +98,9 @@ index 65e186381c14..189eaebf5ed6 100644
 +        item* e = std::get<0>( itemtuple );
 +        tripoint_bub_ms& p = std::get<1>( itemtuple );
          if( e->is_tool() || e->is_gun() || e->is_magazine() ) {
-             if( rng( 0, 99 ) < magazine && e->magazine_default() && !e->magazine_integral() &&
-                 !e->magazine_current() ) {
-@@ -7056,7 +7060,7 @@ std::vector<item *> map::place_items(
+             const std::vector<itype_id> well_defaults = e->magazines_default();
+             const bool is_multi_well = well_defaults.size() > 1;
+@@ -6812,7 +6816,7 @@ std::vector<item *> map::place_items(
              }
          }
  
@@ -110,10 +110,10 @@ index 65e186381c14..189eaebf5ed6 100644
          e->set_owner( faction_id( faction ) );
      }
 diff --git a/src/monster.cpp b/src/monster.cpp
-index 146d573190cc..0f3f31de8b7a 100644
+index 1a40be0582b0..6bc1fd54b6b1 100644
 --- a/src/monster.cpp
 +++ b/src/monster.cpp
-@@ -3318,7 +3318,7 @@ void monster::drop_items_on_death( map *here, item *corpse ) const
+@@ -3500,7 +3500,7 @@ void monster::drop_items_on_death( map *here, item *corpse ) const
                                    spawn_flags::use_spawn_rate );
  
      for( item &e : new_items ) {

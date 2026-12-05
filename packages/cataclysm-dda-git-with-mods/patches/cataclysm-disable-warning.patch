@@ -1,8 +1,8 @@
 diff --git a/src/requirements.cpp b/src/requirements.cpp
-index 0f7bb392e51d..e0edcdba65e7 100644
+index f98705d23396..cda6f180dec2 100644
 --- a/src/requirements.cpp
 +++ b/src/requirements.cpp
-@@ -1715,7 +1715,7 @@ deduped_requirement_data::deduped_requirement_data( const requirement_data &in,
+@@ -1821,7 +1821,7 @@ deduped_requirement_data::deduped_requirement_data( const requirement_data &in,
          // sanity check to prevent things getting too far out of control.
          // The worst case in the core game currently is boots_fur
          // with 114 alternatives.
@@ -12,10 +12,10 @@ index 0f7bb392e51d..e0edcdba65e7 100644
              debugmsg( "Construction of deduped_requirement_data generated too many alternatives.  "
                        "The recipe %1s should be simplified.  See the Recipe section in "
 diff --git a/src/scenario.cpp b/src/scenario.cpp
-index c9f04b20d84b..bc9285b5e225 100644
+index 4f41d5da78d5..26b29a76bc10 100644
 --- a/src/scenario.cpp
 +++ b/src/scenario.cpp
-@@ -259,7 +259,9 @@ void scenario::check() const
+@@ -262,7 +262,9 @@ void scenario::check() const
      std::unordered_set<string_id<profession>> professions_set;
      for( const auto &p : professions ) {
          if( professions_set.count( p ) == 1 ) {

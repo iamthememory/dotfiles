@@ -1,5 +1,5 @@
 diff --git a/data/mods/Xedra_Evolved/skills.json b/data/mods/Xedra_Evolved/skills.json
-index e7ecc46dc346..92ba5fa7e5e2 100644
+index bb3b96185e24..92ba5fa7e5e2 100644
 --- a/data/mods/Xedra_Evolved/skills.json
 +++ b/data/mods/Xedra_Evolved/skills.json
 @@ -43,7 +43,6 @@
@@ -7,7 +7,7 @@ index e7ecc46dc346..92ba5fa7e5e2 100644
      "time_to_attack": { "min_time": 60, "base_time": 200, "time_reduction_per_level": 14 },
      "display_category": "display_interaction",
 -    "sort_rank": 26750,
--    "requires_any_traits": [ "ARVORE", "SALAMANDER", "CHANGELING_MAGIC" ]
+-    "requires_any_traits": [ "ARVORE", "SALAMANDER", "SYLPH", "CHANGELING_MAGIC" ]
 +    "sort_rank": 26750
    }
  ]

@@ -352,10 +352,10 @@ index 322fed71216e..6bb6915c88a4 100644
    {
      "type": "mapgen",
 diff --git a/src/activity_actor.cpp b/src/activity_actor.cpp
-index 1f5bf0cc250d..5b843dd75622 100644
+index e5c35915d6d4..9b93ce3dcc16 100644
 --- a/src/activity_actor.cpp
 +++ b/src/activity_actor.cpp
-@@ -2193,7 +2193,7 @@ void read_activity_actor::do_turn( player_activity &act, Character &who )
+@@ -2197,7 +2197,7 @@ void read_activity_actor::do_turn( player_activity &act, Character &who )
          return;
      }
  
@@ -365,10 +365,10 @@ index 1f5bf0cc250d..5b843dd75622 100644
                  integrated_ar       - implant                                         = potentially infinite
                  ar_glasses_advanced - max 300 charges from disposable light battery   = 25 hours of reading
 diff --git a/src/activity_item_handling.cpp b/src/activity_item_handling.cpp
-index dfe57ea5bfae..bf22fb648f45 100644
+index 910a11f7768a..411fe954dbc6 100644
 --- a/src/activity_item_handling.cpp
 +++ b/src/activity_item_handling.cpp
-@@ -3814,7 +3814,8 @@ bool multi_farm_activity_actor::multi_activity_do( Character &you,
+@@ -4044,7 +4044,8 @@ bool multi_farm_activity_actor::multi_activity_do( Character &you,
      } else if( reason == do_activity_reason::NEEDS_TILLING &&
                 here.has_flag( ter_furn_flag::TFLAG_PLOWABLE, src_loc ) &&
                 you.has_unreserved_quality( qual_DIG, 1 ) && !here.has_furn( src_loc ) ) {
@@ -379,7 +379,7 @@ index dfe57ea5bfae..bf22fb648f45 100644
          return false;
      } else if( reason == do_activity_reason::NEEDS_PLANTING ) {
 diff --git a/src/butchery.cpp b/src/butchery.cpp
-index e38a1ee6bcaa..cd409eaeb878 100644
+index d11e3f201139..01715a5985b6 100644
 --- a/src/butchery.cpp
 +++ b/src/butchery.cpp
 @@ -34,6 +34,7 @@
@@ -390,7 +390,7 @@ index e38a1ee6bcaa..cd409eaeb878 100644
  #include "output.h"
  #include "player_activity.h"
  #include "pocket_type.h"
-@@ -421,6 +422,8 @@ int butcher_time_to_cut( Character &you, const item &corpse_item, const butcher_
+@@ -422,6 +423,8 @@ int butcher_time_to_cut( Character &you, const item &corpse_item, const butcher_
      // At factor 0, base 100 time_to_cut remains 100. At factor 50, it's 50 , at factor 75 it's 25
      time_to_cut *= std::max( 25, 100 - factor );
  
@@ -399,7 +399,7 @@ index e38a1ee6bcaa..cd409eaeb878 100644
      switch( action ) {
          case butcher_type::QUICK:
              break;
-@@ -430,11 +433,13 @@ int butcher_time_to_cut( Character &you, const item &corpse_item, const butcher_
+@@ -431,11 +434,13 @@ int butcher_time_to_cut( Character &you, const item &corpse_item, const butcher_
              }
              break;
          case butcher_type::FULL:
@@ -417,7 +417,7 @@ index e38a1ee6bcaa..cd409eaeb878 100644
              break;
          case butcher_type::FIELD_DRESS:
          case butcher_type::SKIN:
-@@ -494,6 +499,7 @@ int butcher_time_to_cut( Character &you, const item &corpse_item, const butcher_
+@@ -495,6 +500,7 @@ int butcher_time_to_cut( Character &you, const item &corpse_item, const butcher_
      }
  
      time_to_cut *= ( 1.0f - ( get_player_character().get_num_crafting_helpers( 3 ) / 10.0f ) );
@@ -425,7 +425,7 @@ index e38a1ee6bcaa..cd409eaeb878 100644
      return time_to_cut;
  }
  
-@@ -605,6 +611,7 @@ static std::vector<item> create_charge_items( const itype *drop, int count,
+@@ -606,6 +612,7 @@ static std::vector<item> create_charge_items( const itype *drop, int count,
          const harvest_entry &entry, const item *corpse_item, const Character &you )
  {
      std::vector<item> objs;
@@ -433,7 +433,7 @@ index e38a1ee6bcaa..cd409eaeb878 100644
      while( count > 0 ) {
          item obj( drop, calendar::turn, 1 );
          obj.charges = std::min( count, DEFAULT_TILE_VOLUME / obj.volume() );
-@@ -613,7 +620,7 @@ static std::vector<item> create_charge_items( const itype *drop, int count,
+@@ -614,7 +621,7 @@ static std::vector<item> create_charge_items( const itype *drop, int count,
          if( obj.has_temperature() ) {
              obj.set_item_temperature( corpse_item->temperature );
              if( obj.goes_bad() ) {
@@ -442,7 +442,7 @@ index e38a1ee6bcaa..cd409eaeb878 100644
              }
          }
          for( const flag_id &flg : entry.flags ) {
-@@ -697,6 +704,8 @@ bool butchery_drops_harvest( butchery_data bt, Character &you )
+@@ -699,6 +706,8 @@ bool butchery_drops_harvest( butchery_data bt, Character &you )
      map &here = get_map();
      const tripoint_bub_ms corpse_loc = bt.corpse.pos_bub( here );
  
@@ -451,7 +451,7 @@ index e38a1ee6bcaa..cd409eaeb878 100644
      for( const harvest_entry &entry : ( action == butcher_type::DISSECT &&
                                          !mt.dissect.is_empty() ) ? *mt.dissect : *mt.harvest ) {
          const int skill_level = butchery_dissect_skill_level( you, tool_quality, entry.type );
-@@ -856,7 +865,7 @@ bool butchery_drops_harvest( butchery_data bt, Character &you )
+@@ -858,7 +867,7 @@ bool butchery_drops_harvest( butchery_data bt, Character &you )
                  if( obj.has_temperature() ) {
                      obj.set_item_temperature( corpse_item.temperature );
                      if( obj.goes_bad() ) {
@@ -460,7 +460,7 @@ index e38a1ee6bcaa..cd409eaeb878 100644
                      }
                  }
                  for( const flag_id &flg : entry.flags ) {
-@@ -888,7 +897,7 @@ bool butchery_drops_harvest( butchery_data bt, Character &you )
+@@ -890,7 +899,7 @@ bool butchery_drops_harvest( butchery_data bt, Character &you )
                  if( obj.has_temperature() ) {
                      obj.set_item_temperature( corpse_item.temperature );
                      if( obj.goes_bad() ) {
@@ -469,20 +469,20 @@ index e38a1ee6bcaa..cd409eaeb878 100644
                      }
                  }
                  for( const flag_id &flg : entry.flags ) {
-@@ -942,7 +951,7 @@ bool butchery_drops_harvest( butchery_data bt, Character &you )
+@@ -946,7 +955,7 @@ bool butchery_drops_harvest( butchery_data bt, Character &you )
              item ruined_parts( leftover_id, calendar::turn );
              ruined_parts.set_mtype( &mt );
              ruined_parts.set_item_temperature( corpse_item.temperature );
 -            ruined_parts.set_rot( corpse_item.get_rot() );
 +            ruined_parts.set_rot( corpse_rot_multiplier * corpse_item.get_rot() );
-             if( !you.backlog.empty() && you.backlog.front().id() == ACT_MULTIPLE_BUTCHER ) {
-                 ruined_parts.set_var( "activity_var", you.name );
-             }
+             if( !you.backlog.empty() && (
+                     you.backlog.front().id() == ACT_MULTIPLE_BUTCHER ||
+                     you.backlog.front().id() == ACT_MULTIPLE_DISSECT ) ) {
 diff --git a/src/character.cpp b/src/character.cpp
-index 54564daa1a36..834b6cc1e697 100644
+index 31dc17915ec3..0252017ec077 100644
 --- a/src/character.cpp
 +++ b/src/character.cpp
-@@ -381,6 +381,7 @@ static const trait_id trait_VISCOUS( "VISCOUS" );
+@@ -382,6 +382,7 @@ static const trait_id trait_VISCOUS( "VISCOUS" );
  static const std::set<material_id> ferric = { material_iron, material_steel, material_budget_steel, material_ch_steel, material_hc_steel, material_lc_steel, material_mc_steel, material_qt_steel };
  
  static const std::string player_base_stamina_burn_rate( "PLAYER_BASE_STAMINA_BURN_RATE" );
@@ -561,10 +561,10 @@ index 54564daa1a36..834b6cc1e697 100644
      return ret;
  }
 diff --git a/src/character_health.cpp b/src/character_health.cpp
-index 9d7453568d64..4c74cfa3f8c1 100644
+index b4aa393344d8..a78431eb8b67 100644
 --- a/src/character_health.cpp
 +++ b/src/character_health.cpp
-@@ -528,7 +528,7 @@ int Character::calc_focus_equilibrium( bool ignore_pain ) const
+@@ -531,7 +531,7 @@ int Character::calc_focus_equilibrium( bool ignore_pain ) const
              // apply a penalty when we're actually learning something
              const SkillLevel &skill_level = get_skill_level_object( bt->skill );
              if( skill_level.can_train() && skill_level < bt->level ) {
@@ -574,10 +574,10 @@ index 9d7453568d64..4c74cfa3f8c1 100644
          }
      }
 diff --git a/src/creature.cpp b/src/creature.cpp
-index 4677e4003b43..628f6a544aec 100644
+index 1d14e0a32ecc..014a1ec79a2e 100644
 --- a/src/creature.cpp
 +++ b/src/creature.cpp
-@@ -240,6 +240,10 @@ void Creature::setpos( const tripoint_abs_ms &p, bool check_gravity/* = true*/ )
+@@ -249,6 +249,10 @@ void Creature::setpos( const tripoint_abs_ms &p, bool check_gravity/* = true*/ )
  
  bool Creature::will_be_cramped_in_vehicle_tile( map &here, const tripoint_abs_ms &loc ) const
  {
@@ -589,10 +589,10 @@ index 4677e4003b43..628f6a544aec 100644
      if( !vp_there ) {
          return false;
 diff --git a/src/iexamine.cpp b/src/iexamine.cpp
-index ac9d607dc55e..7ee2e9edc545 100644
+index a3a32b4d6a8f..8ac6668d23e7 100644
 --- a/src/iexamine.cpp
 +++ b/src/iexamine.cpp
-@@ -2898,11 +2898,16 @@ void iexamine::harvest_plant( Character &you, const tripoint_bub_ms &examp, bool
+@@ -2896,11 +2896,16 @@ void iexamine::harvest_plant( Character &you, const tripoint_bub_ms &examp, bool
  
              int skillLevel = round( you.get_skill_level( skill_survival ) );
              ///\EFFECT_SURVIVAL increases number of plants harvested from a seed
@@ -612,7 +612,7 @@ index ac9d607dc55e..7ee2e9edc545 100644
              for( item &i : get_harvest_items( type, plant_count, seedCount, true ) ) {
                  if( from_activity ) {
                      i.set_var( "activity_var", you.name );
-@@ -7639,7 +7644,10 @@ iexamine_functions iexamine_functions_from_string( const std::string &function_n
+@@ -7653,7 +7658,10 @@ iexamine_functions iexamine_functions_from_string( const std::string &function_n
  void iexamine::practice_survival_while_foraging( Character &who )
  {
      ///\EFFECT_INT Intelligence caps survival skill gains from foraging
@@ -625,10 +625,10 @@ index ac9d607dc55e..7ee2e9edc545 100644
      const int max_exp = 2 * ( max_forage_skill - static_cast<int>( who.get_skill_level(
                                    skill_survival ) ) );
 diff --git a/src/item_degrade.cpp b/src/item_degrade.cpp
-index 38bc8ca551d2..e2dc55d61eaa 100644
+index 127567c20b2a..0ea0c3472bee 100644
 --- a/src/item_degrade.cpp
 +++ b/src/item_degrade.cpp
-@@ -449,7 +449,7 @@ time_duration item::get_shelf_life() const
+@@ -460,7 +460,7 @@ time_duration item::get_shelf_life() const
          if( is_comestible() ) {
              return get_comestible()->spoils;
          } else if( is_corpse() ) {
@@ -637,7 +637,7 @@ index 38bc8ca551d2..e2dc55d61eaa 100644
          }
      }
      return 0_turns;
-@@ -599,7 +599,7 @@ void item::calc_rot( units::temperature temp, const float spoil_modifier,
+@@ -610,7 +610,7 @@ void item::calc_rot( units::temperature temp, const float spoil_modifier,
      // rot modifier
      float factor = spoil_modifier;
      if( is_corpse() && has_flag( flag_FIELD_DRESS ) ) {
@@ -647,7 +647,7 @@ index 38bc8ca551d2..e2dc55d61eaa 100644
      if( has_own_flag( flag_MUSHY ) ) {
          factor *= 3.0;
 diff --git a/src/item_factory.cpp b/src/item_factory.cpp
-index fea3fcea8e06..a0d40339ff7e 100644
+index 0b30ccdf5a33..2ad864f47ed5 100644
 --- a/src/item_factory.cpp
 +++ b/src/item_factory.cpp
 @@ -541,6 +541,20 @@ void Item_factory::finalize_pre( itype &obj )
@@ -685,10 +685,10 @@ index fea3fcea8e06..a0d40339ff7e 100644
  
      // recurse into subtypes, adding self as substitution for all items in the subtypes chain
 diff --git a/src/item_info.cpp b/src/item_info.cpp
-index fe5468dd3461..2d1591422f34 100644
+index bf17a77de845..9333d20772c3 100644
 --- a/src/item_info.cpp
 +++ b/src/item_info.cpp
-@@ -4332,7 +4332,7 @@ void item::final_info( std::vector<iteminfo> &info, const iteminfo_query *parts,
+@@ -4395,7 +4395,7 @@ void item::final_info( std::vector<iteminfo> &info, const iteminfo_query *parts,
          []( const vpart_info & vp ) {
              return !vp.has_flag( vpart_bitflags::VPFLAG_APPLIANCE ) &&
                     !vp.has_flag( "NO_INSTALL_HIDDEN" ) &&
@@ -698,7 +698,7 @@ index fe5468dd3461..2d1591422f34 100644
  
          print_parts( vparts, _( "You could install it as an appliance: %s" ),
 diff --git a/src/item_pocket.cpp b/src/item_pocket.cpp
-index 1564eaa8d7ff..5217976c3140 100644
+index 8cfe6b31c5da..9485a900bc2c 100644
 --- a/src/item_pocket.cpp
 +++ b/src/item_pocket.cpp
 @@ -41,6 +41,7 @@
@@ -725,16 +725,16 @@ index 1564eaa8d7ff..5217976c3140 100644
  
  units::volume item_pocket::remaining_volume() const
 diff --git a/src/iuse.cpp b/src/iuse.cpp
-index 1f65e8e87da9..819d32796429 100644
+index bbc7c31779ef..b13448fa4713 100644
 --- a/src/iuse.cpp
 +++ b/src/iuse.cpp
-@@ -2571,7 +2571,8 @@ std::optional<int> iuse::makemound( Character *p, item *it, const tripoint_bub_m
+@@ -2578,7 +2578,8 @@ std::optional<int> iuse::makemound( Character *p, item_location &it, const tripo
      if( here.has_flag( ter_furn_flag::TFLAG_PLOWABLE, pnt ) &&
          !here.has_flag( ter_furn_flag::TFLAG_PLANT, pnt ) ) {
          p->add_msg_if_player( _( "You start churning up the earth here." ) );
--        p->assign_activity( churn_activity_actor( 18000, item_location( *p, it ) ) );
+-        p->assign_activity( churn_activity_actor( 18000, it ) );
 +        p->assign_activity( churn_activity_actor(
-+                    ::get_option<int>( "DIRT_CHURN_SECONDS" ) * 100, item_location( *p, it ) ) );
++                    ::get_option<int>( "DIRT_CHURN_SECONDS" ) * 100, it ) );
          p->activity.placement = here.get_abs( pnt );
          return 1;
      } else {
@@ -774,41 +774,58 @@ index acd1ca60046e..f9ab210f4bff 100644
      mod_mana( guy, std::floor( ratio * std::max( 0.0,
                                 guy.calculate_by_enchantment( static_cast<double>( max_mana(
 diff --git a/src/map.cpp b/src/map.cpp
-index 342fb18df819..fff98fd6c318 100644
+index 0b01f3438941..0769fe8d5466 100644
 --- a/src/map.cpp
 +++ b/src/map.cpp
-@@ -81,6 +81,7 @@
+@@ -1304,6 +1304,8 @@ void map::actualize( const tripoint_rel_sm &grid )
+ 
+             restock_fruits( pnt, time_since_last_actualize );
+ 
++            regrow_plants( pnt, time_since_last_actualize );
++
+             produce_sap( pnt, time_since_last_actualize );
+ 
+             rad_scorch( pnt, time_since_last_actualize );
+diff --git a/src/map.h b/src/map.h
+index 9b40406e718b..61bc840cb96e 100644
+--- a/src/map.h
++++ b/src/map.h
+@@ -2094,6 +2094,9 @@ class map
+          * called the last time.
+          */
+         void restock_fruits( const tripoint_bub_ms &p, const time_duration &time_since_last_actualize );
++        bool grow_step_plant_out_of_forest( const tripoint_bub_ms &p );
++        bool grow_step_plant_in_forest( const tripoint_bub_ms &p );
++        void regrow_plants( const tripoint_bub_ms &p, const time_duration &time_since_last_actualize );
+         /**
+          * Produce sap on tapped maple trees
+          * @param p Location of tapped tree
+diff --git a/src/map_contextual.cpp b/src/map_contextual.cpp
+index 270364b3c67d..c057e3af5bff 100644
+--- a/src/map_contextual.cpp
++++ b/src/map_contextual.cpp
+@@ -53,10 +53,13 @@
+ #include "messages.h"
  #include "mongroup.h"
- #include "monster.h"
  #include "mtype.h"
 +#include "omdata.h"
++#include "options.h"
  #include "output.h"
- #include "overmap.h"
- #include "overmap_map_data_cache.h"
-@@ -90,6 +91,7 @@
- #include "power_network.h"
- #include "projectile.h"
- #include "ranged.h"
+ #include "overmapbuffer.h"
+ #include "pocket_type.h"
+ #include "point.h"
 +#include "regional_settings.h"
- #include "relic.h"
  #include "ret_val.h"
  #include "rng.h"
-@@ -223,6 +225,8 @@ static const material_id material_glass( "glass" );
+ #include "scent_map.h"
+@@ -102,9 +105,22 @@ json_flag_TEMPORARY_SHAPESHIFT_NO_HANDS( "TEMPORARY_SHAPESHIFT_NO_HANDS" );
  
  static const mtype_id mon_zombie( "mon_zombie" );
  
 +static const region_settings_terrain_furniture_id region_settings_default( "default" );
 +
- static const species_id species_FERAL( "FERAL" );
- 
- static const ter_str_id ter_t_bars( "t_bars" );
-@@ -243,11 +247,22 @@ static const ter_str_id ter_t_door_locked_alarm( "t_door_locked_alarm" );
- static const ter_str_id ter_t_door_locked_peep( "t_door_locked_peep" );
- static const ter_str_id ter_t_floor( "t_floor" );
- static const ter_str_id ter_t_floor_wax( "t_floor_wax" );
+ static const ter_str_id ter_t_dirt( "t_dirt" );
 +static const ter_str_id ter_t_forestfloor( "t_forestfloor" );
- static const ter_str_id ter_t_gas_pump( "t_gas_pump" );
- static const ter_str_id ter_t_gas_pump_smashed( "t_gas_pump_smashed" );
 +static const ter_str_id ter_t_grass_dead( "t_grass_dead" );
 +static const ter_str_id ter_t_grass_grazed( "t_grass_grazed" );
  static const ter_str_id ter_t_grass( "t_grass" );
@@ -817,15 +834,14 @@ index 342fb18df819..fff98fd6c318 100644
 +static const ter_str_id ter_t_grass_tall( "t_grass_tall" );
 +static const ter_str_id ter_t_moss( "t_moss" );
  static const ter_str_id ter_t_open_air( "t_open_air" );
- static const ter_str_id ter_t_reb_cage( "t_reb_cage" );
 +static const ter_str_id ter_t_region_shrub_forest( "t_region_shrub_forest" );
 +static const ter_str_id ter_t_region_tree_forest( "t_region_tree_forest" );
 +static const ter_str_id ter_t_region_shrub( "t_region_shrub" );
 +static const ter_str_id ter_t_region_tree( "t_region_tree" );
  static const ter_str_id ter_t_rock_floor( "t_rock_floor" );
- static const ter_str_id ter_t_rootcellar( "t_rootcellar" );
  static const ter_str_id ter_t_stump( "t_stump" );
-@@ -9682,7 +9697,7 @@ void map::grow_plant( const tripoint_bub_ms &p )
+ static const ter_str_id ter_t_tree_birch( "t_tree_birch" );
+@@ -1592,7 +1608,7 @@ void map::grow_plant( const tripoint_bub_ms &p )
              target_stage = pair.first;
          } // Don't break the loop for the case where time has been rewound.
          // Advance to the time of the next stage for the next iteration.
@@ -834,7 +850,7 @@ index 342fb18df819..fff98fd6c318 100644
      }
  
      const auto check_flag = []( const std::string & to_check ) {
-@@ -9723,6 +9738,128 @@ void map::grow_plant( const tripoint_bub_ms &p )
+@@ -1633,6 +1649,128 @@ void map::grow_plant( const tripoint_bub_ms &p )
      }
  }
  
@@ -963,29 +979,6 @@ index 342fb18df819..fff98fd6c318 100644
  void map::restock_fruits( const tripoint_bub_ms &p, const time_duration &time_since_last_actualize )
  {
      const ter_t &ter = this->ter( p ).obj();
-@@ -10004,6 +10141,8 @@ void map::actualize( const tripoint_rel_sm &grid )
- 
-             restock_fruits( pnt, time_since_last_actualize );
- 
-+            regrow_plants( pnt, time_since_last_actualize );
-+
-             produce_sap( pnt, time_since_last_actualize );
- 
-             rad_scorch( pnt, time_since_last_actualize );
-diff --git a/src/map.h b/src/map.h
-index 2629bc285226..384f82208891 100644
---- a/src/map.h
-+++ b/src/map.h
-@@ -2086,6 +2086,9 @@ class map
-          * called the last time.
-          */
-         void restock_fruits( const tripoint_bub_ms &p, const time_duration &time_since_last_actualize );
-+        bool grow_step_plant_out_of_forest( const tripoint_bub_ms &p );
-+        bool grow_step_plant_in_forest( const tripoint_bub_ms &p );
-+        void regrow_plants( const tripoint_bub_ms &p, const time_duration &time_since_last_actualize );
-         /**
-          * Produce sap on tapped maple trees
-          * @param p Location of tapped tree
 diff --git a/src/map_extras.cpp b/src/map_extras.cpp
 index e46ee084396e..ac6060ceacaf 100644
 --- a/src/map_extras.cpp
@@ -1049,10 +1042,10 @@ index 0104de3fbec2..f122692578f1 100644
      private:
          translation name_;
 diff --git a/src/mapgen.cpp b/src/mapgen.cpp
-index f75aeb4e00d2..c207baa59972 100644
+index 7ac1a5d96786..359de5658ff2 100644
 --- a/src/mapgen.cpp
 +++ b/src/mapgen.cpp
-@@ -2241,6 +2241,12 @@ class jmapgen_vending_machine : public jmapgen_piece_with_has_vehicle_collision
+@@ -2243,6 +2243,12 @@ class jmapgen_vending_machine : public jmapgen_piece_with_has_vehicle_collision
              } else {
                  group_id = mapgen_value<item_group_id>( "default_vending_machine" );
              }
@@ -1066,7 +1059,7 @@ index f75aeb4e00d2..c207baa59972 100644
          void apply( const mapgendata &dat, const jmapgen_int &x, const jmapgen_int &y, const jmapgen_int &z,
                      const std::string &/*context*/ ) const override {
 diff --git a/src/monattack.cpp b/src/monattack.cpp
-index efcb5f4904d4..52c173caed69 100644
+index 7127d168a1dc..d8992b33616a 100644
 --- a/src/monattack.cpp
 +++ b/src/monattack.cpp
 @@ -63,6 +63,7 @@
@@ -1077,7 +1070,7 @@ index efcb5f4904d4..52c173caed69 100644
  #include "output.h"
  #include "pathfinding.h"
  #include "pimpl.h"
-@@ -313,6 +314,9 @@ bool mattack::none( monster * )
+@@ -317,6 +318,9 @@ bool mattack::none( monster * )
  
  bool mattack::eat_crop( monster *z )
  {
@@ -1087,7 +1080,7 @@ index efcb5f4904d4..52c173caed69 100644
      std::optional<tripoint_bub_ms> target;
      int num_targets = 1;
      map &here = get_map();
-@@ -468,6 +472,9 @@ bool mattack::absorb_items( monster *z )
+@@ -472,6 +476,9 @@ bool mattack::absorb_items( monster *z )
  
  bool mattack::eat_food( monster *z )
  {
@@ -1097,7 +1090,7 @@ index efcb5f4904d4..52c173caed69 100644
      map &here = get_map();
      for( const tripoint_bub_ms &p : here.points_in_radius( z->pos_bub(), 1 ) ) {
          //Protect crop seeds from carnivores, give omnivores eat_crop special also
-@@ -504,6 +511,9 @@ bool mattack::eat_food( monster *z )
+@@ -508,6 +515,9 @@ bool mattack::eat_food( monster *z )
  
  bool mattack::eat_carrion( monster *z )
  {
@@ -1107,7 +1100,7 @@ index efcb5f4904d4..52c173caed69 100644
      map &here = get_map();
      for( const tripoint_bub_ms &p : here.points_in_radius( z->pos_bub(), 1 ) ) {
          // Don't snap up food RIGHT under the player's nose.
-@@ -530,6 +540,9 @@ bool mattack::eat_carrion( monster *z )
+@@ -534,6 +544,9 @@ bool mattack::eat_carrion( monster *z )
  
  bool mattack::graze( monster *z )
  {
@@ -1117,7 +1110,7 @@ index efcb5f4904d4..52c173caed69 100644
      map &here = get_map();
      //Grazers eat grass and entire plants or bushes. Toxic/inedible plants can be blacklisted with GRAZER_INEDIBLE.
      for( const tripoint_bub_ms &p : here.points_in_radius( z->pos_bub(), 1 ) ) {
-@@ -561,6 +574,9 @@ bool mattack::graze( monster *z )
+@@ -565,6 +578,9 @@ bool mattack::graze( monster *z )
  
  bool mattack::browse( monster *z )
  {
@@ -1128,10 +1121,10 @@ index efcb5f4904d4..52c173caed69 100644
      //Browsers eat fruit/nuts/etc off of seasonally harvestable plants and trees.
      for( const tripoint_bub_ms &p : here.points_in_radius( z->pos_bub(), 1 ) ) {
 diff --git a/src/mutation.cpp b/src/mutation.cpp
-index eadbf3f16f50..094036960380 100644
+index 2c43fdc0e685..2d88d070244f 100644
 --- a/src/mutation.cpp
 +++ b/src/mutation.cpp
-@@ -99,6 +99,7 @@ static const trait_id trait_M_BLOOM( "M_BLOOM" );
+@@ -100,6 +100,7 @@ static const trait_id trait_M_BLOOM( "M_BLOOM" );
  static const trait_id trait_M_FERTILE( "M_FERTILE" );
  static const trait_id trait_M_PROVENANCE( "M_PROVENANCE" );
  static const trait_id trait_NAUSEA( "NAUSEA" );
@@ -1139,7 +1132,7 @@ index eadbf3f16f50..094036960380 100644
  static const trait_id trait_SLIMESPAWNER( "SLIMESPAWNER" );
  static const trait_id trait_SNAIL_TRAIL( "SNAIL_TRAIL" );
  static const trait_id trait_TREE_COMMUNION( "TREE_COMMUNION" );
-@@ -1369,6 +1370,26 @@ void Character::mutate( const int &true_random_chance, bool use_vitamins )
+@@ -1371,6 +1372,26 @@ void Character::mutate( const int &true_random_chance, bool use_vitamins )
              if( mut_vit != vitamin_id::NULL_ID() &&
                  vitamin_get( mut_vit ) >= mutation_category_trait::get_category( cat ).threshold_min ) {
                  try_crossing_threshold( cat );
@@ -1166,7 +1159,7 @@ index eadbf3f16f50..094036960380 100644
              }
              if( mutate_towards( valid, cat, 2, use_vitamins ) ) {
                  add_msg_if_player( m_mixed, mutation_category_trait::get_category( cat ).mutagen_message() );
-@@ -1542,7 +1563,27 @@ bool Character::mutation_selector( const std::vector<trait_id> &prospective_trai
+@@ -1544,7 +1565,27 @@ bool Character::mutation_selector( const std::vector<trait_id> &prospective_trai
          }
      }
  
@@ -1196,10 +1189,10 @@ index eadbf3f16f50..094036960380 100644
                      cat );
          const trait_id &mutation_thresh = m_category.threshold_mut;
 diff --git a/src/npc.cpp b/src/npc.cpp
-index f519c5de1828..a05e0bc5cad8 100644
+index c06ee25bd22d..03ca9ea344ec 100644
 --- a/src/npc.cpp
 +++ b/src/npc.cpp
-@@ -2204,15 +2204,16 @@ ret_val<void> npc::wants_to_buy( const item &it, int at_price ) const
+@@ -2215,15 +2215,16 @@ ret_val<void> npc::wants_to_buy( const item &it, int at_price ) const
      }
  
  
@@ -1219,7 +1212,7 @@ index f519c5de1828..a05e0bc5cad8 100644
          const shopkeeper_whitelist &wl = myclass->get_shopkeeper_whitelist();
          icg_entry const *wl_icg = myclass->get_shopkeeper_whitelist().matches( it, *this );
          if( wl_icg != nullptr ) {
-@@ -2223,7 +2224,7 @@ ret_val<void> npc::wants_to_buy( const item &it, int at_price ) const
+@@ -2234,7 +2235,7 @@ ret_val<void> npc::wants_to_buy( const item &it, int at_price ) const
      }
  
      icg_entry const *bl = myclass->get_shopkeeper_blacklist().matches( it, *this );
@@ -1228,7 +1221,7 @@ index f519c5de1828..a05e0bc5cad8 100644
          return ret_val<void>::make_failure( bl->message.translated() );
      }
  
-@@ -4404,5 +4405,3 @@ std::unique_ptr<talker> get_talker_for( npc *guy )
+@@ -4439,5 +4440,3 @@ std::unique_ptr<talker> get_talker_for( npc *guy )
  {
      return std::make_unique<talker_npc>( guy );
  }
@@ -1259,7 +1252,7 @@ index 197e2dd204b1..c0bc1f424d0a 100644
          case oter_flags::num_oter_flags:
              break;
 diff --git a/src/recipe.cpp b/src/recipe.cpp
-index 35bbed7e36d8..1122772d34eb 100644
+index bfaa828a258d..d6fd148b408c 100644
 --- a/src/recipe.cpp
 +++ b/src/recipe.cpp
 @@ -42,6 +42,7 @@
@@ -1323,10 +1316,10 @@ index 61afded790c8..61691361401e 100644
      on_exercise_change( allow_multilevel );
      practice();
 diff --git a/src/suffer.cpp b/src/suffer.cpp
-index 074b994d89d7..307dced7d391 100644
+index 2c7c513e52e5..9eb8bcadc569 100644
 --- a/src/suffer.cpp
 +++ b/src/suffer.cpp
-@@ -1133,9 +1133,9 @@ void suffer::from_other_mutations( Character &you )
+@@ -1134,9 +1134,9 @@ void suffer::from_other_mutations( Character &you )
      }
  
      bool should_mutate = you.has_trait( trait_UNSTABLE ) && !you.has_trait( trait_CHAOTIC_BAD ) &&
@@ -1406,7 +1399,7 @@ index 38df502c0f85..524e1ee53fb6 100644
          removal_moves = install_moves / 2;
      }
 diff --git a/src/vehicle.cpp b/src/vehicle.cpp
-index 0b43ba781437..fba23e0b0cf0 100644
+index 3d8416c1b759..21eadc4dcdde 100644
 --- a/src/vehicle.cpp
 +++ b/src/vehicle.cpp
 @@ -1369,7 +1369,7 @@ ret_val<void> vehicle::can_mount( const point_rel_ms &dp, const vpart_info &vpi

@@ -1,5 +1,5 @@
 diff --git a/data/json/items/tool/electronics.json b/data/json/items/tool/electronics.json
-index 8a71f60395fa..a8b395c3b469 100644
+index a5f9fe883430..065e73867060 100644
 --- a/data/json/items/tool/electronics.json
 +++ b/data/json/items/tool/electronics.json
 @@ -48,7 +48,6 @@
@@ -19,10 +19,10 @@ index 8a71f60395fa..a8b395c3b469 100644
      "faults": [ { "fault_group": "electronic_general" } ],
      "variables": { "browsed": "false" },
 diff --git a/data/json/items/tool_armor.json b/data/json/items/tool_armor.json
-index 4741efec8023..624276283a8c 100644
+index 228bacf2a32f..1d117af11114 100644
 --- a/data/json/items/tool_armor.json
 +++ b/data/json/items/tool_armor.json
-@@ -578,7 +578,6 @@
+@@ -575,7 +575,6 @@
      "price_postapoc": "10 USD",
      "etransfer_rate": "30 MB",
      "e_port": "phone",

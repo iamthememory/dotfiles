@@ -1,8 +1,8 @@
 diff --git a/src/math_parser_diag.cpp b/src/math_parser_diag.cpp
-index 5f60f14003e3..34d117201998 100644
+index 748a0868b125..5aa85c1ac185 100644
 --- a/src/math_parser_diag.cpp
 +++ b/src/math_parser_diag.cpp
-@@ -1205,6 +1205,16 @@ double spell_sum_eval( const_dialogue const &d, char scope,
+@@ -1227,6 +1227,16 @@ double spell_sum_eval( const_dialogue const &d, char scope,
      return d.const_actor( is_beta( scope ) )->get_spell_sum( scid, min_spell_level );
  }
  
@@ -19,7 +19,7 @@ index 5f60f14003e3..34d117201998 100644
  double spell_difficulty_eval( const_dialogue const &d, char scope,
                                std::vector<diag_value> const &params,
                                diag_kwargs const &kwargs )
-@@ -1266,6 +1276,13 @@ void spell_level_ass( double val, dialogue &d, char scope, std::vector<diag_valu
+@@ -1288,6 +1298,13 @@ void spell_level_ass( double val, dialogue &d, char scope, std::vector<diag_valu
      }
  }
  
@@ -33,7 +33,7 @@ index 5f60f14003e3..34d117201998 100644
  double spell_level_adjustment_eval( const_dialogue const &d, char scope,
                                      std::vector<diag_value> const &params,
                                      diag_kwargs const & /* kwargs */ )
-@@ -1935,8 +1952,10 @@ std::map<std::string_view, dialogue_func> const dialogue_funcs{
+@@ -1971,8 +1988,10 @@ std::map<std::string_view, dialogue_func> const dialogue_funcs{
      { "spell_exp", { "un", 1, spell_exp_eval, spell_exp_ass } },
      { "spell_exp_for_level", { "g", 2, spell_exp_for_level_eval } },
      { "spell_level", { "un", 1, spell_level_eval, spell_level_ass } },
@@ -45,10 +45,10 @@ index 5f60f14003e3..34d117201998 100644
      { "time_since", { "g", 1, time_since_eval, {}, { "unit" } } },
      { "time_until", { "g", 1, time_until_eval, {}, { "unit" } } },
 diff --git a/src/talker.h b/src/talker.h
-index 68bf87caad29..a40f36de9c16 100644
+index c0ac547b0de5..e5d30be6a86e 100644
 --- a/src/talker.h
 +++ b/src/talker.h
-@@ -208,6 +208,9 @@ class const_talker
+@@ -214,6 +214,9 @@ class const_talker
          virtual int get_spell_level( const spell_id & ) const {
              return 0;
          }
@@ -58,7 +58,7 @@ index 68bf87caad29..a40f36de9c16 100644
          virtual int get_spell_difficulty( const spell_id &, bool ) const {
              return 0;
          }
-@@ -223,6 +226,9 @@ class const_talker
+@@ -229,6 +232,9 @@ class const_talker
          virtual int get_spell_sum( const trait_id &, int ) const {
              return 0;
          }
@@ -69,10 +69,10 @@ index 68bf87caad29..a40f36de9c16 100644
              return false;
          }
 diff --git a/src/talker_character.cpp b/src/talker_character.cpp
-index a388d1464466..407ad6141012 100644
+index bcfffdad4d1e..64d07248e233 100644
 --- a/src/talker_character.cpp
 +++ b/src/talker_character.cpp
-@@ -453,6 +453,14 @@ int talker_character_const::get_spell_level( const spell_id &spell_name ) const
+@@ -463,6 +463,14 @@ int talker_character_const::get_spell_level( const spell_id &spell_name ) const
      return me_chr_const->magic->get_spell( spell_name ).get_effective_level();
  }
  
@@ -87,7 +87,7 @@ index a388d1464466..407ad6141012 100644
  int talker_character_const::get_highest_spell_level() const
  {
      int spell_level = -1;
-@@ -503,6 +511,18 @@ int talker_character_const::get_spell_sum( const trait_id &school, int min_level
+@@ -513,6 +521,18 @@ int talker_character_const::get_spell_sum( const trait_id &school, int min_level
      return count;
  }
  
@@ -107,10 +107,10 @@ index a388d1464466..407ad6141012 100644
  {
      me_chr->magic->set_spell_level( sp, new_level, me_chr );
 diff --git a/src/talker_character.h b/src/talker_character.h
-index 6c6c942eeb02..644767a13821 100644
+index aa82f515af72..95064421e106 100644
 --- a/src/talker_character.h
 +++ b/src/talker_character.h
-@@ -96,11 +96,13 @@ class talker_character_const: virtual public const_talker
+@@ -97,11 +97,13 @@ class talker_character_const: virtual public const_talker
          int get_skill_exp( const skill_id &skill, bool raw = false ) const override;
          int get_spell_level( const trait_id & ) const override;
          int get_spell_level( const spell_id & ) const override;

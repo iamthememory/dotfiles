@@ -1,5 +1,5 @@
 diff --git a/data/mods/MindOverMatter/powers/learning_eocs/overall.json b/data/mods/MindOverMatter/powers/learning_eocs/overall.json
-index 4868342a2d66..bc56f9df9195 100644
+index 7f58c3b937df..21eb4a82412b 100644
 --- a/data/mods/MindOverMatter/powers/learning_eocs/overall.json
 +++ b/data/mods/MindOverMatter/powers/learning_eocs/overall.json
 @@ -12,8 +12,10 @@

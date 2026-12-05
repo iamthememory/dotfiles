@@ -101,7 +101,7 @@ index 0fc56d5b23df..f0a888589a4b 100644
    }
  ]
 diff --git a/data/mods/XedraWood/mapgen/forest_tomb.json b/data/mods/XedraWood/mapgen/forest_tomb.json
-index 5b93573e8a70..b1774563f1da 100644
+index 0704fea4f5b8..7cd4d038cd4c 100644
 --- a/data/mods/XedraWood/mapgen/forest_tomb.json
 +++ b/data/mods/XedraWood/mapgen/forest_tomb.json
 @@ -1,7 +1,7 @@
@@ -123,8 +123,8 @@ index 5b93573e8a70..b1774563f1da 100644
    },
    {
      "type": "mapgen",
--    "om_terrain": [ "forest_tomb" ],
-+    "om_terrain": [ "xedrawood_forest_tomb" ],
+-    "om_terrain": "forest_tomb",
++    "om_terrain": "xedrawood_forest_tomb",
      "//": "Ground level - Z-0.",
      "object": {
        "fill_ter": "t_rock_floor",
@@ -138,8 +138,8 @@ index 5b93573e8a70..b1774563f1da 100644
    },
    {
      "type": "mapgen",
--    "om_terrain": [ "forest_tomb_bottom" ],
-+    "om_terrain": [ "xedrawood_forest_tomb_bottom" ],
+-    "om_terrain": "forest_tomb_bottom",
++    "om_terrain": "xedrawood_forest_tomb_bottom",
      "//": "Underground level - Z -1.",
      "object": {
        "fill_ter": "t_rock_floor",
@@ -153,8 +153,8 @@ index 5b93573e8a70..b1774563f1da 100644
    },
    {
      "type": "mapgen",
--    "om_terrain": [ "forest_tomb_roof" ],
-+    "om_terrain": [ "xedrawood_forest_tomb_roof" ],
+-    "om_terrain": "forest_tomb_roof",
++    "om_terrain": "xedrawood_forest_tomb_roof",
      "//": "Roof level - Z +1.",
      "object": {
        "rows": [

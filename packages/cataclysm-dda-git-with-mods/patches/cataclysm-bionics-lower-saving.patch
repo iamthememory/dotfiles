@@ -1,8 +1,8 @@
 diff --git a/src/bionics.cpp b/src/bionics.cpp
-index 9065cbf78330..4f861f183512 100644
+index 3ab62ab3fb43..e552de3f92be 100644
 --- a/src/bionics.cpp
 +++ b/src/bionics.cpp
-@@ -3043,7 +3043,9 @@ void bionic::toggle_safe_fuel_mod()
+@@ -3182,7 +3182,9 @@ void bionic::toggle_safe_fuel_mod()
          tmenu.addentry( 4, true, '4', _( "50 %%" ) );
          tmenu.addentry( 5, true, '5', _( "30 %%" ) );
          tmenu.addentry( 6, true, '6', _( "10 %%" ) );
@@ -11,9 +11,9 @@ index 9065cbf78330..4f861f183512 100644
 +        tmenu.addentry( 8, true, '8', _( "1 %%" ) );
 +        tmenu.addentry( 9, true, 'd', _( "Disabled" ) );
          tmenu.query();
-
+ 
          switch( tmenu.ret ) {
-@@ -3066,6 +3068,12 @@ void bionic::toggle_safe_fuel_mod()
+@@ -3205,6 +3207,12 @@ void bionic::toggle_safe_fuel_mod()
                  set_safe_fuel_thresh( 0.10f );
                  break;
              case 7:

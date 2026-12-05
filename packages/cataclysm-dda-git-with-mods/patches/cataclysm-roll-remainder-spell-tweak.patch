@@ -1,8 +1,8 @@
 diff --git a/src/npctalk.cpp b/src/npctalk.cpp
-index e6184ea3d43e..d33f02c551d8 100644
+index 16c10e77af02..5b2168761354 100644
 --- a/src/npctalk.cpp
 +++ b/src/npctalk.cpp
-@@ -7318,7 +7318,11 @@ talk_effect_fun_t::func f_roll_remainder( const JsonObject &jo,
+@@ -6068,7 +6068,11 @@ talk_effect_fun_t::func f_roll_remainder( const JsonObject &jo,
                  }
              } else if( type.evaluate( d ) == "spell" ) {
                  if( d.actor( is_npc )->get_spell_level( spell_id( cur_string.evaluate( d ) ) ) == - 1 ) {
@@ -15,7 +15,7 @@ index e6184ea3d43e..d33f02c551d8 100644
                  }
              } else if( type.evaluate( d ) == "recipe" ) {
                  if( !d.actor( is_npc )->has_recipe( recipe_id( cur_string.evaluate( d ) ) ) ) {
-@@ -7342,7 +7346,14 @@ talk_effect_fun_t::func f_roll_remainder( const JsonObject &jo,
+@@ -6092,7 +6096,14 @@ talk_effect_fun_t::func f_roll_remainder( const JsonObject &jo,
                  name = trait->name();
              } else if( type.evaluate( d ) == "spell" ) {
                  spell_id spell( cur_choice );

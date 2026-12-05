@@ -1,5 +1,5 @@
 diff --git a/data/mods/Magiclysm/items/cast_spell_items.json b/data/mods/Magiclysm/items/cast_spell_items.json
-index 8597437ceac7..079d215dd3aa 100644
+index 6020d0096513..e1ffe34920f4 100644
 --- a/data/mods/Magiclysm/items/cast_spell_items.json
 +++ b/data/mods/Magiclysm/items/cast_spell_items.json
 @@ -11,7 +11,7 @@

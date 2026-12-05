@@ -1,8 +1,8 @@
 diff --git a/src/game_constants.h b/src/game_constants.h
-index 00a667748ac8..144635402aba 100644
+index d305cf5f6772..13427176fc57 100644
 --- a/src/game_constants.h
 +++ b/src/game_constants.h
-@@ -32,7 +32,7 @@ constexpr int MAX_ITEM_IN_SQUARE = 4096;
+@@ -34,7 +34,7 @@ constexpr int MAX_ITEM_IN_SQUARE = 4096;
  // no reason to differ.
  constexpr int MAX_ITEM_IN_VEHICLE_STORAGE = MAX_ITEM_IN_SQUARE;
  // Sanity checks for volume
