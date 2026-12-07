@@ -163,7 +163,7 @@ in
     open-music-kontrollers.vm
     openutau
     opnplug
-    plugdata
+    inputs.stable.plugdata
     plujain-ramp
     proteus
     qdelay
