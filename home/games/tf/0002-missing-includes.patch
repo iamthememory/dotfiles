@@ -1,36 +1,72 @@
+diff --git a/configure b/configure
+index dbfb8fe12b9e..75f7af3d3daa 100755
+--- a/configure
++++ b/configure
+@@ -6992,6 +6992,7 @@ printf "%s\n" "$as_me: Widechar support disabled." >&6;}
+ fi
+ 
+ CPPFLAGS="${CPPFLAGS} -DDATADIR=\${datadir}"
++CPPFLAGS="${CPPFLAGS} -D_POSIX_C_SOURCE=202405L -D_XOPEN_SOURCE=700 -D_DEFAULT_SOURCE=1"
+ 
+ 
+ 
+diff --git a/configure.ac b/configure.ac
+index 7fa4bc9c61a0..85f4e39bae14 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -747,6 +747,7 @@ else
+ fi
+ 
+ CPPFLAGS="${CPPFLAGS} -DDATADIR=\${datadir}"
++CPPFLAGS="${CPPFLAGS} -D_POSIX_C_SOURCE=202405L -D_XOPEN_SOURCE=700 -D_DEFAULT_SOURCE=1"
+ AC_SUBST(CFLAGS)
+ AC_SUBST(CPPFLAGS)
+ AC_SUBST(LIBS)
 diff --git a/src/command.c b/src/command.c
-index 2bd7e082f94d..9c14a91c7ec5 100644
+index 2bd7e082f94d..68fe9a72acdd 100644
 --- a/src/command.c
 +++ b/src/command.c
-@@ -10,6 +10,12 @@
+@@ -10,6 +10,24 @@
   * Fugue command handlers
   *****************************************************************/
-
+ 
 +#ifdef __STDC_ALLOC_LIB__
 +#define __STDC_WANT_LIB_EXT2__ 1
 +#else
-+#define _POSIX_C_SOURCE 200809L
++#ifndef _POSIX_C_SOURCE
++#define _POSIX_C_SOURCE 202405L
++#endif
++#endif
++
++#ifndef _POSIX_C_SOURCE
++#define _POSIX_C_SOURCE 202405L
++#endif
++#ifndef _XOPEN_SOURCE
++#define _XOPEN_SOURCE 700
++#endif
++#ifndef _DEFAULT_SOURCE
++#define _DEFAULT_SOURCE 1
 +#endif
 +
  #include "tfconfig.h"
  #include "port.h"
  #include "tf.h"
-@@ -31,6 +37,8 @@
+@@ -31,6 +49,8 @@
  #include "lua.h" /* lua scripting handling */
  #include "tfpython.h"
-
+ 
 +#include <string.h>
 +
  int exiting = 0;
-
+ 
  static char *pattern, *body;
 diff --git a/src/expand.c b/src/expand.c
-index f5760da5b214..0482d09e569a 100644
+index 016a578ecef0..77eaefc1a4d2 100644
 --- a/src/expand.c
 +++ b/src/expand.c
 @@ -15,8 +15,8 @@
   ********************************************************************/
-
+ 
  #include "tfconfig.h"
 -#include <math.h>
  #include "port.h"
@@ -39,7 +75,7 @@ index f5760da5b214..0482d09e569a 100644
  #include "util.h"
  #include "pattern.h"
 diff --git a/src/lua.c b/src/lua.c
-index bf24be20b03f..aeacf5352386 100644
+index bf24be20b03f..1f6543f5573d 100644
 --- a/src/lua.c
 +++ b/src/lua.c
 @@ -1,11 +1,12 @@
@@ -47,59 +83,93 @@ index bf24be20b03f..aeacf5352386 100644
 +#include "port.h"
 +
  #include <string.h>
-
+ 
  #include <lua.h>
  #include <lauxlib.h>
  #include <lualib.h>
-
+ 
 -#include "tfconfig.h"
 -#include "port.h"
  #include "tf.h"
  #include "util.h"
  #include "pattern.h"
+diff --git a/src/msdp.c b/src/msdp.c
+index 95bbd4f2a7b9..7b0331e04016 100644
+--- a/src/msdp.c
++++ b/src/msdp.c
+@@ -21,6 +21,8 @@
+ #include "dstring.h"
+ #include "msdp.h"
+ #include "msdp-tok.h"
++#include <string.h>
++#include <stdio.h>
+ 
+ /* MSDP shares these telnet constants with socket.c */
+ #ifndef TN_IAC
 diff --git a/src/port.h b/src/port.h
-index ff1887136699..9c70ad55b70a 100644
+index 75112bb4702f..2c86f0c7a817 100644
 --- a/src/port.h
 +++ b/src/port.h
-@@ -54,6 +54,10 @@
+@@ -54,6 +54,16 @@
  #  define format_printf(fmt, var)     /* empty */
  #endif
-
-+#define _POSIX_C_SOURCE 200809L
-+#define _XOPEN_SOURCE 600
-+#define _DEFAULT_SOURCE
+ 
++#ifndef _POSIX_C_SOURCE
++#define _POSIX_C_SOURCE 202405L
++#endif
++#ifndef _XOPEN_SOURCE
++#define _XOPEN_SOURCE 700
++#endif
++#ifndef _DEFAULT_SOURCE
++#define _DEFAULT_SOURCE 1
++#endif
 +
  /* Wide character support */
  #if WIDECHAR
  #include <wctype.h>
-@@ -112,6 +116,7 @@ extern void free();
-
+@@ -113,6 +123,7 @@ extern void free();
+ 
  /* Try the common case insensitive strcmp's before falling back to our own */
  #if HAVE_STRCASECMP
 +# include <strings.h>
  # define cstrcmp   strcasecmp
  #else
  # if HAVE_STRICMP
-@@ -215,6 +220,7 @@ extern char *sys_errlist[];
+@@ -216,6 +227,7 @@ extern char *sys_errlist[];
   */
-
+ 
  #if HAVE_SRANDOM
 +# include <stdlib.h>
  # include <math.h>
  # define RAND()         (int)random()
  # define SRAND(seed)    srandom(seed)
 diff --git a/src/tfconfig.h.in b/src/tfconfig.h.in
-index 56c707657040..f3fbba3f6cc4 100644
+index 6e79c3c2f42d..953ad12f9e8a 100644
 --- a/src/tfconfig.h.in
 +++ b/src/tfconfig.h.in
-@@ -103,5 +103,9 @@
+@@ -14,7 +14,7 @@
+ 
+ /* Enable POSIX functions like strdup() */
+ #ifndef _DEFAULT_SOURCE
+-#define _DEFAULT_SOURCE
++#define _DEFAULT_SOURCE 1
+ #endif
+ 
+ #define PLATFORM_UNIX 1
+@@ -109,5 +109,15 @@
  #include "tfdefs.h"
-
+ 
  #undef NDEBUG
 -#include <assert.h>
-
-+#define _POSIX_C_SOURCE 200809L
-+#define _XOPEN_SOURCE 600
+ 
++#ifndef _POSIX_C_SOURCE
++#define _POSIX_C_SOURCE 202405L
++#endif
++#ifndef _XOPEN_SOURCE
++#define _XOPEN_SOURCE 700
++#endif
++#ifndef _DEFAULT_SOURCE
 +#define _DEFAULT_SOURCE 1
++#endif
 +
 +#include <assert.h>

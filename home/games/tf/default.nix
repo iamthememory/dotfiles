@@ -25,6 +25,7 @@
           src = inputs.tinyfugue-patched;
 
           buildInputs = with pkgs; oldAttrs.buildInputs ++ [
+            flex
             icu.dev
             lua5_4
             pcre2.dev
