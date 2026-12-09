@@ -241,7 +241,7 @@ index 62086aaa5606..567de852877e 100644
      "description": "A quiver woven from strips of birch bark, worn at the waist, lengthened to hold atlatl darts.  Activate to store up to 10 darts.",
      "weight": "800 g",
 diff --git a/MST_Extra/items/comestibles.json b/MST_Extra/items/comestibles.json
-index db16eb1b1fad..ab5f2873d3c6 100644
+index d3e0eb62d931..bc15ee039b67 100644
 --- a/MST_Extra/items/comestibles.json
 +++ b/MST_Extra/items/comestibles.json
 @@ -1,7 +1,7 @@
