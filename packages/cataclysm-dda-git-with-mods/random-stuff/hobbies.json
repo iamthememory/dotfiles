@@ -406,6 +406,41 @@
     "points": 8
   },
   {
+    "type": "effect_on_condition",
+    "id": "hobby_prepared_crystal_drained",
+    "effect": [
+      { "u_spawn_item": "matrix_crystal_drained", "count": 1 }
+    ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "hobby_prepared_crystal_drained_trigger",
+    "eoc_type": "EVENT",
+    "required_event": "game_start",
+    "effect": [
+      {
+        "if": {
+          "and": [
+            { "u_has_profession": "prepared_crystal_drained" },
+            { "math": [ "!has_var(u_hobby_prepared_crystal_drained_init)" ] }
+          ]
+        },
+        "then": [
+          { "run_eocs": "hobby_prepared_crystal_drained", "time_in_future": 2 },
+          { "math": [ "u_hobby_prepared_crystal_drained_init = 1" ] }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "profession",
+    "subtype": "hobby",
+    "id": "prepared_crystal_drained",
+    "name": "Prepared (Drained Crystal)",
+    "description": "You were lucky enough to have some equipment.",
+    "points": 8
+  },
+  {
     "type": "item_group",
     "subtype": "distribution",
     "id": "prepared_artifact_roll",

@@ -1,0 +1,11 @@
+[
+  {
+    "id": "learn_as_you_go_exhaustion_mom",
+    "type": "vitamin",
+    "vit_type": "counter",
+    "name": { "str": "Psionic Exhaustion" },
+    "min": -100000,
+    "max": 100000,
+    "rate": "60 m"
+  }
+]

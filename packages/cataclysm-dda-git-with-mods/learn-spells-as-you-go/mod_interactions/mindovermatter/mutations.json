@@ -1,0 +1,12 @@
+[
+  {
+    "type": "mutation",
+    "id": "learn_as_you_go_mom",
+    "name": { "str": "Psionic Awakening" },
+    "points": 8,
+    "purifiable": false,
+    "valid": false,
+    "starting_trait": true,
+    "description": "You naturally feel the pull of the nether, and from time to time, unlock psionic classes."
+  }
+]
