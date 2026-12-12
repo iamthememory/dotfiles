@@ -117,29 +117,36 @@
     "type": "recipe",
     "result": "lc_steel_lump",
     "copy-from": "lc_steel_lump",
-    "batch_time_factors": [ 90, 2 ],
     "autolearn": true,
-    "tools": [ [ [ "metalworking_tongs_any", 1, "LIST" ] ], [ [ "metal_tank", -1 ] ], [ [ "forge", 500 ] ] ],
-    "components": [
-      [ [ "budget_steel_lump", 1 ], [ "budget_steel_chunk", 4 ], [ "scrap", 20 ] ],
-      [ [ "coal_lump", 64 ], [ "charcoal", 40 ] ]
-    ]
+    "using": [ [ "blacksmithing_standard_fileless", 20 ], [ "cementation", 20 ] ],
+    "components": [ [ [ "budget_steel_lump", 1 ], [ "budget_steel_chunk", 4 ], [ "scrap", 20 ] ], [ [ "ash", 100 ] ] ]
+  },
+  {
+    "type": "recipe",
+    "result": "lc_steel_lump",
+    "id_suffix": "from_qt_steel",
+    "copy-from": "lc_steel_lump_from_qt_steel",
+    "autolearn": true,
+    "using": [ [ "blacksmithing_standard_fileless", 20 ] ],
+    "components": [ [ [ "ch_steel_lump", 1 ], [ "ch_steel_chunk", 4 ] ], [ [ "ash", 100 ] ] ]
   },
   {
     "type": "recipe",
     "result": "mc_steel_lump",
     "copy-from": "mc_steel_lump",
     "autolearn": true,
-    "tools": [ [ [ "metalworking_tongs_any", 1, "LIST" ] ], [ [ "metal_tank", -1 ] ], [ [ "forge", 500 ] ] ],
+    "using": [ [ "blacksmithing_standard_fileless", 20 ] ],
     "components": [
       [
+        [ "qt_steel_lump", 1 ],
+        [ "qt_steel_chunk", 4 ],
         [ "budget_steel_lump", 1 ],
-        [ "lc_steel_lump", 1 ],
         [ "budget_steel_chunk", 4 ],
+        [ "lc_steel_lump", 1 ],
         [ "lc_steel_chunk", 4 ],
         [ "scrap", 20 ]
       ],
-      [ [ "coal_lump", 77 ], [ "charcoal", 48 ] ]
+      [ [ "ash", 100 ] ]
     ]
   },
   {

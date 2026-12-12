@@ -97,6 +97,7 @@ let
         ./patches/cataclysm-dino-less-swamp-dinos.patch
         ./patches/cataclysm-disable-trait-flag-cache.patch
         ./patches/cataclysm-disable-warning.patch
+        ./patches/cataclysm-dont-obsolete-cash-cards.patch
         ./patches/cataclysm-dont-vanish-notakeoff-when-incorporeal.patch
         ./patches/cataclysm-dream-fix.patch
         ./patches/cataclysm-exodii-bionics.patch

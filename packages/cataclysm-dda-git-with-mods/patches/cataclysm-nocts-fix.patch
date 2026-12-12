@@ -484,10 +484,68 @@ index c5ae9ccd3400..02259d6bb92f 100644
    },
    {
      "id": "gear_survival",
+diff --git a/nocts_cata_mod_DDA/Terrain/Bio_Weapon_Lab.json b/nocts_cata_mod_DDA/Terrain/Bio_Weapon_Lab.json
+index 8b5797f7050d..18913a2ece05 100644
+--- a/nocts_cata_mod_DDA/Terrain/Bio_Weapon_Lab.json
++++ b/nocts_cata_mod_DDA/Terrain/Bio_Weapon_Lab.json
+@@ -1,7 +1,7 @@
+ [
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "Bio_Weapon_Lab_1" ],
++    "om_terrain": "Bio_Weapon_Lab_1",
+     "object": {
+       "rows": [
+         "----&,.,&&,.,,,&,,,.&---",
+@@ -55,7 +55,7 @@
+   },
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "Bio_Weapon_Lab_2" ],
++    "om_terrain": "Bio_Weapon_Lab_2",
+     "object": {
+       "rows": [
+         "|,,.,,,,,######,.,,,,,,|",
+@@ -120,7 +120,7 @@
+   },
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "Bio_Weapon_Lab_b" ],
++    "om_terrain": "Bio_Weapon_Lab_b",
+     "object": {
+       "rows": [
+         "||||||||||||||||||||||||",
+@@ -249,7 +249,7 @@
+   },
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "Bio_Weapon_Lab_roof" ],
++    "om_terrain": "Bio_Weapon_Lab_roof",
+     "weight": 1000,
+     "object": {
+       "fill_ter": "t_open_air",
 diff --git a/nocts_cata_mod_DDA/Terrain/Mapgen_Variants.json b/nocts_cata_mod_DDA/Terrain/Mapgen_Variants.json
-index 8e7f7f8be260..0bda681f7ff7 100644
+index 8e7f7f8be260..4bbdf6d07559 100644
 --- a/nocts_cata_mod_DDA/Terrain/Mapgen_Variants.json
 +++ b/nocts_cata_mod_DDA/Terrain/Mapgen_Variants.json
+@@ -1,7 +1,7 @@
+ [
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "bunker" ],
++    "om_terrain": "bunker",
+     "object": {
+       "rows": [
+         " ---------------------- ",
+@@ -67,7 +67,7 @@
+   },
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "mil_base_5e" ],
++    "om_terrain": "mil_base_5e",
+     "weight": 250,
+     "object": {
+       "fill_ter": "t_thconc_floor",
 @@ -135,7 +135,7 @@
          { "item": "556", "x": 18, "y": [ 9, 12 ], "chance": 75, "repeat": 150 },
          { "item": "m249", "x": 20, "y": 9, "chance": 75, "repeat": 6 },
@@ -497,10 +555,108 @@ index 8e7f7f8be260..0bda681f7ff7 100644
          { "item": "mossberg_590", "x": 20, "y": 10, "chance": 75, "repeat": 8 },
          { "item": "m2010", "x": 20, "y": 11, "magazine": 100, "chance": 75, "repeat": 2 },
          { "item": "m110a1", "x": 20, "y": 11, "magazine": 100, "chance": 75, "repeat": 8 },
+diff --git a/nocts_cata_mod_DDA/Terrain/Plain_Slaughter.json b/nocts_cata_mod_DDA/Terrain/Plain_Slaughter.json
+index 30d1d70c05cc..31ddaef9bb3a 100644
+--- a/nocts_cata_mod_DDA/Terrain/Plain_Slaughter.json
++++ b/nocts_cata_mod_DDA/Terrain/Plain_Slaughter.json
+@@ -1,7 +1,7 @@
+ [
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "Plain_Slaughter" ],
++    "om_terrain": "Plain_Slaughter",
+     "weight": 1000,
+     "object": {
+       "rows": [
+@@ -53,7 +53,7 @@
+   },
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "Plain_Slaughter" ],
++    "om_terrain": "Plain_Slaughter",
+     "weight": 500,
+     "object": {
+       "rows": [
+diff --git a/nocts_cata_mod_DDA/Terrain/Surv_Camp.json b/nocts_cata_mod_DDA/Terrain/Surv_Camp.json
+index 9d92bbf2bc64..c74b87c97e23 100644
+--- a/nocts_cata_mod_DDA/Terrain/Surv_Camp.json
++++ b/nocts_cata_mod_DDA/Terrain/Surv_Camp.json
+@@ -1,7 +1,7 @@
+ [
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "surv_camp" ],
++    "om_terrain": "surv_camp",
+     "weight": 1000,
+     "object": {
+       "//": "Can make all the meat jerky you want!",
 diff --git a/nocts_cata_mod_DDA/Terrain/Survivor_Encampments.json b/nocts_cata_mod_DDA/Terrain/Survivor_Encampments.json
-index 9582b7884568..f4967eabb741 100644
+index 9582b7884568..2e8ee3d91870 100644
 --- a/nocts_cata_mod_DDA/Terrain/Survivor_Encampments.json
 +++ b/nocts_cata_mod_DDA/Terrain/Survivor_Encampments.json
+@@ -1,7 +1,7 @@
+ [
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "Survivor_Encampment" ],
++    "om_terrain": "Survivor_Encampment",
+     "//": "Variant one, literally left to the wolves.  Rural appearance, chance of a horse-drawn vehicle left behind.",
+     "weight": 1000,
+     "object": {
+@@ -120,7 +120,7 @@
+   },
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "Survivor_Encampment_roof" ],
++    "om_terrain": "Survivor_Encampment_roof",
+     "weight": 1000,
+     "object": {
+       "rows": [
+@@ -155,7 +155,7 @@
+   },
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "Survivor_Encampment_robotics" ],
++    "om_terrain": "Survivor_Encampment_robotics",
+     "//": "Variant two, house and equipment sheds.  These are infested with renegade robots.",
+     "weight": 1000,
+     "object": {
+@@ -315,7 +315,7 @@
+   },
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "Survivor_Encampment_robotics_roof" ],
++    "om_terrain": "Survivor_Encampment_robotics_roof",
+     "weight": 1000,
+     "object": {
+       "rows": [
+@@ -350,7 +350,7 @@
+   },
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "Survivor_Encampment_bandits" ],
++    "om_terrain": "Survivor_Encampment_bandits",
+     "//": "Variant three, hostile NPCs.  Slightly closer to the traditional encampment layout.",
+     "weight": 1000,
+     "object": {
+@@ -483,7 +483,7 @@
+   },
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "Survivor_Encampment_bandits_roof" ],
++    "om_terrain": "Survivor_Encampment_bandits_roof",
+     "weight": 1000,
+     "object": {
+       "rows": [
+@@ -518,7 +518,7 @@
+   },
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "Survivor_Encampment_overrun" ],
++    "om_terrain": "Survivor_Encampment_overrun",
+     "//": "Variant four, zombie takeover.  Incomplete version based off the original design, implies they were struggling with an outbreak while still under construction.",
+     "weight": 1000,
+     "object": {
 @@ -604,7 +604,7 @@
        },
        "set": [ { "point": "trap", "id": "tr_rollmat", "x": 18, "y": 16 }, { "point": "trap", "id": "tr_rollmat", "x": 18, "y": 20 } ],
@@ -510,6 +666,287 @@ index 9582b7884568..f4967eabb741 100644
          "B": { "items": { "item": "bed", "chance": 75 } },
          "C": { "items": [ { "item": "SUS_oven", "chance": 50 } ] },
          "D": {
+@@ -643,7 +643,7 @@
+   },
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "Survivor_Encampment_overrun_roof" ],
++    "om_terrain": "Survivor_Encampment_overrun_roof",
+     "weight": 1000,
+     "object": {
+       "rows": [
+@@ -678,7 +678,7 @@
+   },
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "Survivor_Encampment_2" ],
++    "om_terrain": "Survivor_Encampment_2",
+     "//": "Prepper NPCs variant.",
+     "weight": 1000,
+     "object": {
+@@ -841,7 +841,7 @@
+   },
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "Survivor_Encampment_2_roof" ],
++    "om_terrain": "Survivor_Encampment_2_roof",
+     "weight": 1000,
+     "object": {
+       "rows": [
+@@ -876,7 +876,7 @@
+   },
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "Survivor_Encampment_Lot_Preppers" ],
++    "om_terrain": "Survivor_Encampment_Lot_Preppers",
+     "//": "Buffer space for inhabited survivor encampment, used to spawn players outside them in the relevant scenario.",
+     "weight": 1000,
+     "object": {
+@@ -915,7 +915,7 @@
+   },
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "Survivor_Encampment_Lot_Generic" ],
++    "om_terrain": "Survivor_Encampment_Lot_Generic",
+     "//": "Used for all other encampment variants to ensure that players in the relevant scenario never spawn at a hostile camp.",
+     "weight": 1000,
+     "object": {
+diff --git a/nocts_cata_mod_DDA/Terrain/Survivor_Holdout.json b/nocts_cata_mod_DDA/Terrain/Survivor_Holdout.json
+index 24db7e523025..66e037822d48 100644
+--- a/nocts_cata_mod_DDA/Terrain/Survivor_Holdout.json
++++ b/nocts_cata_mod_DDA/Terrain/Survivor_Holdout.json
+@@ -1,7 +1,7 @@
+ [
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "Survivor_Holdout_1" ],
++    "om_terrain": "Survivor_Holdout_1",
+     "weight": 1000,
+     "object": {
+       "rows": [
+@@ -87,7 +87,7 @@
+   },
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "Survivor_Holdout_2" ],
++    "om_terrain": "Survivor_Holdout_2",
+     "//": "Road connection for survivor holdouts, also used to spawn players outside them in the relevant scenario.",
+     "weight": 1000,
+     "object": {
+diff --git a/nocts_cata_mod_DDA/Terrain/Unknown_Lab.json b/nocts_cata_mod_DDA/Terrain/Unknown_Lab.json
+index 3da9765d792e..d6dcef3c6664 100644
+--- a/nocts_cata_mod_DDA/Terrain/Unknown_Lab.json
++++ b/nocts_cata_mod_DDA/Terrain/Unknown_Lab.json
+@@ -1,7 +1,7 @@
+ [
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "Unknown_Lab_1" ],
++    "om_terrain": "Unknown_Lab_1",
+     "weight": 1000,
+     "object": {
+       "rows": [
+@@ -73,7 +73,7 @@
+   },
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "Unknown_Lab_2" ],
++    "om_terrain": "Unknown_Lab_2",
+     "weight": 1000,
+     "object": {
+       "rows": [
+@@ -132,7 +132,7 @@
+   },
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "Unknown_Lab_3" ],
++    "om_terrain": "Unknown_Lab_3",
+     "weight": 1000,
+     "object": {
+       "rows": [
+@@ -248,7 +248,7 @@
+   },
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "Unknown_Lab_4" ],
++    "om_terrain": "Unknown_Lab_4",
+     "weight": 1000,
+     "object": {
+       "rows": [
+@@ -314,7 +314,7 @@
+   },
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "Unknown_Lab_b1" ],
++    "om_terrain": "Unknown_Lab_b1",
+     "weight": 1000,
+     "object": {
+       "fill_ter": "t_soil",
+@@ -414,7 +414,7 @@
+   },
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "Unknown_Lab_b2" ],
++    "om_terrain": "Unknown_Lab_b2",
+     "weight": 1000,
+     "object": {
+       "fill_ter": "t_soil",
+@@ -530,7 +530,7 @@
+   },
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "Unknown_Lab_b3" ],
++    "om_terrain": "Unknown_Lab_b3",
+     "weight": 1000,
+     "object": {
+       "fill_ter": "t_soil",
+@@ -638,7 +638,7 @@
+   },
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "Unknown_Lab_b4" ],
++    "om_terrain": "Unknown_Lab_b4",
+     "weight": 1000,
+     "object": {
+       "fill_ter": "t_soil",
+@@ -739,7 +739,7 @@
+   },
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "Unknown_Lab_roof_1" ],
++    "om_terrain": "Unknown_Lab_roof_1",
+     "weight": 1000,
+     "object": {
+       "fill_ter": "t_open_air",
+@@ -774,7 +774,7 @@
+   },
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "Unknown_Lab_roof_3" ],
++    "om_terrain": "Unknown_Lab_roof_3",
+     "weight": 1000,
+     "object": {
+       "fill_ter": "t_open_air",
+@@ -827,7 +827,7 @@
+   },
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "Unknown_Lab_roof_4" ],
++    "om_terrain": "Unknown_Lab_roof_4",
+     "weight": 1000,
+     "object": {
+       "fill_ter": "t_open_air",
+diff --git a/nocts_cata_mod_DDA/Terrain/forest_slaughter.json b/nocts_cata_mod_DDA/Terrain/forest_slaughter.json
+index 12cf983de6df..150dc33ecc9f 100644
+--- a/nocts_cata_mod_DDA/Terrain/forest_slaughter.json
++++ b/nocts_cata_mod_DDA/Terrain/forest_slaughter.json
+@@ -1,7 +1,7 @@
+ [
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "forest_slaghter" ],
++    "om_terrain": "forest_slaghter",
+     "weight": 1000,
+     "object": {
+       "rows": [
+diff --git a/nocts_cata_mod_DDA/Terrain/makeshift_command_center.json b/nocts_cata_mod_DDA/Terrain/makeshift_command_center.json
+index 14c889c0a4c2..212fcdd8b2d0 100644
+--- a/nocts_cata_mod_DDA/Terrain/makeshift_command_center.json
++++ b/nocts_cata_mod_DDA/Terrain/makeshift_command_center.json
+@@ -1,7 +1,7 @@
+ [
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "makeshift_command_center_1" ],
++    "om_terrain": "makeshift_command_center_1",
+     "object": {
+       "rows": [
+         "------&&&&&&&&&&&&------",
+@@ -35,7 +35,7 @@
+   },
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "makeshift_command_center_2" ],
++    "om_terrain": "makeshift_command_center_2",
+     "object": {
+       "rows": [
+         "|,,.,,,,,######,.,,,,,,|",
+@@ -96,7 +96,7 @@
+   },
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "makeshift_command_center_b" ],
++    "om_terrain": "makeshift_command_center_b",
+     "object": {
+       "rows": [
+         "FFFFFFFFFF!!!!FFFFFFFFFF",
+@@ -244,7 +244,7 @@
+   },
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "makeshift_command_center_roof" ],
++    "om_terrain": "makeshift_command_center_roof",
+     "weight": 1000,
+     "object": {
+       "fill_ter": "t_open_air",
+diff --git a/nocts_cata_mod_DDA/Terrain/sketchy_cabin.json b/nocts_cata_mod_DDA/Terrain/sketchy_cabin.json
+index 3c6350e9bcc4..60cd109e0ff5 100644
+--- a/nocts_cata_mod_DDA/Terrain/sketchy_cabin.json
++++ b/nocts_cata_mod_DDA/Terrain/sketchy_cabin.json
+@@ -1,7 +1,7 @@
+ [
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "sketchy_cabin_1" ],
++    "om_terrain": "sketchy_cabin_1",
+     "weight": 1000,
+     "object": {
+       "rows": [
+@@ -103,7 +103,7 @@
+   },
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "sketchy_cabin_2" ],
++    "om_terrain": "sketchy_cabin_2",
+     "weight": 1000,
+     "object": {
+       "rows": [
+@@ -160,7 +160,7 @@
+   },
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "sketchy_cabin_b1" ],
++    "om_terrain": "sketchy_cabin_b1",
+     "weight": 1000,
+     "object": {
+       "rows": [
+@@ -282,7 +282,7 @@
+   },
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "sketchy_cabin_b2" ],
++    "om_terrain": "sketchy_cabin_b2",
+     "weight": 1000,
+     "object": {
+       "rows": [
+@@ -377,7 +377,7 @@
+   },
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "sketchy_cabin_1_roof" ],
++    "om_terrain": "sketchy_cabin_1_roof",
+     "weight": 1000,
+     "object": {
+       "fill_ter": "t_shingle_flat_roof",
+@@ -417,7 +417,7 @@
+   },
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "sketchy_cabin_2_roof" ],
++    "om_terrain": "sketchy_cabin_2_roof",
+     "weight": 1000,
+     "object": {
+       "fill_ter": "t_metal_flat_roof",
 diff --git a/nocts_cata_mod_DDA/Weapons/c_magazines.json b/nocts_cata_mod_DDA/Weapons/c_magazines.json
 index a5dc1db09fd5..dec502d30af5 100644
 --- a/nocts_cata_mod_DDA/Weapons/c_magazines.json
@@ -1110,7 +1547,7 @@ index cc2bf06fde96..3e61056a037b 100644
      "pocket_data": [
        {
 diff --git a/nocts_cata_mod_DDA/legacy.json b/nocts_cata_mod_DDA/legacy.json
-index 8fffc2fd1b61..1959abc450da 100644
+index 8fffc2fd1b61..aef359bb718f 100644
 --- a/nocts_cata_mod_DDA/legacy.json
 +++ b/nocts_cata_mod_DDA/legacy.json
 @@ -161,7 +161,7 @@
@@ -1365,6 +1802,15 @@ index 8fffc2fd1b61..1959abc450da 100644
      "read_fun": -5
    },
    {
+@@ -1214,7 +1214,7 @@
+   },
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "b_field" ],
++    "om_terrain": "b_field",
+     "weight": 1000,
+     "object": {
+       "rows": [
 diff --git a/nocts_cata_mod_DDA/mod_interactions/Arcana/books.json b/nocts_cata_mod_DDA/mod_interactions/Arcana/books.json
 new file mode 100644
 index 000000000000..edb36a7b2730

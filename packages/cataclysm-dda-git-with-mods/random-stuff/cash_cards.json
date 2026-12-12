@@ -1,5 +1,42 @@
 [
   {
+    "type": "ITEM",
+    "subtypes": [ "AMMO" ],
+    "id": "money",
+    "price": "1 cent",
+    "price_postapoc": "0 cent",
+    "//": "= one cent, gives correct prices for cash cards",
+    "name": { "str": "cent" },
+    "symbol": "=",
+    "color": "light_gray",
+    "description": "A unit of currency equivalent to 0.01 US dollars.",
+    "flags": [ "TRADER_AVOID", "ZERO_WEIGHT" ],
+    "volume": "0 ml",
+    "ammo_type": "money"
+  },
+  {
+    "type": "ammunition_type",
+    "id": "money",
+    "name": "cents",
+    "default": "money"
+  },
+  {
+    "id": "cash_card",
+    "type": "ITEM",
+    "subtypes": [ "TOOL" ],
+    "category": "currency",
+    "copy-from": "card_plastic_abstract",
+    "symbol": "$",
+    "color": "yellow",
+    "name": { "str": "cash card" },
+    "ascii_picture": "cashcard",
+    "description": "A yellow plastic card used to electronically store money.  It holds up to 2 million dollars.",
+    "price": "10 USD",
+    "extend": { "flags": [ "NO_UNLOAD", "NO_RELOAD", "TRADER_AVOID" ] },
+    "pocket_data": [ { "pocket_type": "MAGAZINE", "rigid": true, "ammo_restriction": { "money": 200000000 } } ],
+    "tool_ammo": [ "money" ]
+  },
+  {
     "id": "recycle_plastic",
     "copy-from": "recycle_plastic",
     "type": "item_group",

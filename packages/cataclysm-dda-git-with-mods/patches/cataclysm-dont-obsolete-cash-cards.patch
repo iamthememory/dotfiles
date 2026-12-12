@@ -1,0 +1,32 @@
+diff --git a/data/json/obsoletion_and_migration_0.J/migration_ammo.json b/data/json/obsoletion_and_migration_0.J/migration_ammo.json
+index 5c0dd08bfc31..64612b38ce92 100644
+--- a/data/json/obsoletion_and_migration_0.J/migration_ammo.json
++++ b/data/json/obsoletion_and_migration_0.J/migration_ammo.json
+@@ -318,11 +318,5 @@
+     "type": "MIGRATION",
+     "id": "matchead_9mm",
+     "replace": "9mm"
+-  },
+-  {
+-    "type": "MIGRATION",
+-    "id": "money",
+-    "replace": "thread",
+-    "charges": 0
+   }
+ ]
+diff --git a/data/json/obsoletion_and_migration_0.J/migration_items.json b/data/json/obsoletion_and_migration_0.J/migration_items.json
+index 38966f954c97..b3016b31e50d 100644
+--- a/data/json/obsoletion_and_migration_0.J/migration_items.json
++++ b/data/json/obsoletion_and_migration_0.J/migration_items.json
+@@ -49,11 +49,6 @@
+     "id": "46mm_casing",
+     "replace": "57mm_casing"
+   },
+-  {
+-    "type": "MIGRATION",
+-    "id": "cash_card",
+-    "replace": "needle_wood"
+-  },
+   {
+     "type": "MIGRATION",
+     "id": "combatsaw_off",

@@ -94,6 +94,87 @@ index 5e1d0f398afa..3569a107c403 100644
      "count": 5,
      "effects": [ "COOKOFF" ]
    },
+diff --git a/Tankmod_Revived/mapgen.json b/Tankmod_Revived/mapgen.json
+index c36356f138b8..4e8d6e119f2b 100644
+--- a/Tankmod_Revived/mapgen.json
++++ b/Tankmod_Revived/mapgen.json
+@@ -1,8 +1,8 @@
+ [
+   {
+     "type": "mapgen",
+-    
+-    "om_terrain": [ "garage_gas_2" ],
++
++    "om_terrain": "garage_gas_2",
+     "//": "Variation with military spawns and a vehicle.  Most often a Patton, sometimes not fully restored to battle-ready condition.",
+     "weight": 25,
+     "object": {
+@@ -92,8 +92,8 @@
+   },
+   {
+     "type": "mapgen",
+-    
+-    "om_terrain": [ "s_garage" ],
++
++    "om_terrain": "s_garage",
+     "weight": 100,
+     "object": {
+       "fill_ter": "t_thconc_floor",
+@@ -185,8 +185,8 @@
+   },
+   {
+     "type": "mapgen",
+-    
+-    "om_terrain": [ "s_garage_1" ],
++
++    "om_terrain": "s_garage_1",
+     "weight": 100,
+     "object": {
+       "fill_ter": "t_floor",
+@@ -270,8 +270,8 @@
+   },
+   {
+     "type": "mapgen",
+-    
+-    "om_terrain": [ "s_garage_2" ],
++
++    "om_terrain": "s_garage_2",
+     "weight": 100,
+     "object": {
+       "fill_ter": "t_thconc_floor",
+@@ -366,8 +366,8 @@
+   },
+   {
+     "type": "mapgen",
+-    
+-    "om_terrain": [ "s_vfw" ],
++
++    "om_terrain": "s_vfw",
+     "weight": 100,
+     "object": {
+       "fill_ter": "t_floor",
+@@ -451,8 +451,8 @@
+   },
+   {
+     "type": "mapgen",
+-    
+-    "om_terrain": [ "outpost" ],
++
++    "om_terrain": "outpost",
+     "weight": 100,
+     "object": {
+       "rows": [
+@@ -600,8 +600,8 @@
+   },
+   {
+     "type": "mapgen",
+-    
+-    "om_terrain": [ "bunker" ],
++
++    "om_terrain": "bunker",
+     "object": {
+       "rows": [
+         "------------------------",
 diff --git a/Tankmod_Revived/modinfo.json b/Tankmod_Revived/modinfo.json
 index 5a494a6573bd..544f5387131a 100644
 --- a/Tankmod_Revived/modinfo.json

@@ -58,7 +58,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "newworldondeath_field" ],
+    "om_terrain": "newworldondeath_field",
     "weight": 3,
     "object": { "fill_ter": "t_grass" }
   },
@@ -73,7 +73,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "newworldondeath_rock" ],
+    "om_terrain": "newworldondeath_rock",
     "weight": 3,
     "object": { "fill_ter": "t_rock" }
   },

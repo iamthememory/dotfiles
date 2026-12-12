@@ -379,7 +379,7 @@
     "name": "BASE_CARRY_CAPACITY",
     "//": "The weight in kilograms a character can carry regardless of strength.",
     "stype": "int",
-    "value": 0
+    "value": 4
   },
   {
     "type": "EXTERNAL_OPTION",

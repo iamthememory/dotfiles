@@ -2222,7 +2222,7 @@ index d52300a7328b..4fce9b5504a2 100644
 +}
 +]
 diff --git a/Resource Crops/itemgroups/fungusdrops.json b/Resource Crops/itemgroups/fungusdrops.json
-index df4ffa673168..3f235dcb69e3 100644
+index df4ffa673168..4e92e1b2a187 100644
 --- a/Resource Crops/itemgroups/fungusdrops.json	
 +++ b/Resource Crops/itemgroups/fungusdrops.json	
 @@ -3,7 +3,10 @@
@@ -2329,7 +2329,7 @@ index df4ffa673168..3f235dcb69e3 100644
        { "item": "bio_power_storage", "prob":5}
      ]
    },
-@@ -615,9 +571,1219 @@
+@@ -615,9 +571,1218 @@
      "subtype": "distribution",
      "id": "rc_drop_batterydispos",
      "items": [
@@ -2796,7 +2796,6 @@ index df4ffa673168..3f235dcb69e3 100644
 +    "id": "rc_drop_fuel",
 +    "items": [
 +      { "item": "chem_ethanol_ball", "prob": 10 },
-+      { "item": "methed_alcohol_ball", "prob": 10 },
 +      { "item": "denat_alcohol_ball", "prob": 10 },
 +      { "item": "chem_methanol_ball", "prob": 10 },
 +      { "item": "diesel_ball", "prob": 10 },
@@ -3642,10 +3641,10 @@ index 2000d28c817f..48ff3eabdef1 100644
 \ No newline at end of file
 +]
 diff --git a/Resource Crops/items/items.json b/Resource Crops/items/items.json
-index fccd89aa02a2..7a04a43c28f1 100644
+index fccd89aa02a2..82dc61d25297 100644
 --- a/Resource Crops/items/items.json	
 +++ b/Resource Crops/items/items.json	
-@@ -1,57 +1,429 @@
+@@ -1,57 +1,422 @@
  [
    {
      "id": "rc_textbook_infseeds",
@@ -3985,13 +3984,6 @@ index fccd89aa02a2..7a04a43c28f1 100644
 +    "id": "chem_ethanol_ball",
 +    "copy-from": "abstract_liquid_ball",
 +    "name": { "str": "ethanol ball" }
-+  },
-+  {
-+    "type": "ITEM",
-+    "subtypes": [ "COMESTIBLE" ],
-+    "id": "methed_alcohol_ball",
-+    "copy-from": "abstract_liquid_ball",
-+    "name": { "str": "methylated spirits ball" }
 +  },
 +  {
 +    "type": "ITEM",
@@ -14930,10 +14922,10 @@ index acefc75df0a2..646e0faa84e8 100644
 +]
 diff --git a/Resource Crops/recipes/unbundle.json b/Resource Crops/recipes/unbundle.json
 new file mode 100644
-index 000000000000..f6c040d2d93d
+index 000000000000..c15a9d8ce8bd
 --- /dev/null
 +++ b/Resource Crops/recipes/unbundle.json	
-@@ -0,0 +1,529 @@
+@@ -0,0 +1,513 @@
 +[
 +  {
 +    "type": "recipe",
@@ -15237,22 +15229,6 @@ index 000000000000..f6c040d2d93d
 +    "autolearn": true,
 +    "qualities": [ { "id": "CUT", "level": 1 } ],
 +    "components": [ [ [ "chem_ethanol_ball", 1 ] ] ]
-+  },
-+  {
-+    "type": "recipe",
-+    "activity_level": "LIGHT_EXERCISE",
-+    "result": "methed_alcohol",
-+    "id_suffix": "from_plant_bundle",
-+    "name": "%s from ball",
-+    "category": "CC_OTHER",
-+    "subcategory": "CSC_OTHER_MATERIALS",
-+    "skill_used": "fabrication",
-+    "difficulty": 0,
-+    "time": "10 s",
-+    "charges": 250,
-+    "autolearn": true,
-+    "qualities": [ { "id": "CUT", "level": 1 } ],
-+    "components": [ [ [ "methed_alcohol_ball", 1 ] ] ]
 +  },
 +  {
 +    "type": "recipe",
@@ -21514,10 +21490,10 @@ index 000000000000..b97a2d969c0f
 +]
 diff --git a/Resource Crops/uncraft/other.json b/Resource Crops/uncraft/other.json
 new file mode 100644
-index 000000000000..f00ec9c90c9c
+index 000000000000..c3e26ec87218
 --- /dev/null
 +++ b/Resource Crops/uncraft/other.json	
-@@ -0,0 +1,258 @@
+@@ -0,0 +1,250 @@
 +[
 +  {
 +    "result": "material_sand_clump",
@@ -21638,14 +21614,6 @@ index 000000000000..f00ec9c90c9c
 +    "time": "10 s",
 +    "qualities": [ { "id": "CUT", "level": 1 } ],
 +    "components": [ [ [ "chem_ethanol", 250 ] ] ]
-+  },
-+  {
-+    "result": "methed_alcohol_ball",
-+    "type": "uncraft",
-+    "activity_level": "LIGHT_EXERCISE",
-+    "time": "10 s",
-+    "qualities": [ { "id": "CUT", "level": 1 } ],
-+    "components": [ [ [ "methed_alcohol", 250 ] ] ]
 +  },
 +  {
 +    "result": "denat_alcohol_ball",

@@ -70,7 +70,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "pocket_world_field" ],
+    "om_terrain": "pocket_world_field",
     "weight": 3,
     "object": { "fill_ter": "t_grass" }
   },
@@ -85,7 +85,7 @@
   },
   {
     "type": "mapgen",
-    "om_terrain": [ "pocket_world_rock" ],
+    "om_terrain": "pocket_world_rock",
     "weight": 3,
     "object": { "fill_ter": "t_rock" }
   },

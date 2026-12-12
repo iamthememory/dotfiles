@@ -6,7 +6,7 @@
     "condition": {
       "and": [
         { "u_has_trait": "learn_as_you_go_mom" },
-        { "math": [ "u_vitamin('learn_as_you_go_mom') <= 0" ] },
+        { "math": [ "u_vitamin('learn_as_you_go_exhaustion_mom') <= 0" ] },
         { "not": { "u_has_trait": "BIOKINETIC" } },
         { "not": { "u_has_trait": "CANNOT_GAIN_PSIONICS" } },
         { "x_in_y_chance": { "x": 1, "y": 4 } }
@@ -24,7 +24,7 @@
     "condition": {
       "and": [
         { "u_has_trait": "learn_as_you_go_mom" },
-        { "math": [ "u_vitamin('learn_as_you_go_mom') <= 0" ] },
+        { "math": [ "u_vitamin('learn_as_you_go_exhaustion_mom') <= 0" ] },
         { "not": { "u_has_trait": "CLAIRSENTIENT" } },
         { "not": { "u_has_trait": "CANNOT_GAIN_PSIONICS" } },
         { "x_in_y_chance": { "x": 1, "y": 4 } }
@@ -42,7 +42,7 @@
     "condition": {
       "and": [
         { "u_has_trait": "learn_as_you_go_mom" },
-        { "math": [ "u_vitamin('learn_as_you_go_mom') <= 0" ] },
+        { "math": [ "u_vitamin('learn_as_you_go_exhaustion_mom') <= 0" ] },
         { "not": { "u_has_trait": "ELECTROKINETIC" } },
         { "not": { "u_has_trait": "CANNOT_GAIN_PSIONICS" } },
         { "x_in_y_chance": { "x": 1, "y": 4 } }
@@ -60,7 +60,7 @@
     "condition": {
       "and": [
         { "u_has_trait": "learn_as_you_go_mom" },
-        { "math": [ "u_vitamin('learn_as_you_go_mom') <= 0" ] },
+        { "math": [ "u_vitamin('learn_as_you_go_exhaustion_mom') <= 0" ] },
         { "not": { "u_has_trait": "PHOTOKINETIC" } },
         { "not": { "u_has_trait": "CANNOT_GAIN_PSIONICS" } },
         { "x_in_y_chance": { "x": 1, "y": 4 } }
@@ -78,7 +78,7 @@
     "condition": {
       "and": [
         { "u_has_trait": "learn_as_you_go_mom" },
-        { "math": [ "u_vitamin('learn_as_you_go_mom') <= 0" ] },
+        { "math": [ "u_vitamin('learn_as_you_go_exhaustion_mom') <= 0" ] },
         { "not": { "u_has_trait": "PYROKINETIC" } },
         { "not": { "u_has_trait": "CANNOT_GAIN_PSIONICS" } },
         { "x_in_y_chance": { "x": 1, "y": 4 } }
@@ -96,7 +96,7 @@
     "condition": {
       "and": [
         { "u_has_trait": "learn_as_you_go_mom" },
-        { "math": [ "u_vitamin('learn_as_you_go_mom') <= 0" ] },
+        { "math": [ "u_vitamin('learn_as_you_go_exhaustion_mom') <= 0" ] },
         { "not": { "u_has_trait": "TELEKINETIC" } },
         { "not": { "u_has_trait": "CANNOT_GAIN_PSIONICS" } },
         { "x_in_y_chance": { "x": 1, "y": 4 } }
@@ -114,7 +114,7 @@
     "condition": {
       "and": [
         { "u_has_trait": "learn_as_you_go_mom" },
-        { "math": [ "u_vitamin('learn_as_you_go_mom') <= 0" ] },
+        { "math": [ "u_vitamin('learn_as_you_go_exhaustion_mom') <= 0" ] },
         { "not": { "u_has_trait": "TELEPATH" } },
         { "not": { "u_has_trait": "CANNOT_GAIN_PSIONICS" } },
         { "x_in_y_chance": { "x": 1, "y": 4 } }
@@ -132,7 +132,7 @@
     "condition": {
       "and": [
         { "u_has_trait": "learn_as_you_go_mom" },
-        { "math": [ "u_vitamin('learn_as_you_go_mom') <= 0" ] },
+        { "math": [ "u_vitamin('learn_as_you_go_exhaustion_mom') <= 0" ] },
         { "not": { "u_has_trait": "TELEPORTER" } },
         { "not": { "u_has_trait": "CANNOT_GAIN_PSIONICS" } },
         { "x_in_y_chance": { "x": 1, "y": 4 } }
@@ -150,7 +150,7 @@
     "condition": {
       "and": [
         { "u_has_trait": "learn_as_you_go_mom" },
-        { "math": [ "u_vitamin('learn_as_you_go_mom') <= 0" ] },
+        { "math": [ "u_vitamin('learn_as_you_go_exhaustion_mom') <= 0" ] },
         { "not": { "u_has_trait": "VITAKINETIC" } },
         { "not": { "u_has_trait": "CANNOT_GAIN_PSIONICS" } },
         { "x_in_y_chance": { "x": 1, "y": 4 } }

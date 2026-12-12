@@ -11,3 +11,25 @@ index b0de48f1d54d..c4f427af7393 100644
      "class": "NC_BIONIC_TALISMAN",
      "chat": "TALK_BIONIC_TALISMAN_1",
      "faction": "no_faction",
+diff --git a/magitech_lab.json b/magitech_lab.json
+index 385ae5190070..61616477118f 100644
+--- a/magitech_lab.json
++++ b/magitech_lab.json
+@@ -51,7 +51,7 @@
+   },
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "arcana_technoclysm_lab_1" ],
++    "om_terrain": "arcana_technoclysm_lab_1",
+     "object": {
+       "fill_ter": "t_thconc_floor",
+       "rows": [
+@@ -134,7 +134,7 @@
+   },
+   {
+     "type": "mapgen",
+-    "om_terrain": [ "arcana_technoclysm_lab_1_roof" ],
++    "om_terrain": "arcana_technoclysm_lab_1_roof",
+     "object": {
+       "fill_ter": "t_tar_flat_roof",
+       "rows": [

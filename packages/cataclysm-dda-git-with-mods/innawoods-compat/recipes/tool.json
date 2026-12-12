@@ -86,6 +86,14 @@
     "result": "churn",
     "copy-from": "churn",
     "type": "recipe",
-    "autolearn": true
+    "autolearn": true,
+    "qualities": [ { "id": "HAMMER", "level": 1 }, { "id": "SCREW", "level": 1 } ],
+    "components": [
+      [ [ "2x4", 18 ] ],
+      [ [ "nails", 14, "LIST" ] ],
+      [ [ "sheet_metal", 1 ] ],
+      [ [ "simple_crank", 1 ], [ "foot_crank", 1 ] ],
+      [ [ "sheet_metal_small", 1 ] ]
+    ]
   }
 ]

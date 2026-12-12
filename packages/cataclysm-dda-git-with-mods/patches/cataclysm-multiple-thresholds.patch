@@ -1,8 +1,23 @@
 diff --git a/src/mutation.cpp b/src/mutation.cpp
-index 2c43fdc0e685..00a199bb8731 100644
+index 2c43fdc0e685..06c91e6d94fc 100644
 --- a/src/mutation.cpp
 +++ b/src/mutation.cpp
-@@ -2462,10 +2462,12 @@ void Character::try_crossing_threshold( const mutation_category_id &mutation_cat
+@@ -1552,9 +1552,13 @@ bool Character::mutation_selector( const std::vector<trait_id> &prospective_trai
+ 
+     }
+ 
++    std::shuffle( traits.begin(), traits.end(), rng_get_engine() );
++
+     // positive traits at start of list, negative traits at end.  Required for additional options if block.
+     std::sort( traits.begin(), traits.end(), []( const trait_id a, const trait_id b ) {
+-        return a.obj().points > b.obj().points;
++        int a_sign = a.obj().points > 0 ? 1 : ( a.obj().points < 0 ? -1 : 0 );
++        int b_sign = b.obj().points > 0 ? 1 : ( b.obj().points < 0 ? -1 : 0 );
++        return a_sign > b_sign;
+     } );
+ 
+     int additional_options = calculate_by_enchantment( 0, enchant_vals::mod::MUT_ADDITIONAL_OPTIONS );
+@@ -2462,10 +2466,12 @@ void Character::try_crossing_threshold( const mutation_category_id &mutation_cat
  bool Character::can_cross_threshold( const mutation_category_id &mutation_category )
  {
      // Threshold-check.  You only get to cross once!

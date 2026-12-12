@@ -23,6 +23,11 @@
     "result": "mask_filter",
     "copy-from": "mask_filter",
     "type": "recipe",
-    "autolearn": true
+    "autolearn": true,
+    "components": [
+      [ [ "plastic_sheet_small", 2 ], [ "plastic_bottles_any", 1, "LIST" ] ],
+      [ [ "cotton_patchwork", 2 ], [ "bandana", 2 ], [ "paper", 10 ] ],
+      [ [ "charcoal", 10 ] ]
+    ]
   }
 ]
