@@ -106,7 +106,7 @@
     # A game engine.
     godot_4
 
-    nexusmods-app-unfree
+    amethyst-mod-manager
 
     # A tool for running binaries on NixOS.
     inputs.nix-alien.packages."${pkgs.stdenv.hostPlatform.system}".nix-alien
