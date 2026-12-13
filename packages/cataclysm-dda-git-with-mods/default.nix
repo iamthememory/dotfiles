@@ -127,6 +127,7 @@ let
         ./patches/cataclysm-spell-level-max.patch
         ./patches/cataclysm-spell-ui-widen.patch
         ./patches/cataclysm-start-with-no-money.patch
+        ./patches/cataclysm-step-wound-fix.patch
         ./patches/cataclysm-xedra-chronomancer-heritage.patch
         ./patches/cataclysm-xedra-dreamdross.patch
         ./patches/cataclysm-xedra-nail.patch
