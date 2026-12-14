@@ -131,6 +131,7 @@ let
         ./patches/cataclysm-xedra-chronomancer-heritage.patch
         ./patches/cataclysm-xedra-dreamdross.patch
         ./patches/cataclysm-xedra-nail.patch
+        ./patches/cataclysm-xedra-no-random-mutate-specials.patch
         ./patches/cataclysm-xedra-show-gramarye.patch
         ./patches/cataclysm-xedra-wallet.patch
         ./patches/cataclysm-xedrawood.patch

@@ -1,0 +1,4011 @@
+diff --git a/data/json/flags.json b/data/json/flags.json
+index ee98619cb335..d1696fa32f34 100644
+--- a/data/json/flags.json
++++ b/data/json/flags.json
+@@ -2757,6 +2757,11 @@
+     "type": "json_flag",
+     "info": "You have nonhuman ancestry or are not human"
+   },
++  {
++    "id": "EXCLUDE_FROM_ALL",
++    "type": "json_flag",
++    "info": "This mutation should not be given by random mutation"
++  },
+   {
+     "id": "BLOCK_HUGE_ATTACKS",
+     "type": "json_flag",
+diff --git a/data/mods/Xedra_Evolved/mutations/mutations.json b/data/mods/Xedra_Evolved/mutations/mutations.json
+index 000735a79d79..965f690dc2b4 100644
+--- a/data/mods/Xedra_Evolved/mutations/mutations.json
++++ b/data/mods/Xedra_Evolved/mutations/mutations.json
+@@ -261,6 +261,7 @@
+     "points": 1,
+     "description": "You have a set of small fangs, not as long as a true vampire's, but on the other hand, you can retract them to more easily conceal them.  Activate to extend your fangs.",
+     "types": [ "TEETH" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "active": true,
+     "activated_is_setup": true,
+     "activation_msg": "Your fangs lengthen.",
+@@ -2217,6 +2218,7 @@
+     "name": { "str": "Iron Intolerance" },
+     "points": -4,
+     "description": "You were born with an allergy to iron and, to a lesser extent, steel.  Wearing or touching anything made of iron or steel will cause you pain and discomfort.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "starting_trait": true
+   },
+   {
+diff --git a/data/mods/Xedra_Evolved/mutations/paraclesians/arvore_mutations.json b/data/mods/Xedra_Evolved/mutations/paraclesians/arvore_mutations.json
+index d173a01c1553..8026c9706756 100644
+--- a/data/mods/Xedra_Evolved/mutations/paraclesians/arvore_mutations.json
++++ b/data/mods/Xedra_Evolved/mutations/paraclesians/arvore_mutations.json
+@@ -8,6 +8,7 @@
+     "ugliness": 0,
+     "description": "Your skin has turned the color of spring growth.  Your skin is now a viridian green.  This has no gameplay effects.",
+     "types": [ "SKIN" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "leads_to": [ "ARVORE_SKIN_2" ],
+     "category": [ "ARVORE" ]
+   },
+@@ -26,7 +27,7 @@
+     "changes_to": [ "ARVORE_SKIN_3" ],
+     "enchantments": [ { "values": [ { "value": "THIRST", "multiply": -0.3 } ] } ],
+     "integrated_armor": [ "integrated_vegital_cuticle" ],
+-    "flags": [ "TOUGH_FEET" ]
++    "flags": [ "TOUGH_FEET", "EXCLUDE_FROM_ANY" ]
+   },
+   {
+     "type": "mutation",
+@@ -55,7 +56,7 @@
+       { "part": "torso", "ignored": 30 }
+     ],
+     "integrated_armor": [ "integrated_bark_skin" ],
+-    "flags": [ "TOUGH_FEET", "BARKY", "BRUISE_IMMUNE" ]
++    "flags": [ "TOUGH_FEET", "BARKY", "BRUISE_IMMUNE", "EXCLUDE_FROM_ANY" ]
+   },
+   {
+     "type": "mutation",
+@@ -69,6 +70,7 @@
+     "purifiable": false,
+     "description": "It's subtle, but your skin has definitely taken on a sickly yellow-green hue.",
+     "types": [ "SKIN" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "ARVORE_ALCHEMY" ]
+   },
+   {
+@@ -96,6 +98,7 @@
+     "description": "A viridian moss has grown on your skin, forming whorls and eldritch patterns, providing some protection from the cold and the wet.  It also provides a small amount of armor against acid or fire.",
+     "armor": [ { "part_types": [ "ALL" ], "acid": 2, "heat": 4 } ],
+     "prereqs": [ "ARVORE_SKIN_2", "ARVORE_SKIN_3" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "ARVORE" ]
+   },
+   {
+@@ -118,6 +121,7 @@
+     "ugliness": 0,
+     "description": "The trees recognize you as one of their own and allow you to pass easily beneath their boughs.  The grass moves under your feet to speed your passage, and shrubs bend out of the way.  When walking on grass, trees, or other natural foliage, your movement speed is increased.",
+     "category": [ "ARVORE", "ARVORE_ALCHEMY" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "leads_to": [ "ARVORE_DEX_BONUS" ],
+     "changes_to": [ "GREENSTRIDE_UPGRADE" ],
+@@ -154,6 +158,7 @@
+     "ugliness": 0,
+     "description": "The trees recognize you as one of their own and allow you to pass easily beneath their boughs.  The grass moves under your feet to speed your passage, and shrubs bend out of the way.  When walking on grass, trees, or other natural foliage, your movement speed is increased.  In addition, when in a forest, the trees bend out of your way, allowing you to pass",
+     "category": [ "ARVORE" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "prereqs": [ "ARVORE_DEX_BONUS" ],
+     "prereqs2": [ "ARVORE_FOREST_DETECT_AND_OVERMAP" ],
+@@ -194,6 +199,7 @@
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Arvore may greatly speed plant growth.  With enough practice, you will even be able to bring forth mighty trees from the dry earth.",
+     "category": [ "ARVORE", "ARVORE_ALCHEMY" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "spells_learned": [ [ "arvore_nurture_the_green", 1 ] ],
+     "//": "This only causes growth in existing plants.  Growing new plants from nothing should be advanced mutations/spells."
+@@ -207,6 +213,7 @@
+     "ugliness": 0,
+     "description": "Arvore with this ability have a seed pocket on their body that over time fills with a set of from this region of the world.  Each time new seeds appear they will all be of the same type, but the types will vary at random.",
+     "category": [ "ARVORE" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "active": true,
+     "mana": true,
+@@ -224,6 +231,7 @@
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Arvore may create structures of living wood on natural terrain.",
+     "category": [ "ARVORE", "ARVORE_ALCHEMY" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "prereqs": [ "ARVORE_NURTURING_THE_GREEN" ],
+     "spells_learned": [ [ "arvore_growing_wood_walls", 1 ] ]
+@@ -237,6 +245,7 @@
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Arvore gains the ability to draw on the peace and strength of nature while standing in a wild area.",
+     "category": [ "ARVORE", "ARVORE_ALCHEMY" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "spells_learned": [ [ "arvore_commune_with_nature", 1 ] ]
+   },
+@@ -249,6 +258,7 @@
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Arvore gains the ability to summon thick tangles of briars to form walls or entrap their enemies.",
+     "category": [ "ARVORE", "ARVORE_ALCHEMY" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "spells_learned": [ [ "arvore_summon_briars", 1 ] ]
+   },
+@@ -260,6 +270,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Arvore gains the ability to transport themselves from tree to nearby tree while within a forest.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "GREENSTRIDE_UPGRADE", "FALSE_ARVORE_HATRED", "FAE_ENMITY" ],
+     "prereqs2": [ "ARVORE_FOREST_STEALTH", "FALSE_ARVORE_HATRED", "FAE_ENMITY" ],
+     "category": [ "ARVORE", "ARVORE_ALCHEMY" ],
+@@ -274,6 +285,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Arvore gains the ability to induce decay and dissolution in the surrounding area.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "ARVORE_VERDANT_INFUSION" ],
+     "prereqs2": [ "ARVORE_TURN_INTO_TREE" ],
+     "category": [ "ARVORE" ],
+@@ -290,6 +302,7 @@
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Arvore gains the ability to summon a wood spirit.",
+     "category": [ "ARVORE" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "spells_learned": [ [ "arvore_summon_wood_spirit", 1 ] ]
+   },
+@@ -304,6 +317,7 @@
+     "leads_to": [ "ARVORE_ANTI_PLANT_SPELL" ],
+     "description": "Upon gaining this ability, the Arvore gains the ability to summon semitangible roots that will shatter walls and furniture.",
+     "category": [ "ARVORE", "ARVORE_ALCHEMY" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "spells_learned": [ [ "arvore_roots_crack_the_foundation", 1 ] ]
+   },
+@@ -317,6 +331,7 @@
+     "prereqs": [ "ARVORE_FOREST_TELEPORT" ],
+     "description": "Upon gaining this ability, the Arvore gains the ability to travel great distances, even dozens of miles, in moments, as long as they start and end their journey within the depths of a forest.",
+     "category": [ "ARVORE" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "threshreq": [ "THRESH_ARVORE" ],
+     "spells_learned": [ [ "arvore_forest_translocate", 1 ], [ "arvore_forest_translocate_attune", 1 ] ]
+@@ -332,6 +347,7 @@
+     "prereqs2": [ "ARVORE_SUMMON_WOOD_WALL" ],
+     "description": "Upon gaining this ability, the Arvore gains the ability to cause rapid plant growth in a radius around themselves.",
+     "category": [ "ARVORE" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "threshreq": [ "THRESH_ARVORE" ],
+     "spells_learned": [ [ "arvore_overgrowth_spell", 1 ] ]
+@@ -348,6 +364,7 @@
+     "category": [ "ARVORE" ],
+     "purifiable": false,
+     "threshreq": [ "THRESH_ARVORE" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "spells_learned": [ [ "arvore_perennial_rebirth_spell", 1 ] ]
+   },
+   {
+@@ -374,6 +391,7 @@
+     "prereqs2": [ "ARVORE_SUN_NUTRIENTS", "ARVORE_SUN_NUTRIENTS_AND_MANA", "ARVORE_SUN_MANA_BONUS", "ARVORE_SUN_POWER_MANA_STATS" ],
+     "description": "Upon gaining this ability the Arvore gains the ability to infuse their companions with the vitality of the forest.",
+     "category": [ "ARVORE", "ARVORE_ALCHEMY" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "spells_learned": [ [ "arvore_verdant_infusion", 1 ] ]
+   },
+@@ -388,6 +406,7 @@
+     "description": "Upon gaining this ability the Arvore gains the ability to cause grass to rapidly grow on fertile terrain, slowing their enemies.",
+     "category": [ "ARVORE", "ARVORE_ALCHEMY" ],
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "spells_learned": [ [ "arvore_summon_grass_field_spell", 1 ] ]
+   },
+   {
+@@ -402,6 +421,7 @@
+     "description": "Upon gaining this ability the Arvore gains the ability to summon a thick climbing vine from diggable ground.",
+     "category": [ "ARVORE", "ARVORE_ALCHEMY" ],
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "spells_learned": [ [ "arvore_climbing_vine_spell", 1 ] ]
+   },
+   {
+@@ -414,6 +434,7 @@
+     "prereqs": [ "ARVORE_TERRAIN_BASH_SPELL" ],
+     "description": "Upon gaining this ability the Arvore gains the ability to damage plant and fungal entities, including others of their own kind.",
+     "category": [ "ARVORE", "ARVORE_ALCHEMY" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "spells_learned": [ [ "arvore_anti_plant_spell", 1 ] ]
+   },
+@@ -425,6 +446,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "prereqs": [ "ARVORE_COMMUNE_WITH_NATURE" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Upon gaining this ability the Arvore gains the ability to grow a goblin fruit when in natural areas away from civilization.",
+     "category": [ "ARVORE" ],
+     "purifiable": false,
+@@ -440,6 +462,7 @@
+     "prereqs": [ "ARVORE_FOREST_DETECT", "ARVORE_FOREST_DETECT_AND_OVERMAP", "FALSE_ARVORE_HATRED", "FAE_ENMITY" ],
+     "description": "The Arvore are closely tied with the forests and may commune with the trees to learn the layout of the land.  Activate this ability to enter the communion.",
+     "category": [ "ARVORE", "ARVORE_ALCHEMY" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "active": true,
+     "cost": 0
+@@ -455,6 +478,7 @@
+     "prereqs2": [ "JAUNDICE_ARVORE_ALCHEMY", "ARVORE_SKIN_1", "ARVORE_SKIN_2", "ARVORE_SKIN_3" ],
+     "description": "Drawing out the power inherent in growing wood makes weapons composed of it more deadly in your hands.  You do increased damage when wielding a weapon primarily made of wood.",
+     "category": [ "ARVORE", "ARVORE_ALCHEMY" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "enchantments": [
+       {
+@@ -474,6 +498,7 @@
+     "purifiable": false,
+     "active": true,
+     "activated_is_setup": true,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "time": 15,
+     "mana": true,
+     "cost": 1,
+@@ -491,6 +516,7 @@
+     "prereqs2": [ "ARVORE_TOXIC_FLESH" ],
+     "category": [ "ARVORE" ],
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "active": true,
+     "activated_is_setup": true,
+     "time": 5,
+@@ -510,6 +536,7 @@
+     "description": "Like a tree, you are fueled by the sun.  When standing in the sunlight, you will absorb its energy as nutrients and heal slightly faster.",
+     "category": [ "ARVORE", "ARVORE_ALCHEMY" ],
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "types": [ "METABOLISM" ],
+     "changes_to": [ "ARVORE_SUN_NUTRIENTS_AND_MANA" ],
+     "enchantments": [
+@@ -534,6 +561,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "Like a tree, you are fueled by the sun.  When standing in the sunlight, you will absorb its energy as nutrients, heal slightly faster, and your mana regenerates much quicker.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "ARVORE", "ARVORE_ALCHEMY" ],
+     "purifiable": false,
+     "types": [ "METABOLISM" ],
+@@ -562,6 +590,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "mixed_effect": true,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Your energy changes with the seasons: in spring and summer, you're more awake and need less sleep, and the reverse is true in autumn and winter.",
+     "prereqs": [ "ARVORE_SUN_NUTRIENTS", "ARVORE_SUN_NUTRIENTS_AND_MANA", "ARVORE_SUN_MANA_BONUS", "ARVORE_SUN_POWER_MANA_STATS" ],
+     "category": [ "ARVORE" ],
+@@ -591,6 +620,7 @@
+     "name": { "str": "Solar Repast" },
+     "points": 3,
+     "visibility": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "ugliness": 0,
+     "prereqs": [ "ARVORE_SUN_NUTRIENTS_AND_MANA", "ARVORE_SUN_MANA_BONUS", "ARVORE_SUN_POWER_MANA_STATS" ],
+     "description": "Like a tree, you draw nourishment from the sun and the soil.  When standing in the sunlight and on natural terrain, you absorb its energy as food.  You still need to drink water and you will still get hungry.",
+@@ -607,6 +637,7 @@
+     "points": 5,
+     "visibility": 1,
+     "types": [ "PAIN" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Filled with the energy of life, pain does not affect you as strongly.",
+     "prereqs": [ "JAUNDICE_ARVORE_ALCHEMY", "ARVORE_SKIN_1", "ARVORE_SKIN_2", "ARVORE_SKIN_3" ],
+     "prereqs2": [ "ARVORE_NURTURING_THE_GREEN" ],
+@@ -620,6 +651,7 @@
+     "name": { "str": "Entangling Vines" },
+     "points": 6,
+     "description": "At will, you can extend a cluster of grasping vines to grab one target and drag them in.  They have a range equal to 1/2 your Dexterity.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "ARVORE_CLIMBING_VINE_SPELL" ],
+     "category": [ "ARVORE", "ARVORE_ALCHEMY" ],
+     "purifiable": false,
+@@ -638,6 +670,7 @@
+     "description": "At will, you can transform your hands into jagged wooden claws.  They are potent weapons but make anything other than combat more difficult.",
+     "types": [ "CLAWS" ],
+     "prereqs": [ "JAUNDICE_ARVORE_ALCHEMY", "ARVORE_SKIN_2", "ARVORE_SKIN_3" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "ARVORE", "ARVORE_ALCHEMY" ],
+     "purifiable": false,
+     "activated_is_setup": true,
+@@ -670,6 +703,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "changes_to": [ "ARVORE_IGNORE_WINTER_CHILL" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Plants lose their leaves in winter, but that does not kill them, they simply sleep until the spring comes.  The cold bothers you less now.",
+     "category": [ "ARVORE", "ARVORE_ALCHEMY" ],
+     "purifiable": false,
+@@ -683,6 +717,7 @@
+     "points": 6,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "ARVORE_RESIST_CHILL" ],
+     "description": "Pine trees keep their leaves even in the coldest winter.  The cold bothers you now not at all.",
+     "category": [ "ARVORE" ],
+@@ -698,6 +733,7 @@
+     "points": 1,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "By the places of the sun and the moon, you can always tell exactly what time it is, as long as you're not underground.",
+     "category": [ "ARVORE", "ARVORE_ALCHEMY" ],
+     "purifiable": false,
+@@ -712,6 +748,7 @@
+     "ugliness": 0,
+     "prereqs": [ "GREENSTRIDE", "GREENSTRIDE_UPGRADE" ],
+     "prereqs2": [ "ARVORE_SUN_NUTRIENTS", "ARVORE_SUN_NUTRIENTS_AND_MANA", "ARVORE_SUN_MANA_BONUS", "ARVORE_SUN_POWER_MANA_STATS" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "The wilderness welcomes you as one of its own, and you have an easier time surviving there and making things from its bounty.  +1.5 Survival skill.",
+     "category": [ "ARVORE", "ARVORE_ALCHEMY" ],
+     "purifiable": false,
+@@ -724,6 +761,7 @@
+     "points": 2,
+     "visibility": 3,
+     "ugliness": 1,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "GREENSTRIDE" ],
+     "prereqs2": [ "WIND_BLOWS_WILLOW_BENDS_ARVORE" ],
+     "description": "Like green wood, you can bend your limbs easily.  You gain a +4 bonus to Dexterity.",
+@@ -739,6 +777,7 @@
+     "points": 1,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "changes_to": [ "ARVORE_STR_BONUS_2" ],
+     "description": "Like the seedling poking through the soil, you have great strength hidden within you.  +1 Strength.",
+     "category": [ "ARVORE" ],
+@@ -754,6 +793,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "prereqs": [ "ARVORE_STR_BONUS_1" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs2": [ "ARVORE_SKIN_1", "ARVORE_SKIN_2", "ARVORE_SKIN_3" ],
+     "changes_to": [ "ARVORE_STR_BONUS_3" ],
+     "description": "Like the young tree reaching for the sun, your limbs are filled with power.  +3 Strength.",
+@@ -769,6 +809,7 @@
+     "points": 5,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "ARVORE_STR_BONUS_2" ],
+     "prereqs2": [ "ARVORE_SKIN_2", "ARVORE_SKIN_3" ],
+     "description": "Like forest giants that have stood for a hundred years, you are unshakeable.  +5 Strength.",
+@@ -798,6 +839,7 @@
+     "points": 3,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "When one tree in a grove is attacked by insects, soon all trees will produce the deterrent.  +3 Perception.",
+     "prereqs": [ "ARVORE_COMMUNE_WITH_NATURE" ],
+     "prereqs2": [ "ARVORE_FOREST_DETECT", "ARVORE_FOREST_DETECT_AND_OVERMAP" ],
+@@ -815,6 +857,7 @@
+     "ugliness": 0,
+     "description": "The forest recognizes your kinship and will hide you beneath its boughs.  When in a forest or in thick foliage, enemies will have a harder time spotting you.",
+     "category": [ "ARVORE" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "//": "Ideally there'd be some way to detect what sort of terrain was nearby and you'd need a critical mass of foliage, but the below will work for now.",
+     "enchantments": [ "ench_arvore_forest_stealth" ]
+@@ -827,6 +870,7 @@
+     "visibility": 2,
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Arvore's eyes begin reflecting the seasons: a bright yellow-green in spring; verdant green in summer; red, yellow, or orange in autumn, and dark brown in winter.  Glare no longer impacts them, and they have slightly better daytime vision and reaction times.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "ARVORE", "ARVORE_ALCHEMY" ],
+     "purifiable": false,
+     "types": [ "EYES" ],
+@@ -843,7 +887,7 @@
+     "category": [ "ARVORE" ],
+     "purifiable": false,
+     "types": [ "EARS" ],
+-    "flags": [ "IMMUNE_HEARING_DAMAGE" ]
++    "flags": [ "IMMUNE_HEARING_DAMAGE", "EXCLUDE_FROM_ANY" ]
+   },
+   {
+     "type": "mutation",
+@@ -856,7 +900,7 @@
+     "description": "The Arvore's blood is now composed of sap and vegetable matter.  This does not benefit or harm them in any ways, but humans will be discomfited by it.",
+     "category": [ "ARVORE", "ARVORE_ALCHEMY" ],
+     "purifiable": false,
+-    "flags": [ "PLANTBLOOD" ]
++    "flags": [ "PLANTBLOOD", "EXCLUDE_FROM_ANY" ]
+   },
+   {
+     "type": "mutation",
+@@ -870,6 +914,7 @@
+     "changes_to": "ARVORE_BLOOD_3",
+     "category": [ "ARVORE" ],
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "threshreq": [ "THRESH_ARVORE" ],
+     "types": [ "BLOOD" ],
+     "enchantments": [ { "values": [ { "value": "BLEEDING_RATE", "multiply": -0.333 } ] } ]
+@@ -889,7 +934,7 @@
+     "threshreq": [ "THRESH_ARVORE" ],
+     "types": [ "BLOOD" ],
+     "enchantments": [ { "values": [ { "value": "BLEEDING_RATE", "multiply": -0.333 } ] } ],
+-    "flags": [ "PARAIMMUNE", "INFECTION_IMMUNE" ]
++    "flags": [ "PARAIMMUNE", "INFECTION_IMMUNE", "EXCLUDE_FROM_ANY" ]
+   },
+   {
+     "type": "mutation",
+@@ -906,7 +951,7 @@
+     "threshreq": [ "THRESH_ARVORE" ],
+     "types": [ "BLOOD" ],
+     "enchantments": [ { "values": [ { "value": "BLEEDING_RATE", "multiply": -0.666 } ] } ],
+-    "flags": [ "PARAIMMUNE", "INFECTION_IMMUNE", "MYCUS_IMMUNE" ]
++    "flags": [ "PARAIMMUNE", "INFECTION_IMMUNE", "MYCUS_IMMUNE", "EXCLUDE_FROM_ANY" ]
+   },
+   {
+     "type": "mutation",
+@@ -921,6 +966,7 @@
+     "category": [ "ARVORE" ],
+     "purifiable": false,
+     "activated_is_setup": true,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "active": true,
+     "time": 2,
+     "mana": true,
+@@ -938,6 +984,7 @@
+     "ugliness": 0,
+     "prereqs": [ "ARVORE_EYES" ],
+     "changes_to": [ "ARVORE_FOREST_DETECT_AND_OVERMAP" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "leads_to": [ "ARVORE_FOREST_MAPPING" ],
+     "description": "In the whispers of the leaves and the movement of the grasses, the forest warns you of nearby creatures.  While the forest can distinguish between a bird and a zombie, some fine distinctions are still lost to it.",
+     "category": [ "ARVORE" ],
+@@ -951,6 +998,7 @@
+     "points": 4,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "ARVORE_FOREST_DETECT" ],
+     "leads_to": [ "ARVORE_FOREST_MAPPING" ],
+     "description": "In the whispers of the leaves and the movement of the grasses, the forest warns you of nearby creatures.  While the forest can distinguish between a bird and a zombie, some fine distinctions are still lost to it.  Also, you can see further when you're standing in a forest.",
+@@ -966,6 +1014,7 @@
+     "purifiable": false,
+     "visibility": 6,
+     "ugliness": -3,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Your hair now has flowers and small vines and leaves growing in it.  It's pleasant to look at but has no further game effect.",
+     "category": [ "ARVORE" ]
+   },
+@@ -979,6 +1028,7 @@
+     "types": [ "SCENT" ],
+     "prereqs": [ "ARVORE_VERDANT_HAIR" ],
+     "changes_to": [ "ARVORE_MIND_CONTROL_POLLEN" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "cancels": [ "SMELLY", "SMELLY2" ],
+     "description": "The flowers in your hair produce a pleasant smell, obvious without being overpowering.  You no longer smell anything like a human and other beings will react to you appropriately.",
+     "category": [ "ARVORE" ],
+@@ -994,6 +1044,7 @@
+     "ugliness": 0,
+     "description": "Every rose has its thorn and so do you.  With a moment's concentration, you can exude thorns through your skin that have a chance of damaging attackers while increasing the damage of your unarmed attacks.  However, you cannot wear rigid armor over your thorns.",
+     "category": [ "ARVORE", "ARVORE_ALCHEMY" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "types": [ "ARMOR" ],
+     "active": true,
+@@ -1031,6 +1082,7 @@
+     "types": [ "SCENT" ],
+     "prereqs": [ "ARVORE_FLORAL_SCENT" ],
+     "cancels": [ "SMELLY", "SMELLY2" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "The flowers in your hair produce an intoxicating smell.  You no longer smell anything like a human and other beings will react to you appropriately.  You can enhance this scent to an overpowering level, beguiling humans and making them more suggestible at the cost of greatly increasing the range at which others can smell you.",
+     "category": [ "ARVORE" ],
+     "purifiable": false,
+@@ -1076,7 +1128,7 @@
+     "purifiable": false,
+     "threshreq": [ "THRESH_ARVORE" ],
+     "types": [ "HEALING" ],
+-    "flags": [ "MEND_ALL" ],
++    "flags": [ "MEND_ALL", "EXCLUDE_FROM_ANY" ],
+     "enchantments": [ "ench_arvore_wilds_super_mending" ]
+   },
+   {
+@@ -1091,6 +1143,7 @@
+     "purifiable": false,
+     "threshreq": [ "THRESH_ARVORE" ],
+     "active": true,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "activated_is_setup": true,
+     "activation_msg": "Your legs fuse together and your arms stretch toward the sky as you put down roots and transform into a towering tree.",
+     "activated_eocs": [ "EOC_ARVORE_TREE_FORM_ON" ],
+@@ -1188,6 +1241,7 @@
+     "category": [ "ARVORE" ],
+     "purifiable": false,
+     "threshreq": [ "THRESH_ARVORE" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "types": [ "METABOLISM" ],
+     "prereqs": [ "ARVORE_SUN_NUTRIENTS_AND_MANA" ],
+     "changes_to": [ "ARVORE_SUN_POWER_MANA_STATS" ],
+@@ -1215,6 +1269,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "Like a tree, you are fueled by the sun.  When standing in the sunlight, you will absorb its energy as nutrients, heal slightly faster, your mana regenerates much quicker, you gain a bonus to your maximum mana, and you gain a +2 bonus to all stats.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "ARVORE" ],
+     "purifiable": false,
+     "threshreq": [ "THRESH_ARVORE" ],
+diff --git a/data/mods/Xedra_Evolved/mutations/paraclesians/homullus_mutations.json b/data/mods/Xedra_Evolved/mutations/paraclesians/homullus_mutations.json
+index 3f99b393f56b..0290b0956f05 100644
+--- a/data/mods/Xedra_Evolved/mutations/paraclesians/homullus_mutations.json
++++ b/data/mods/Xedra_Evolved/mutations/paraclesians/homullus_mutations.json
+@@ -8,6 +8,7 @@
+     "ugliness": 0,
+     "description": "Your skin has turned pearlescent white, similar to antique dolls.  This has no gameplay effects.",
+     "types": [ "skin_tone" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "HOMULLUS" ],
+     "purifiable": false,
+     "leads_to": [ "HOMULLUS_SKIN_2" ]
+@@ -23,6 +24,7 @@
+     "types": [ "SKIN", "BODY_ARMOR" ],
+     "category": [ "HOMULLUS" ],
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "HOMULLUS_SKIN_1" ],
+     "changes_to": [ "HOMULLUS_SKIN_3" ],
+     "enchantments": [ { "values": [ { "value": "REGEN_HP", "multiply": -0.1 }, { "value": "REGEN_WOUND", "multiply": -0.1 } ] } ],
+@@ -68,7 +70,7 @@
+       { "part": "torso", "ignored": 30 }
+     ],
+     "integrated_armor": [ "integrated_latex_skin" ],
+-    "flags": [ "BRUISE_IMMUNE" ]
++    "flags": [ "BRUISE_IMMUNE", "EXCLUDE_FROM_ANY" ]
+   },
+   {
+     "type": "mutation",
+@@ -78,6 +80,7 @@
+     "visibility": 2,
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Homullus's eyes begin change to look like doll's eyes, always staring at the world.  Glare no longer impacts them.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "types": [ "EYES" ],
+     "category": [ "HOMULLUS" ],
+     "purifiable": false,
+@@ -91,6 +94,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "description": " 'Men were deceivers ever,' as the quotation runs.  To be human is to be a liar.  You are much more successful at lying to people now.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "HOMULLUS" ],
+     "purifiable": false,
+     "social_modifiers": { "lie": 40 }
+@@ -104,6 +108,7 @@
+     "ugliness": 0,
+     "prereqs": [ "HOMULLUS_SKIN_1" ],
+     "description": "From the dreams of mortals, you can spin remnants of fantasy into material substance.  When you sleep near mortals, you have a chance to awaken with some dreamdross nearby.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "HOMULLUS" ],
+     "purifiable": false,
+     "//": "Ideally this would detect even non-allied NPCs nearby instead of just a location where NPCs are likely to be"
+@@ -117,6 +122,7 @@
+     "ugliness": 0,
+     "description": "With this ability, the Homullus can reach out to a feral's fractured mind and twist it, convincing them to function as an ally.",
+     "prereqs": [ "HOMULLUS_BETTER_AT_LYING" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "HOMULLUS" ],
+     "purifiable": false,
+     "spells_learned": [ [ "homullus_charm_feral_spell", 1 ] ]
+@@ -131,7 +137,7 @@
+     "description": "The Dollkin has resistance to attacks on its ability to act on it's choices.",
+     "category": [ "HOMULLUS" ],
+     "purifiable": false,
+-    "flags": [ "PSYSHIELD_PARTIAL" ]
++    "flags": [ "PSYSHIELD_PARTIAL", "EXCLUDE_FROM_ANY" ]
+   },
+   {
+     "type": "mutation",
+@@ -163,7 +169,7 @@
+     "name": { "str": "Sense the Night Hunters" },
+     "points": 1,
+     "description": "This and other abilities native to Dollkin suggest that if vampires did create cities to concentrate their prey, something evolved afterwards to complicate the hunting grounds.",
+-    "flags": [ "ENHANCED_VISION", "WATCH" ],
++    "flags": [ "ENHANCED_VISION", "WATCH", "EXCLUDE_FROM_ANY" ],
+     "player_display": true,
+     "purifiable": false,
+     "spells_learned": [ [ "homullus_sense_vampires", 1 ] ]
+@@ -175,6 +181,7 @@
+     "points": 4,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "The world crawls with the hungry dead and those who may as well be dead while they still live.  This allows the Homullus to call one of the latter to their side.",
+     "prereqs": [ "HOMULLUS_CHARM_FERALS" ],
+     "category": [ "HOMULLUS" ],
+@@ -188,6 +195,7 @@
+     "points": 4,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "A habit of lying is hard to break, even when, or especially when, talking to oneself.  This trait grants the Homullus a spell that allows them to smooth out any negative moods they experience.",
+     "category": [ "HOMULLUS" ],
+     "purifiable": false,
+@@ -200,6 +208,7 @@
+     "name": { "str": "A Face in the Crowd" },
+     "points": 3,
+     "visibility": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Homullus gains the ability to render themselves invisible to humans.",
+     "category": [ "HOMULLUS" ],
+@@ -215,6 +224,7 @@
+     "points": 3,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Upon gaining this ability the Homullus gains the ability to render one of their allies inconspicuous.",
+     "category": [ "HOMULLUS" ],
+     "purifiable": false,
+@@ -228,6 +238,7 @@
+     "points": 3,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Upon gaining this ability the Homullus gains the ability to recharge vehicles or power grids.",
+     "category": [ "HOMULLUS" ],
+     "purifiable": false,
+@@ -243,6 +254,7 @@
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Homullus gains the ability to focus their mind to increase their learning ability.",
+     "category": [ "HOMULLUS" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "prereqs": [ "INT_UP_2", "INT_ALPHA" ],
+     "spells_learned": [ [ "homullus_add_learning_focus_spell", 1 ] ]
+@@ -255,6 +267,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Homullus gains the ability to travel along a road to any bastion of civilization they have attuned to.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "HOMULLUS" ],
+     "purifiable": false,
+     "threshreq": [ "THRESH_HOMULLUS" ],
+@@ -270,6 +283,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Homullus gains the ability to find a goblin fruit when in the remnants of civilization.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "HOMULLUS" ],
+     "purifiable": false,
+     "spells_learned": [ [ "homullus_cultivate_goblin_fruit", 1 ] ]
+@@ -287,6 +301,7 @@
+     "types": [ "SCENT" ],
+     "activated_is_setup": true,
+     "active": true,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "activation_msg": "You stop producing scent",
+     "mana": true,
+     "cost": 1,
+@@ -304,6 +319,7 @@
+     "category": [ "HOMULLUS" ],
+     "purifiable": false,
+     "prereqs": [ "NO_TRACE_YET_I_WISH" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "activated_is_setup": true,
+     "active": true,
+     "activated_eocs": [ "EOC_HOMULLUS_BACKSTAGE_ON" ],
+@@ -337,6 +353,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "For almost all of recorded history, even tool-using history, humanity had not harnessed lightning, and most of the Fair Folk still have little understanding of electrical devices.  This ability gives you an almost-instinctive understanding of circuits, however, allowing you to develop the electronics skill normally and providing a bonus to its use.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "PER_UP", "PER_UP_2", "PER_ALPHA" ],
+     "prereqs2": [ "HOMULLUS_SKIN_2", "HOMULLUS_SKIN_3" ],
+     "category": [ "HOMULLUS" ],
+@@ -349,6 +366,7 @@
+     "name": { "str": "Man-Machine Mind" },
+     "points": 3,
+     "visibility": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "ugliness": 0,
+     "description": "You have developed an intuitive understanding of computers.  You can develop the computer skill normally and gain a bonus to its use.",
+     "prereqs": [ "INT_UP", "INT_UP_2", "INT_ALPHA" ],
+@@ -372,7 +390,7 @@
+     "purifiable": false,
+     "prereqs": [ "HOMULLUS_CAN_USE_ELECTRONICS" ],
+     "prereqs2": [ "HOMULLUS_CAN_USE_COMPUTERS" ],
+-    "flags": [ "MANUAL_CBM_INSTALLATION" ]
++    "flags": [ "MANUAL_CBM_INSTALLATION", "EXCLUDE_FROM_ANY" ]
+   },
+   {
+     "type": "mutation",
+@@ -380,6 +398,7 @@
+     "name": "Cybernetic Adaptation",
+     "points": 4,
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "Your leylines have begun adapting to electronic interference.  Halves the mana penalty caused by stored bionic power.",
+@@ -395,6 +414,7 @@
+     "points": 8,
+     "purifiable": false,
+     "visibility": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "ugliness": 0,
+     "description": "Your leylines have fully adapted to electronic interference.  You no longer suffer any mana penalty for stored bionic power.",
+     "enchantments": [ { "values": [ { "value": "BIONIC_MANA_PENALTY", "multiply": -1 } ] } ],
+@@ -408,6 +428,7 @@
+     "name": "Internalized Charge",
+     "points": 2,
+     "visibility": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "ugliness": 0,
+     "description": "You are capable of storing bionic power directly in your flesh.  You gain 50 kJ of bionic power storage per Homullus trait you have.",
+     "category": [ "HOMULLUS" ],
+@@ -422,6 +443,7 @@
+   {
+     "type": "mutation",
+     "id": "HOMULLUS_ARMOR_MULT_1",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "name": "Reinforced Armor",
+     "points": 4,
+     "visibility": 0,
+@@ -437,6 +459,7 @@
+     "id": "HOMULLUS_ARMOR_MULT_2",
+     "name": "Fortified Armor",
+     "points": 8,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "You embody the tales of ancient knights, increasing the strength of armor you wear by 40%.",
+@@ -452,6 +475,7 @@
+     "name": "Equipment Hardening",
+     "points": 4,
+     "visibility": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "ugliness": 0,
+     "description": "You conceptually harden your tools and armor, reducing the chance that they are damaged.",
+     "changes_to": "HOMULLUS_DURABILITY_MULT_2",
+@@ -470,6 +494,7 @@
+     "prereqs": [ "HOMULLUS_DURABILITY_MULT_1" ],
+     "threshreq": [ "THRESH_HOMULLUS" ],
+     "category": [ "HOMULLUS" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "enchantments": [ { "values": [ { "value": "EQUIPMENT_DAMAGE_CHANCE", "multiply": -0.66 } ] } ]
+   },
+@@ -484,6 +509,7 @@
+     "description": "Though much of humanity has died, their echoes remain in the places they once called home.  The Homullus can draw on those echoes to restore their bionic power.",
+     "changes_to": [ "HOMULLUS_GAIN_BIONIC_POWER_AND_MANA" ],
+     "prereqs": [ "HOMULLUS_CBM_MANA_1", "HOMULLUS_CBM_MANA_2" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs2": [ "HOMULLUS_PASSIVE_BIONIC_POWER" ],
+     "category": [ "HOMULLUS" ]
+   },
+@@ -497,6 +523,7 @@
+     "description": "Though much of humanity has died, their echoes remain in the places they once called home.  The Homullus can draw on those echoes to restore their bionic power and mana.",
+     "prereqs": [ "HOMULLUS_GAIN_BIONIC_POWER" ],
+     "category": [ "HOMULLUS" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "threshreq": [ "THRESH_HOMULLUS" ],
+     "enchantments": [
+@@ -515,6 +542,7 @@
+     "ugliness": 0,
+     "description": "You are at home in the artificial environments constructed by humanity.  You move slightly faster within.",
+     "category": [ "HOMULLUS" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "enchantments": [
+       {
+@@ -538,6 +566,7 @@
+     "description": "Early humans chased prey for miles before it dropped dead from exhaustion, and the Homullus is heir to that legacy.  You have 33% more stamina.",
+     "types": [ "CARDIO" ],
+     "changes_to": [ "HOMULLUS_THE_HUNTER2" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "HOMULLUS" ],
+     "purifiable": false,
+     "enchantments": [ { "values": [ { "value": "MAX_STAMINA", "multiply": 0.33 } ] } ]
+@@ -549,6 +578,7 @@
+     "points": 2,
+     "description": "By standing together, humanity was able to overcome all threats, and it was only when they turned on each other that the Cataclysm grew out of control.  The Homullus regains Stamina 5% faster per ally within 30 meters (10% faster per ally if they have the Homullus trait).",
+     "prereqs": [ "HOMULLUS_THE_HUNTER", "HOMULLUS_THE_HUNTER2" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "HOMULLUS" ],
+     "purifiable": false,
+     "enchantments": [
+@@ -576,12 +606,13 @@
+     "prereqs": [ "HOMULLUS_THE_HUNTER", "HOMULLUS_THE_HUNTER2" ],
+     "category": [ "HOMULLUS" ],
+     "purifiable": false,
+-    "flags": [ "STRICT_HUMANITARIAN" ]
++    "flags": [ "STRICT_HUMANITARIAN", "EXCLUDE_FROM_ANY" ]
+   },
+   {
+     "type": "mutation",
+     "id": "HOMULLUS_TEMPERATURE_TOLERANCE",
+     "name": { "str": "At Home in any Clime" },
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "points": 6,
+     "description": "Before the Cataclysm there were cities all across the world.  From above the Arctic Circle to directly on the equator, humanity built their dwellings.  You are more comfortable with temperature extremes.",
+     "types": [ "ACCLIMATIZATION" ],
+@@ -600,6 +631,7 @@
+     "name": { "str": "The Tool-Maker" },
+     "points": 3,
+     "visibility": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "ugliness": 0,
+     "description": "Though they had no claws or fangs or armored skin, humanity mastered the world through their tools.  When near civilization, your crafting speed is increased.",
+     "prereqs": [ "HOMULLUS_CAN_USE_COMPUTERS", "HOMULLUS_CAN_USE_ELECTRONICS" ],
+@@ -618,6 +650,7 @@
+     "id": "HOMULLUS_CRAFTING_BONUS_2",
+     "name": { "str": "The Innovator" },
+     "points": 3,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "Though they had no claws or fangs or armored skin, humanity mastered the world through their tools.  When near civilization, your crafting speed and ability are increased.",
+@@ -648,6 +681,7 @@
+     "description": "Though they had no claws or fangs or armored skin, humanity mastered the world through their tools.  When near civilization, your crafting speed and ability are greatly increased.",
+     "prereqs": [ "HOMULLUS_CRAFTING_BONUS_2" ],
+     "category": [ "HOMULLUS" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "threshreq": [ "THRESH_HOMULLUS" ],
+     "//": "This should also reduce Construction times once there's some way to do so.",
+@@ -672,6 +706,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "With their tools, humanity built weapons, grew food, made homes, and tamed the wilderness.  The Homullus has internalized that essence into themselves, allowing them to use their bare hands to accomplish many tasks that would otherwise require tools.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "leads_to": "HOMULLUS_GAIN_INTEGRATED_HACKER",
+     "prereqs": [ "HOMULLUS_CRAFTING_BONUS_1", "HOMULLUS_CRAFTING_BONUS_2", "HOMULLUS_CRAFTING_BONUS_3" ],
+     "category": [ "HOMULLUS" ],
+@@ -686,6 +721,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "While some other animals use simple tools, complex machinery is humanity's legacy alone.  The Homullus can log into a computer or hack electronics with but a touch.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "HOMULLUS" ],
+     "purifiable": false,
+     "prereqs": [ "HOMULLUS_GAIN_INTEGRATED_TOOLS" ],
+@@ -700,6 +736,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "As a spirit of humanity, you lack the natural biology required for mutagens to function.  However, your powers have grown far enough to allow you to use even the most abstract of human tools, allowing you to consume mutagens to change your body.  Unlike humans, however, there are thresholds you will never be able to reach, and should you choose this route, further development of your native spirit powers will be closed off to you.",
+     "threshreq": [ "THRESH_HOMULLUS" ],
+     "prereqs": [ "HOMULLUS_MINIMIZED_MUTATIONS" ],
+@@ -774,6 +811,7 @@
+     "prereqs": [ "HOMULLUS_THE_HUNTER" ],
+     "category": [ "HOMULLUS" ],
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "threshreq": [ "THRESH_HOMULLUS" ],
+     "enchantments": [ { "values": [ { "value": "MAX_STAMINA", "multiply": 0.33 } ] } ]
+   },
+@@ -787,6 +825,7 @@
+     "description": "One person may die, but their compatriots will carry their torch.  You too will have your legacy maintained if you die, but in a way far less metaphorical.  When you die, you will reincarnate within any nearby human, immediately shifting their form to match your own.  You will not be able to do this more than once per month.",
+     "category": [ "HOMULLUS" ],
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "threshreq": [ "THRESH_HOMULLUS" ],
+     "//": "An ability that allows the Homullus to be reborn instantly upon death in a nearby feral monster or npc.  If one is not nearby the power will fail."
+   },
+@@ -801,6 +840,7 @@
+     "category": [ "HOMULLUS" ],
+     "purifiable": false,
+     "threshreq": [ "THRESH_HOMULLUS" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "active": true,
+     "activated_is_setup": true,
+     "activated_eocs": [ "EOC_HOMULLUS_DOLL_FORM_ON" ],
+@@ -1008,6 +1048,7 @@
+     "ugliness": 0,
+     "description": "Once per season, you may engage in a strenuous ritual to reconstruct the mind of someone whose mind was destroyed in the Cataclysm.",
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "HOMULLUS" ],
+     "threshreq": [ "THRESH_HOMULLUS" ],
+     "spells_learned": [ [ "homullus_spell_rebuild_mind", 1 ] ]
+diff --git a/data/mods/Xedra_Evolved/mutations/paraclesians/ierde_mutations.json b/data/mods/Xedra_Evolved/mutations/paraclesians/ierde_mutations.json
+index bc0f50052395..749a5fb518db 100644
+--- a/data/mods/Xedra_Evolved/mutations/paraclesians/ierde_mutations.json
++++ b/data/mods/Xedra_Evolved/mutations/paraclesians/ierde_mutations.json
+@@ -9,6 +9,7 @@
+     "description": "Your skin has turned the color of manganese stained soil.  Your skin is now a purplish black.  This has no gameplay effects.",
+     "types": [ "skin_tone" ],
+     "leads_to": [ "IERDE_SKIN_2" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "IERDE", "FAIR_FOLK_COMMONER_TROW" ],
+     "purifiable": false
+   },
+@@ -39,7 +40,7 @@
+     ],
+     "integrated_armor": [ "integrated_pebbled" ],
+     "enchantments": [ { "values": [ { "value": "WEIGHT", "multiply": 0.15 } ] } ],
+-    "flags": [ "TOUGH_FEET", "BARKY", "BRUISE_IMMUNE" ]
++    "flags": [ "TOUGH_FEET", "BARKY", "BRUISE_IMMUNE", "EXCLUDE_FROM_ANY" ]
+   },
+   {
+     "type": "mutation",
+@@ -69,7 +70,7 @@
+     ],
+     "integrated_armor": [ "integrated_granite_skin" ],
+     "enchantments": [ { "values": [ { "value": "WEIGHT", "multiply": 0.35 } ] } ],
+-    "flags": [ "TOUGH_FEET", "BARKY", "BRUISE_IMMUNE" ]
++    "flags": [ "TOUGH_FEET", "BARKY", "BRUISE_IMMUNE", "EXCLUDE_FROM_ANY" ]
+   },
+   {
+     "type": "mutation",
+@@ -81,6 +82,7 @@
+     "description": "Upon gaining this ability the Ierde's eyes begin reflecting their mood: a pale white streaked with rose when happy; pale green or grey when calm, and pure obsidian black when angry.  Glare no longer impacts them and they are not bothered by light levels when sleeping.  In addition, they have much better night vision.",
+     "category": [ "IERDE" ],
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "enchantments": [ { "modified_bodyparts": [ { "lose": "eyes" }, { "gain": "fae_eyes_ierde" } ] } ]
+   },
+   {
+@@ -94,7 +96,7 @@
+     "category": [ "IERDE" ],
+     "purifiable": false,
+     "enchantments": [ { "values": [ { "value": "HEARING_MULT", "multiply": 0.3 } ] } ],
+-    "flags": [ "IMMUNE_HEARING_DAMAGE" ]
++    "flags": [ "IMMUNE_HEARING_DAMAGE", "EXCLUDE_FROM_ANY" ]
+   },
+   {
+     "type": "mutation",
+@@ -104,6 +106,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "The Ierde's stony skin makes their fists hit like hammers.  Though their attacks are slower, the Ierde does more bashing damage with punches and can use their hands to replace some simple tools.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "types": [ "CLAWS" ],
+     "prereqs": [ "IERDE_SKIN_2", "IERDE_SKIN_3" ],
+     "category": [ "IERDE" ],
+@@ -118,6 +121,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "Just as their body is now one with the stone, the Ierde can infuse the strength of the earth into their equipment, rendering it more resilient.  While on natural earth or stone or underground, the Ierde's equipment is twice as difficult to damage.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "IERDE_STONE_FISTS" ],
+     "category": [ "IERDE" ],
+     "purifiable": false,
+@@ -139,6 +143,7 @@
+     "prereqs": [ "IERDE_EYES" ],
+     "category": [ "IERDE" ],
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "activated_is_setup": false,
+     "active": true,
+     "activated_eocs": [ "EOC_IERDE_NO_SLEEP_MEDITATE_activate" ]
+@@ -147,6 +152,7 @@
+     "type": "mutation",
+     "id": "IERDE_DETECT_NEARBY_MONSTERS_EARTH",
+     "name": { "str": "The Soil Knows Those Who Tread Upon It" },
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "points": 3,
+     "visibility": 0,
+     "ugliness": 0,
+@@ -166,6 +172,7 @@
+     "name": { "str": "Sense the Smallest Tremor" },
+     "points": 3,
+     "description": "The Ierde's ability to sense small movements is heightened to such a degree that with small movements of their fingers, they can sense the exact shape and position of objects nearby.  They can craft in darkness, as long as \"The Soil Knows Those Who Tread Upon It\" is active.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "IERDE_DETECT_NEARBY_MONSTERS_EARTH" ],
+     "category": [ "IERDE" ],
+     "purifiable": false,
+@@ -182,6 +189,7 @@
+     "name": { "str": "Avalanche Blow" },
+     "points": 3,
+     "description": "With a brief moment to stabilize themselves, the Ierde strikes a wall, door, or other terrain feature with the force of a falling boulder, doing many times their normal damage.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "IERDE" ],
+     "purifiable": false,
+     "activated_is_setup": false,
+@@ -195,6 +203,7 @@
+     "points": 3,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Upon gaining this ability the Ierde gains the ability to stomp on the ground and cause a minor local earthquake.",
+     "category": [ "IERDE" ],
+     "purifiable": false,
+@@ -209,6 +218,7 @@
+     "points": 3,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Upon gaining this ability the Ierde gains the ability to strike an enemy with a blow that does extra damage and knocks them backwards.",
+     "category": [ "IERDE" ],
+     "purifiable": false,
+@@ -223,6 +233,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Ierde gains the ability to learn the terrain layout in a large area around themselves.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "IERDE" ],
+     "purifiable": false,
+     "prereqs": [ "IERDE_PER_BONUS" ],
+@@ -234,6 +245,7 @@
+     "name": { "str": "Earthen Grasp" },
+     "points": 3,
+     "visibility": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Ierde gains the ability to create large pits on diggable ground, dumping their enemies into them.",
+     "category": [ "IERDE" ],
+@@ -246,6 +258,7 @@
+     "id": "IERDE_SLOW_ENEMIES",
+     "name": { "str": "Rigidity of Stone" },
+     "points": 4,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Ierde may infuse the rigidity of stone into their enemies, slowing their movements.",
+@@ -260,6 +273,7 @@
+     "name": { "str": "Reshape the Living Earth" },
+     "points": 4,
+     "visibility": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Ierde may reshape the earth, raising or lowering earth or stone or turning the one into the other.",
+     "category": [ "IERDE" ],
+@@ -271,6 +285,7 @@
+     "id": "IERDE_SUMMON_EARTH_ELEMENTAL",
+     "name": { "str": "Calling the Children of the Stones" },
+     "points": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "Allows the Ierde to summon a minor earth elemental to support them in the world for a short time.",
+@@ -285,6 +300,7 @@
+     "name": { "str": "Invulnerable Iron Skin" },
+     "points": 4,
+     "visibility": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "ugliness": 0,
+     "description": "Stone endures but armor is made of metal.  While standing on natural earth or stone, the Ierde can infuse their skin with metal, slowing their movement and encumbering them but rendering them much harder to damage.",
+     "prereqs": [ "IERDE_SKIN_2", "IERDE_SKIN_3" ],
+@@ -298,6 +314,7 @@
+     "name": { "str": "Impenetrable Earthen Shield" },
+     "points": 6,
+     "visibility": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "ugliness": 0,
+     "description": "While standing on natural earth or stone, the Ierde can summon up an earthen shield to protect themselves.  They will be invulnerable until the shield breaks.",
+     "prereqs": [ "IERDE_IRON_ARMOR" ],
+@@ -313,6 +330,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "When gaining this ability, the Ierde gains the ability to infuse the resilience of the earth into one of their allies.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "IERDE_IRON_ARMOR" ],
+     "prereqs2": [ "IERDE_STRONG_EQUIPMENT" ],
+     "category": [ "IERDE" ],
+@@ -334,7 +352,7 @@
+     "category": [ "IERDE" ],
+     "purifiable": false,
+     "vitamin_rates": [ [ "iron", -1200 ] ],
+-    "flags": [ "NO_SCENT" ]
++    "flags": [ "NO_SCENT", "EXCLUDE_FROM_ANY" ]
+   },
+   {
+     "type": "mutation",
+@@ -342,6 +360,7 @@
+     "name": { "str": "Tireless Strength of the Earth" },
+     "points": 2,
+     "description": "The Ierde can draw on the boundless strength of the earth, increasing their stamina.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "changes_to": [ "IERDE_CARDIO2" ],
+     "category": [ "IERDE" ],
+     "purifiable": false,
+@@ -355,6 +374,7 @@
+     "points": 5,
+     "description": "The Ierde can draw even deeper on the boundless strength of the earth, greatly increasing their stamina.",
+     "changes_to": [ "IERDE_CARDIO3" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "IERDE" ],
+     "purifiable": false,
+     "prereqs": [ "IERDE_SKIN_2", "IERDE_SKIN_3" ],
+@@ -366,6 +386,7 @@
+     "name": { "str": "Inexhaustible Strength of the Earth" },
+     "points": 8,
+     "description": "The Ierde can draw from boundless strength of the very depths of the earth, enormously increasing their stamina.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "IERDE" ],
+     "purifiable": false,
+     "threshreq": [ "THRESH_IERDE" ],
+@@ -381,6 +402,7 @@
+     "category": [ "IERDE" ],
+     "purifiable": false,
+     "changes_to": [ "IERDE_HEAL_FASTER_UNDERGROUND" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "IERDE_CARDIO2", "IERDE_CARDIO3" ],
+     "enchantments": [
+       {
+@@ -413,6 +435,7 @@
+     "description": "When underground or on natural earth, the Ierde recovers Stamina 50% faster and heals 33% faster.",
+     "category": [ "IERDE" ],
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "IERDE_CARDIO2", "IERDE_CARDIO3" ],
+     "prereqs2": [ "IERDE_REGAIN_STAMINA_UNDERGROUND" ],
+     "enchantments": [
+@@ -449,6 +472,7 @@
+     "points": 5,
+     "description": "Like the stone, the Ierde suffers little from blows.  All pain is halved.",
+     "category": [ "IERDE" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "prereqs": [ "IERDE_REGAIN_STAMINA_UNDERGROUND", "IERDE_HEAL_FASTER_UNDERGROUND" ],
+     "enchantments": [ { "values": [ { "value": "PAIN", "multiply": -0.5 } ] } ]
+@@ -464,6 +488,7 @@
+     "prereqs": [ "IERDE_REGAIN_STAMINA_UNDERGROUND", "IERDE_HEAL_FASTER_UNDERGROUND" ],
+     "category": [ "IERDE" ],
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "activated_is_setup": false,
+     "active": true,
+     "activated_eocs": [ "EOC_IERDE_SINK_INTO_EARTH_activate" ],
+@@ -488,6 +513,7 @@
+     "description": "You are resting in the depths of the earth.  You should never actually see this.",
+     "player_display": false,
+     "points": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "enchantments": [
+       {
+         "values": [
+@@ -511,6 +537,7 @@
+     "description": "The Ierde's blood has turned black and grown thick and tar-like.  They will bleed much more slowly.",
+     "category": [ "IERDE" ],
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "changes_to": [ "IERDE_STOP_BLEEDING" ],
+     "prereqs": [ "IERDE_HEAL_FASTER_UNDERGROUND" ],
+     "enchantments": [ { "values": [ { "value": "BLEEDING_RATE", "multiply": -0.666 } ] } ],
+@@ -527,7 +554,7 @@
+     "threshreq": [ "THRESH_IERDE" ],
+     "prereqs": [ "IERDE_SKIN_3" ],
+     "prereqs2": [ "IERDE_SLOW_BLEEDING" ],
+-    "flags": [ "BLEED_IMMUNE" ]
++    "flags": [ "BLEED_IMMUNE", "EXCLUDE_FROM_ANY" ]
+   },
+   {
+     "type": "mutation",
+@@ -540,7 +567,7 @@
+     "prereqs": [ "IERDE_SKIN_1", "IERDE_SKIN_2", "IERDE_SKIN_3" ],
+     "prereqs2": [ "IERDE_STR_BONUS_1", "IERDE_STR_BONUS_2", "IERDE_STR_BONUS_3", "IERDE_STR_BONUS_4" ],
+     "enchantments": [ { "condition": "ALWAYS", "values": [ { "value": "KNOCKBACK_RESIST", "add": 100 } ] } ],
+-    "flags": [ "BLOCK_HUGE_ATTACKS" ]
++    "flags": [ "BLOCK_HUGE_ATTACKS", "EXCLUDE_FROM_ANY" ]
+   },
+   {
+     "type": "mutation",
+@@ -551,6 +578,7 @@
+     "category": [ "IERDE" ],
+     "purifiable": false,
+     "threshreq": [ "THRESH_IERDE" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "IERDE_NO_KNOCKBACK" ],
+     "prereqs2": [ "IERDE_STR_BONUS_3", "IERDE_STR_BONUS_4" ],
+     "active": true,
+@@ -570,6 +598,7 @@
+     "description": "The Ierde has some of the toughness of the earth.  +15% hit points.",
+     "changes_to": [ "IERDE_TOUGH2" ],
+     "category": [ "IERDE" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "prereqs": [ "IERDE_SKIN_1", "IERDE_SKIN_2", "IERDE_SKIN_3" ],
+     "enchantments": [ { "values": [ { "value": "MAX_HP", "multiply": 0.15 }, { "value": "WEIGHT", "multiply": 0.05 } ] } ]
+@@ -581,6 +610,7 @@
+     "points": 5,
+     "description": "The Ierde has some of the toughness of the stone.  +30% hit points.",
+     "changes_to": [ "IERDE_TOUGH3" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "IERDE" ],
+     "purifiable": false,
+     "prereqs": [ "IERDE_SKIN_2", "IERDE_SKIN_3" ],
+@@ -593,6 +623,7 @@
+     "name": { "str": "Durability of the Mountain" },
+     "points": 9,
+     "description": "The Ierde has the toughness of the enduring mountains.  +45% hit points.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "IERDE" ],
+     "purifiable": false,
+     "threshreq": [ "THRESH_IERDE" ],
+@@ -607,6 +638,7 @@
+     "points": 3,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Upon gaining this ability the Ierde gains the ability to grow a goblin fruit from a earth or stone.",
+     "category": [ "IERDE" ],
+     "purifiable": false,
+@@ -619,6 +651,7 @@
+     "points": 1,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "changes_to": [ "IERDE_STR_BONUS_2" ],
+     "description": "Like the bountiful soil, the Ierde is filled with power.  +3 Strength.",
+     "category": [ "IERDE" ],
+@@ -636,6 +669,7 @@
+     "prereqs2": [ "IERDE_SKIN_1", "IERDE_SKIN_2", "IERDE_SKIN_3" ],
+     "changes_to": [ "IERDE_STR_BONUS_3" ],
+     "description": "Like the stone, the Ierde can withstand any punishment.  +5 Strength.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "IERDE" ],
+     "purifiable": false,
+     "enchantments": [ { "values": [ { "value": "STRENGTH", "add": 5 } ] } ]
+@@ -652,6 +686,7 @@
+     "changes_to": [ "IERDE_STR_BONUS_4" ],
+     "description": "Like the mountain, the Ierde is unmoved by calamity.  +7 Strength.",
+     "category": [ "IERDE" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "threshreq": [ "THRESH_IERDE" ],
+     "enchantments": [ { "values": [ { "value": "STRENGTH", "add": 7 } ] } ]
+@@ -661,6 +696,7 @@
+     "id": "IERDE_STR_BONUS_4",
+     "name": { "str": "Vigor of the Bedrock" },
+     "points": 5,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "visibility": 0,
+     "ugliness": 0,
+     "prereqs": [ "IERDE_STR_BONUS_3" ],
+@@ -681,6 +717,7 @@
+     "prereqs": [ "IERDE_EYES" ],
+     "description": "Like an observer on a mountaintop, the Ierde sees more than most.  +3 Perception.",
+     "category": [ "IERDE" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "enchantments": [ { "values": [ { "value": "PERCEPTION", "add": 3 } ] } ]
+   },
+@@ -691,6 +728,7 @@
+     "points": 12,
+     "description": "While on living earth or stone or underground, the Ierde is as impassive as the mountains and feels no pain at all.",
+     "category": [ "IERDE" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "threshreq": [ "THRESH_IERDE" ],
+     "prereqs": [ "IERDE_FEEL_HALF_PAIN" ],
+@@ -713,7 +751,7 @@
+     "category": [ "IERDE" ],
+     "purifiable": false,
+     "threshreq": [ "THRESH_IERDE" ],
+-    "flags": [ "PARAIMMUNE", "NO_DISEASE" ]
++    "flags": [ "PARAIMMUNE", "NO_DISEASE", "EXCLUDE_FROM_ANY" ]
+   },
+   {
+     "type": "mutation",
+@@ -726,6 +764,7 @@
+     "prereqs2": [ "IERDE_CARDIO3" ],
+     "description": "The Ierde's mind has the resilience of iron, and they cannot be affected by delusions, hallucinations, or other mental problems.",
+     "category": [ "IERDE" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "threshreq": [ "THRESH_IERDE" ],
+     "enchantments": [ "ench_ierde_no_mind_problems" ]
+@@ -740,6 +779,7 @@
+     "description": "The Ierde meditates on the nature of stone and removes themselves from the highs and lows of mortal emotions.",
+     "category": [ "IERDE" ],
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "active": true,
+     "activated_is_setup": true,
+     "mana": true,
+@@ -759,6 +799,7 @@
+     "category": [ "IERDE" ],
+     "purifiable": false,
+     "threshreq": [ "THRESH_IERDE" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "IERDE_SINK_INTO_EARTH" ],
+     "prereqs2": [ "IERDE_STOP_BLEEDING" ],
+     "spells_learned": [ [ "ierde_tunnel_translocation_spell", 1 ], [ "ierde_tunnel_translocation_attune", 1 ] ]
+@@ -775,6 +816,7 @@
+     "purifiable": false,
+     "threshreq": [ "THRESH_IERDE" ],
+     "active": true,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "activated_is_setup": true,
+     "cost": 1,
+     "time": 2,
+@@ -814,6 +856,7 @@
+     "ugliness": 0,
+     "description": "The Ierde is so infused with the power of stone they are approaching invincibility.  There is a small chance that attacks against them simply rebound off their rocky skin, and their limbs are so resilient that they will never break.",
+     "prereqs": [ "IERDE_STONE_FORM" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs2": [ "IERDE_STOP_BLEEDING" ],
+     "category": [ "IERDE" ],
+     "purifiable": false,
+diff --git a/data/mods/Xedra_Evolved/mutations/paraclesians/paraclesian_mutations.json b/data/mods/Xedra_Evolved/mutations/paraclesians/paraclesian_mutations.json
+index 974aeb785a56..5be6632693a4 100644
+--- a/data/mods/Xedra_Evolved/mutations/paraclesians/paraclesian_mutations.json
++++ b/data/mods/Xedra_Evolved/mutations/paraclesians/paraclesian_mutations.json
+@@ -379,6 +379,7 @@
+     "name": { "str": "Fae Prowess" },
+     "points": 1,
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "visibility": 0,
+     "ugliness": 0,
+     "changes_to": [ "PARACLESIAN_STR_DEX_2" ],
+@@ -417,6 +418,7 @@
+     "name": { "str": "Fae Puissance" },
+     "points": 1,
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "visibility": 0,
+     "ugliness": 0,
+     "prereqs": [ "PARACLESIAN_STR_DEX_1" ],
+@@ -470,6 +472,7 @@
+     "purifiable": false,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "changes_to": [ "PARACLESIAN_INT_PER_2" ],
+     "prereqs": [
+       "ARVORE_SKIN_1",
+@@ -506,6 +509,7 @@
+     "name": { "str": "Fae Acumen" },
+     "points": 1,
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "visibility": 0,
+     "ugliness": 0,
+     "prereqs": [ "PARACLESIAN_INT_PER_1" ],
+@@ -558,6 +562,7 @@
+     "points": 1,
+     "purifiable": false,
+     "visibility": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "ugliness": 0,
+     "changes_to": [ "PARACLESIAN_FAE_SIGHT_2" ],
+     "prereqs": [
+@@ -603,6 +608,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "prereqs": [ "PARACLESIAN_FAE_SIGHT_1" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "You can sense other nearby creatures from the Bright Lands.  Activate to enable your fae senses.",
+     "category": [
+       "ARVORE",
+@@ -642,6 +648,7 @@
+     "points": 3,
+     "purifiable": false,
+     "visibility": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Sylph gains the ability to create a cloud of damaging steam.",
+     "category": [ "SYLPH" ],
+@@ -655,6 +662,7 @@
+     "purifiable": false,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Upon gaining this ability the Undine gains the ability to create a cloud of damaging steam.",
+     "category": [ "UNDINE" ],
+     "spells_learned": [ [ "cloud_of_steam_undine", 1 ] ]
+@@ -666,6 +674,7 @@
+     "points": 3,
+     "purifiable": false,
+     "visibility": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Sylph gains the ability to create light.",
+     "category": [ "SYLPH" ],
+@@ -677,6 +686,7 @@
+     "name": { "str": "Create Light" },
+     "points": 3,
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Salamander gains the ability to create light.",
+@@ -693,7 +703,7 @@
+     "changes_to": [ "ELEMENTAL_MANA2" ],
+     "types": [ "MANA_ADD" ],
+     "category": [ "UNDINE", "SALAMANDER", "ARVORE", "IERDE", "HOMULLUS", "SYLPH" ],
+-    "flags": [ "NON_THRESH" ],
++    "flags": [ "NON_THRESH", "EXCLUDE_FROM_ANY" ],
+     "enchantments": [ { "values": [ { "value": "MAX_MANA", "add": 500 } ] } ]
+   },
+   {
+@@ -707,7 +717,7 @@
+     "types": [ "MANA_ADD" ],
+     "category": [ "UNDINE", "SALAMANDER", "ARVORE", "IERDE", "HOMULLUS", "SYLPH" ],
+     "prereqs": [ "ELEMENTAL_MANA1" ],
+-    "flags": [ "NON_THRESH" ],
++    "flags": [ "NON_THRESH", "EXCLUDE_FROM_ANY" ],
+     "enchantments": [ { "values": [ { "value": "MAX_MANA", "add": 1000 } ] } ]
+   },
+   {
+@@ -720,7 +730,7 @@
+     "types": [ "MANA_ADD" ],
+     "category": [ "UNDINE", "SALAMANDER", "ARVORE", "IERDE", "HOMULLUS", "SYLPH" ],
+     "prereqs": [ "ELEMENTAL_MANA2" ],
+-    "flags": [ "NON_THRESH" ],
++    "flags": [ "NON_THRESH", "EXCLUDE_FROM_ANY" ],
+     "enchantments": [ { "values": [ { "value": "MAX_MANA", "add": 2000 } ] } ]
+   },
+   {
+@@ -731,6 +741,7 @@
+     "purifiable": false,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Upon gaining this ability, you gain the ability to enhance your dodge capabilities.",
+     "category": [ "ARVORE", "ARVORE_ALCHEMY" ],
+     "leads_to": [ "ARVORE_DEX_BONUS" ],
+@@ -742,6 +753,7 @@
+     "name": { "str": "The Wind Blows, the Willow Bends" },
+     "points": 4,
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "Upon gaining this ability, you gain the ability to enhance your dodge capabilities.",
+@@ -754,6 +766,7 @@
+     "name": { "str": "Gossamer Artisan" },
+     "points": 4,
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "Like your fae ancestors, you can turn gossamer into clothing and armor.  Activate this trait to learn a gossamer recipe (once per week).",
+@@ -779,6 +792,7 @@
+     "purifiable": false,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Your manipulation of gossamer has advanced to the point where you can make it yourself out of mundane cotton and moonlight.",
+     "prereqs": [ "PARACLESIAN_LEARN_GOSSAMER_RECIPES" ],
+     "category": [
+@@ -853,6 +867,7 @@
+     "ugliness": 0,
+     "description": "The Dollkin casts this spell to force a conversation with anyone, once.  If they've heard the Dollkin out and decided they wish not to speak again it will not work.",
+     "category": [ "HOMULLUS" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "active": true,
+     "starts_active": true,
+     "spells_learned": [ [ "homullus_spell_wish_to_converse", 1 ] ]
+diff --git a/data/mods/Xedra_Evolved/mutations/paraclesians/salamander_mutations.json b/data/mods/Xedra_Evolved/mutations/paraclesians/salamander_mutations.json
+index c689935e39ba..e9b429be0ef5 100644
+--- a/data/mods/Xedra_Evolved/mutations/paraclesians/salamander_mutations.json
++++ b/data/mods/Xedra_Evolved/mutations/paraclesians/salamander_mutations.json
+@@ -6,6 +6,7 @@
+     "points": 0,
+     "visibility": 2,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Your skin has turned the color of an autumnal bonfire.  Your skin is now an orange red with dark freckles.  This has no gameplay effects.",
+     "types": [ "skin_tone" ],
+     "leads_to": [ "SALAMANDER_SKIN_2" ],
+@@ -30,7 +31,7 @@
+       { "values": [ { "value": "WEAKNESS_TO_WATER", "multiply": 0.016 }, { "value": "SWEAT_MULTIPLIER", "multiply": -1 } ] }
+     ],
+     "integrated_armor": [ "integrated_coal_skin" ],
+-    "flags": [ "TOUGH_FEET" ]
++    "flags": [ "TOUGH_FEET", "EXCLUDE_FROM_ANY" ]
+   },
+   {
+     "type": "mutation",
+@@ -42,7 +43,7 @@
+     "mixed_effect": true,
+     "description": "Your skin exudes magickal flames constantly, you can operate in almost any heat now without danger but rain may be a lethal threat.",
+     "types": [ "SKIN" ],
+-    "flags": [ "HEAT_IMMUNE", "TOUGH_FEET" ],
++    "flags": [ "HEAT_IMMUNE", "TOUGH_FEET", "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "SALAMANDER_SKIN_2" ],
+     "threshreq": [ "THRESH_SALAMANDER" ],
+     "category": [ "SALAMANDER" ],
+@@ -59,6 +60,7 @@
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Salamander gains the ability to set something nearby on fire.",
+     "category": [ "SALAMANDER" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "spells_learned": [ [ "salamander_make_fire", 1 ] ]
+   },
+@@ -70,6 +72,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Salamander gains the ability to rush forward and cause an explosion at the place they land.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "SALAMANDER_MAKE_FIRE" ],
+     "category": [ "SALAMANDER" ],
+     "purifiable": false,
+@@ -81,6 +84,7 @@
+     "name": { "str": "Sigil of Detonation" },
+     "points": 4,
+     "visibility": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Salamander gains the ability to lay a fiery trap which will burst into searing flames when stepped on.",
+     "prereqs": [ "SALAMANDER_DASH_BOOM" ],
+@@ -96,6 +100,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Salamander gains the ability to vanish in a burst of smoke and reappear somewhere nearby.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "SALAMANDER_DASH_BOOM" ],
+     "category": [ "SALAMANDER" ],
+     "purifiable": false,
+@@ -109,6 +114,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Salamander gains the ability to punch a target with a fiery fist, causing damage and hurling them back.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "SALAMANDER_MAKE_FIRE" ],
+     "category": [ "SALAMANDER" ],
+     "purifiable": false,
+@@ -121,6 +127,7 @@
+     "points": 3,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Upon gaining this ability the Salamander gains the ability to summon a fire spirit.",
+     "category": [ "SALAMANDER" ],
+     "purifiable": false,
+@@ -133,6 +140,7 @@
+     "points": 3,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Upon gaining this ability the Salamander gains the ability to breathe out a cloud of thick smoke.",
+     "prereqs": [ "SALAMANDER_NO_SMOKE_DAMAGE" ],
+     "category": [ "SALAMANDER" ],
+@@ -145,6 +153,7 @@
+     "name": { "str": "Breath of the Firedragon" },
+     "points": 3,
+     "visibility": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Salamander gains the ability to breathe a cone of flames.",
+     "prereqs": [ "SALAMANDER_ASH_BREATH" ],
+@@ -160,6 +169,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Salamander gains the ability to summon a bird made of roaring flames to their aid.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "SALAMANDER_FLAME_BREATH" ],
+     "prereqs2": [ "SALAMANDER_SUMMON_FIRE_SPIRIT" ],
+     "category": [ "SALAMANDER" ],
+@@ -176,6 +186,7 @@
+     "description": "Upon gaining this ability the Salamander gains the ability to increase their own or an ally's speed.",
+     "prereqs": [ "SALAMANDER_ECTOTHERM" ],
+     "prereqs2": [ "SALAMANDER_HEAT_HEAL" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "SALAMANDER" ],
+     "purifiable": false,
+     "spells_learned": [ [ "salamander_increase_speed_spell", 1 ] ]
+@@ -188,6 +199,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Salamander gains the ability to summon a flaming whip to aid them in battle.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "SALAMANDER_SUMMON_FIRE_SPIRIT" ],
+     "category": [ "SALAMANDER" ],
+     "purifiable": false,
+@@ -201,6 +213,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Salamander gains the ability to emit large quantities of heat.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "SALAMANDER_COOKING_HEAT" ],
+     "prereqs2": [ "SALAMANDER_SLEEP_LESS2", "SALAMANDER_SLEEP_LESS3" ],
+     "category": [ "SALAMANDER" ],
+@@ -214,6 +227,7 @@
+     "points": 6,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Upon gaining this ability the Salamander gains the ability to cure deleterious conditions at the cost of damage.",
+     "prereqs": [ "SALAMANDER_HEAT_HEAL" ],
+     "category": [ "SALAMANDER" ],
+@@ -228,6 +242,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Salamander gains the ability to pluck a goblin fruit from the flames.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "SALAMANDER_WATER_TO_BOOZE" ],
+     "category": [ "SALAMANDER" ],
+     "purifiable": false,
+@@ -241,6 +256,7 @@
+     "purifiable": false,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Upon gaining this ability the Salamander learns how to convert water into very strong alcohol.",
+     "prereqs": [ "SALAMANDER_EYES" ],
+     "category": [ "SALAMANDER" ]
+@@ -253,6 +269,7 @@
+     "purifiable": false,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Upon gaining this ability the Salamander learn how to convert water directly into fuel.  This is an intensely draining activity.",
+     "prereqs": [ "SALAMANDER_WATER_TO_BOOZE" ],
+     "category": [ "SALAMANDER" ]
+@@ -263,6 +280,7 @@
+     "name": { "str": "Salamander Eyes" },
+     "points": 1,
+     "visibility": 2,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Salamander's eyes begin reflecting their mood, with warm yellows and deep reds when happy and blazing oranges, blues, and whites when angry.  Glare no longer impacts them and they can always see exactly what temperature it is.  In addition, and they have slightly better daytime vision and much reaction times, though their nighttime vision is reduced.",
+     "leads_to": [ "SALAMANDER_HEAT_EYES" ],
+@@ -278,6 +296,7 @@
+     "description": "With their new eyes, the Salamander can see heat and pick out others in darkness.",
+     "prereqs": [ "SALAMANDER_EYES" ],
+     "changes_to": [ "SALAMANDER_HEAT_EYES2" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "SALAMANDER" ],
+     "purifiable": false,
+     "enchantments": [ "THERMAL_VISION_GOOD_PASSIVE" ]
+@@ -290,6 +309,7 @@
+     "description": "The Salamander's ability to see heat has sharpened greatly, and they can pick out subtle change in a person's skin caused by blood flow.  This makes persuasion and lying easier.",
+     "prereqs": [ "SALAMANDER_EYES" ],
+     "category": [ "SALAMANDER" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "social_modifiers": { "persuade": 10, "lie": 10 },
+     "enchantments": [ "THERMAL_VISION_GOOD_PASSIVE" ]
+@@ -303,6 +323,7 @@
+     "visibility": 2,
+     "ugliness": 0,
+     "description": "The Salamander's ears narrow to a point, like tongues of leaping flame.  While distinctive, this has no gameplay effects.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "SALAMANDER" ]
+   },
+   {
+@@ -313,6 +334,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "types": [ "ECTOTHERMIC" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "The Salamander gains strength from heat and becomes faster in hot weather.  However, cold weather produces a corresponding slowing effect.",
+     "prereqs": [ "SALAMANDER_NO_WATER" ],
+     "changes_to": [ "SALAMANDER_HEAT_HEAL" ],
+@@ -327,6 +349,7 @@
+     "points": 8,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "SALAMANDER_ECTOTHERM" ],
+     "description": "The Salamander gains strength from heat and becomes faster and heals much quicker in hot weather.  However, cold weather produces a corresponding slowing effect.",
+     "category": [ "SALAMANDER" ],
+@@ -342,6 +365,7 @@
+     "name": { "str": "Incandescent Artisan's Alacrity" },
+     "points": 8,
+     "visibility": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "ugliness": 0,
+     "prereqs": [ "SALAMANDER_ECTOTHERM", "SALAMANDER_HEAT_HEAL" ],
+     "description": "As fae spirits of fire, Salamanders also partake of the heat of the forge and the glow of white-hot iron.  Your crafting speed will increase while standing in fire or hot air.",
+@@ -361,6 +385,7 @@
+     "purifiable": false,
+     "active": true,
+     "activated_is_setup": true,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "time": "1 s",
+     "mana": true,
+     "cost": 4,
+@@ -375,6 +400,7 @@
+     "prereqs": [ "SALAMANDER_SUMMON_FIRE_SPIRIT" ],
+     "prereqs2": [ "SALAMANDER_HEAT_EYES", "SALAMANDER_HEAT_EYES2" ],
+     "category": [ "SALAMANDER" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "moncams": [ [ "mon_salamander_tiny", 50 ], [ "mon_smoke_mephit", 50 ] ]
+   },
+@@ -386,6 +412,7 @@
+     "description": "Fires require fuel, and so does the Salamander.  This trait allows them to eat twice as much at once.",
+     "prereqs": [ "SALAMANDER_EMIT_HEAT" ],
+     "changes_to": "SALAMANDER_BIGGER_STOMACH2",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "SALAMANDER" ],
+     "purifiable": false,
+     "enchantments": [ { "values": [ { "value": "STOMACH_SIZE_MULTIPLIER", "multiply": 1 } ] } ]
+@@ -397,6 +424,7 @@
+     "points": 5,
+     "description": "Like a coal furnace, the Salamander devours food to keep functioning.  They may eat three times as much at once and eat food 50% faster.",
+     "prereqs": [ "SALAMANDER_BIGGER_STOMACH" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "SALAMANDER" ],
+     "purifiable": false,
+     "enchantments": [
+@@ -414,6 +442,7 @@
+     "prereqs": [ "SALAMANDER_BIGGER_STOMACH", "SALAMANDER_BIGGER_STOMACH2" ],
+     "prereqs2": [ "SALAMANDER_SKIN_1", "SALAMANDER_SKIN_2", "SALAMANDER_SKIN_3" ],
+     "category": [ "SALAMANDER" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "active": true,
+     "cost": 1000,
+@@ -428,6 +457,7 @@
+     "description": "The Salamander needs less sleep than a human.  However, they will also need to eat slightly more.",
+     "changes_to": [ "SALAMANDER_SLEEP_LESS2" ],
+     "types": [ "SLEEP" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "SALAMANDER" ],
+     "purifiable": false,
+     "enchantments": [
+@@ -450,6 +480,7 @@
+     "prereqs": [ "SALAMANDER_SLEEP_LESS" ],
+     "changes_to": [ "SALAMANDER_SLEEP_LESS3" ],
+     "types": [ "SLEEP" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "SALAMANDER" ],
+     "purifiable": false,
+     "enchantments": [
+@@ -472,6 +503,7 @@
+     "prereqs": [ "SALAMANDER_SLEEP_LESS2" ],
+     "types": [ "SLEEP" ],
+     "active": true,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "activated_is_setup": true,
+     "category": [ "SALAMANDER" ],
+     "purifiable": false,
+@@ -499,7 +531,7 @@
+     "types": [ "THIRST" ],
+     "prereqs": [ "SALAMANDER_SKIN_2", "SALAMANDER_SKIN_3" ],
+     "category": [ "SALAMANDER" ],
+-    "flags": [ "NO_THIRST" ],
++    "flags": [ "NO_THIRST", "EXCLUDE_FROM_ANY" ],
+     "purifiable": false
+   },
+   {
+@@ -510,6 +542,7 @@
+     "description": "Smoke is the breath of fire and a Salamander is born of flames.  You suffer no negative effects from smoke inhalation.",
+     "prereqs": [ "SALAMANDER_NO_WATER" ],
+     "category": [ "SALAMANDER" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "enchantments": [ { "condition": "ALWAYS", "ench_effects": [ { "effect": "effect_salamander_smoke_immunity", "intensity": 1 } ] } ]
+   },
+@@ -521,6 +554,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "changes_to": [ "SALAMANDER_STR_BONUS_2" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Like a fire fueled with fresh wood, you have increased strength.  +1 Strength.",
+     "category": [ "SALAMANDER" ],
+     "purifiable": false,
+@@ -533,6 +567,7 @@
+     "points": 3,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "SALAMANDER_STR_BONUS_1" ],
+     "prereqs2": [ "SALAMANDER_EMIT_HEAT" ],
+     "description": "Like the bonfire that will burn through the night, you have greatly increased strength.  +3 Strength.",
+@@ -549,6 +584,7 @@
+     "ugliness": 0,
+     "changes_to": [ "SALAMANDER_DEX_BONUS_2" ],
+     "description": "Like a fire sparks kindling in flame, you have increased speed.  +2 Dexterity.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "SALAMANDER" ],
+     "purifiable": false,
+     "enchantments": [ { "values": [ { "value": "DEXTERITY", "add": 2 } ] } ]
+@@ -562,6 +598,7 @@
+     "ugliness": 0,
+     "prereqs": [ "SALAMANDER_DEX_BONUS_1" ],
+     "prereqs2": [ "SALAMANDER_ECTOTHERM" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Like a forest fire moving faster than a running horse, you have greatly increased speed.  +5 Dexterity.",
+     "category": [ "SALAMANDER" ],
+     "purifiable": false,
+@@ -573,6 +610,7 @@
+     "name": { "str": "Outracing the Prairie Fire" },
+     "points": 7,
+     "visibility": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "ugliness": 0,
+     "prereqs": [ "SALAMANDER_DEX_BONUS_2" ],
+     "description": "The Salamander can move even faster than a racing prairie fire.  -10% move and attack speed.",
+@@ -588,6 +626,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "prereqs": [ "SALAMANDER_MAKE_FIRE" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Your thoughts are as fast as a forest fire.  +2 Intelligence.",
+     "category": [ "SALAMANDER" ],
+     "purifiable": false,
+@@ -600,6 +639,7 @@
+     "points": 5,
+     "description": "Like smoke rising to the sky, the Salamander cannot be kept down.  This trait may be activated to immediately clear the Stunned, Dazed, or Downed effects.",
+     "prereqs": [ "SALAMANDER_REDUCED_MOVE_COST" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "active": true,
+     "category": [ "SALAMANDER" ],
+     "purifiable": false,
+@@ -615,6 +655,7 @@
+     "description": "Instead of simply causing a burst of heat, the Salamander can emit heat from their hands at will, allowing them to use it to cook.",
+     "prereqs": [ "SALAMANDER_MAKE_FIRE" ],
+     "category": [ "SALAMANDER" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "cost": 1,
+     "active": true,
+@@ -644,7 +685,7 @@
+         "ench_effects": [ { "effect": "effect_hidden_flame_immunity", "intensity": 1 } ]
+       }
+     ],
+-    "flags": [ "HEAT_IMMUNE" ]
++    "flags": [ "HEAT_IMMUNE", "EXCLUDE_FROM_ANY" ]
+   },
+   {
+     "type": "mutation",
+@@ -654,6 +695,7 @@
+     "description": "Upon gaining this ability the Salamander gains the ability to hurl themselves skyward while standing in a fire.",
+     "prereqs": "SALAMANDER_FIRE_IMMUNE",
+     "category": [ "SALAMANDER" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "threshreq": [ "THRESH_SALAMANDER" ],
+     "spells_learned": [ [ "salamander_fire_fly", 1 ] ]
+@@ -665,6 +707,7 @@
+     "points": 8,
+     "description": "The Salamander is a font of mana, like a well-fueled bonfire.  25% extra mana.",
+     "prereqs": [ "SALAMANDER_INT_BONUS" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "changes_to": "SALAMANDER_FAST_CAST",
+     "category": [ "SALAMANDER" ],
+     "purifiable": false,
+@@ -679,6 +722,7 @@
+     "description": "The Salamander's mana surges within them, ready to burst out at the slightly opportunity.  25% extra mana and -15% spell casting speed.",
+     "prereqs": [ "SALAMANDER_INT_BONUS" ],
+     "category": [ "SALAMANDER" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "threshreq": [ "THRESH_SALAMANDER" ],
+     "enchantments": [
+@@ -699,6 +743,7 @@
+     "threshreq": [ "THRESH_SALAMANDER" ],
+     "active": true,
+     "activated_is_setup": true,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "mana": true,
+     "cost": 1,
+     "time": "3 s",
+@@ -733,6 +778,7 @@
+     "description": "Like the bird of legend, the Salamander can recreate themselves from the heat and smoke of a fire.  If their body takes fatal damage while standing in a fire, their fae spirit will use those flames to renew themselves.  This can generally occur no more often than once every 14 days, though there is a small chance it can occur more often.",
+     "prereqs": "SALAMANDER_FIRE_IMMUNE",
+     "prereqs2": "SALAMANDER_SMOKE_FORM",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "SALAMANDER" ],
+     "purifiable": false,
+     "threshreq": [ "THRESH_SALAMANDER" ]
+@@ -747,6 +793,7 @@
+     "description": "Upon gaining this ability the Salamander gains the ability to make an ally immune to heat and flame.",
+     "prereqs": [ "SALAMANDER_FIRE_IMMUNE" ],
+     "category": [ "SALAMANDER" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "threshreq": [ "THRESH_SALAMANDER" ],
+     "spells_learned": [ [ "salamander_ally_flame_immune_spell", 1 ] ]
+@@ -758,6 +805,7 @@
+     "points": 9,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Upon gaining this ability the Salamander gains the ability create a massive explosion of flames around themselves and draw on its energy to increase their healing rate.",
+     "prereqs": [ "SALAMANDER_PREVENT_DEATH" ],
+     "prereqs2": [ "SALAMANDER_SUMMON_FIREBIRD" ],
+@@ -774,6 +822,7 @@
+     "description": "The Salamander may transform into smoke.  They will have only a dim awareness of their surroundings, but can freely move including through the air and will be nearly immune to attack.  They will be unable to attack anyone else themselves, however.",
+     "prereqs": [ "SALAMANDER_SUMMON_WINGS", "SALAMANDER_SUMMON_WINGS_ON" ],
+     "category": [ "SALAMANDER" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "threshreq": [ "THRESH_SALAMANDER" ],
+     "active": true,
+@@ -822,7 +871,7 @@
+     "category": [ "SALAMANDER" ],
+     "purifiable": false,
+     "threshreq": [ "THRESH_SALAMANDER" ],
+-    "flags": [ "NO_RADIATION" ]
++    "flags": [ "NO_RADIATION", "EXCLUDE_FROM_ANY" ]
+   },
+   {
+     "type": "mutation",
+@@ -833,6 +882,7 @@
+     "prereqs": [ "SALAMANDER_REMOVE_STUN" ],
+     "prereqs2": [ "SALAMANDER_CURE_CONDITIONS" ],
+     "active": true,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "activated_is_setup": true,
+     "cost": 7,
+     "kcal": true,
+diff --git a/data/mods/Xedra_Evolved/mutations/paraclesians/sylph_mutations.json b/data/mods/Xedra_Evolved/mutations/paraclesians/sylph_mutations.json
+index 92539f480f06..25a27b31fc27 100644
+--- a/data/mods/Xedra_Evolved/mutations/paraclesians/sylph_mutations.json
++++ b/data/mods/Xedra_Evolved/mutations/paraclesians/sylph_mutations.json
+@@ -8,6 +8,7 @@
+     "ugliness": 0,
+     "description": "Your skin has turned the rolling grey of the clouds.  Your skin is now an ever-shifting color of clouds shifting from stormy to rainy to barely there.  This has no gameplay effects.",
+     "types": [ "skin_tone" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "leads_to": [ "SYLPH_SKIN_2" ],
+     "category": [ "SYLPH" ],
+     "purifiable": false
+@@ -23,6 +24,7 @@
+     "types": [ "SKIN" ],
+     "category": [ "SYLPH" ],
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "SYLPH_SKIN_1" ],
+     "changes_to": [ "SYLPH_SKIN_3" ],
+     "wet_protection": [
+@@ -57,6 +59,7 @@
+     "types": [ "SKIN" ],
+     "prereqs": [ "SYLPH_SKIN_2" ],
+     "threshreq": [ "THRESH_SYLPH" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "SYLPH" ],
+     "purifiable": false,
+     "wet_protection": [
+@@ -89,7 +92,7 @@
+     "description": "Upon gaining this ability the Sylph gains the ability to breathe without oxygen.  This will prevent damage from a lack of oxygen.",
+     "category": [ "SYLPH" ],
+     "purifiable": false,
+-    "flags": [ "GILLS", "INHALED_TOXIN_IMMUNE", "SUFFOCATION_IMMUNE" ]
++    "flags": [ "GILLS", "INHALED_TOXIN_IMMUNE", "SUFFOCATION_IMMUNE", "EXCLUDE_FROM_ANY" ]
+   },
+   {
+     "type": "mutation",
+@@ -97,6 +100,7 @@
+     "name": { "str": "Sylph Eyes" },
+     "points": 1,
+     "visibility": 2,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Sylph's eyes begin reflecting their mood with lightning and storms when angry and clear skies when happy.  Glare no longer impacts them, and they have much better daytime vision and much faster reaction times.",
+     "category": [ "SYLPH" ],
+@@ -114,7 +118,7 @@
+     "category": [ "SYLPH" ],
+     "purifiable": false,
+     "enchantments": [ { "values": [ { "value": "HEARING_MULT", "multiply": 0.5 } ] } ],
+-    "flags": [ "IMMUNE_HEARING_DAMAGE" ]
++    "flags": [ "IMMUNE_HEARING_DAMAGE", "EXCLUDE_FROM_ANY" ]
+   },
+   {
+     "type": "mutation",
+@@ -125,6 +129,7 @@
+     "ugliness": 0,
+     "description": "The Sylph can make their voice boom like a peal of thunder, shouting so loudly that they can be heard from hundreds of yards away.",
+     "prereqs": [ "CLAP_OF_THUNDER" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs2": [ "BREATHE_WO_AIR" ],
+     "category": [ "SYLPH" ],
+     "purifiable": false,
+@@ -140,6 +145,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Sylph gains the ability to create a loud clap of thunder noise at a distance.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "SYLPH" ],
+     "purifiable": false,
+     "spells_learned": [ [ "clap_of_thunder", 1 ] ]
+@@ -151,6 +157,7 @@
+     "points": 3,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Upon gaining this ability the Sylph gains the ability to summon and ominous wind that damages sapient creatures morale.",
+     "category": [ "SYLPH" ],
+     "purifiable": false,
+@@ -165,6 +172,7 @@
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Sylph gains the ability to rush forward in a burst of wind.",
+     "prereqs": [ "SYLPH_SPEED_INCREASE", "SYLPH_SPEED_INCREASE2" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "SYLPH" ],
+     "purifiable": false,
+     "spells_learned": [ [ "sylph_charge_dash_spell", 1 ] ]
+@@ -176,6 +184,7 @@
+     "points": 3,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Upon gaining this ability the Sylph gains the ability increase the speed of one of their allies.",
+     "prereqs": [ "SYLPH_CHARGE_DASH" ],
+     "category": [ "SYLPH" ],
+@@ -190,6 +199,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Sylph gains the ability to see surrounding terrain as though standing on high.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "SYLPH_PER_BONUS_1" ],
+     "category": [ "SYLPH" ],
+     "purifiable": false,
+@@ -203,6 +213,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Sylph gains the ability to strike so precisely that the air will carry their melee attacks a short distance.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "SYLPH_BONUS_RANGE", "SYLPH_DEX_BONUS_2" ],
+     "category": [ "SYLPH" ],
+     "purifiable": false,
+@@ -220,7 +231,7 @@
+     "category": [ "SYLPH" ],
+     "purifiable": false,
+     "enchantments": [ { "values": [ { "value": "WEIGHT", "multiply": -0.05 } ] } ],
+-    "flags": [ "FEATHER_FALL" ]
++    "flags": [ "FEATHER_FALL", "EXCLUDE_FROM_ANY" ]
+   },
+   {
+     "type": "mutation",
+@@ -234,7 +245,7 @@
+     "leads_to": [ "SYLPH_JUMP_HIGH" ],
+     "category": [ "SYLPH" ],
+     "purifiable": false,
+-    "flags": [ "GLIDE", "FEATHER_FALL" ]
++    "flags": [ "GLIDE", "FEATHER_FALL", "EXCLUDE_FROM_ANY" ]
+   },
+   {
+     "type": "mutation",
+@@ -244,6 +255,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Sylph can leap straight into the air, riding the wind currents for a few seconds before descending to the earth.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "SYLPH_GLIDING" ],
+     "prereqs2": [ "SYLPH_SKIN_2", "SYLPH_SKIN_3" ],
+     "category": [ "SYLPH" ],
+@@ -256,6 +268,7 @@
+     "type": "mutation",
+     "id": "SLYPH_RESIST_COLD",
+     "name": { "str": "Resist Cold" },
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "points": 3,
+     "purifiable": false,
+     "visibility": 0,
+@@ -280,6 +293,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "The Sylph gains a resistance to cold and cold based damage.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "changes_to": "SLYPH_RESIST_COLD3",
+     "enchantments": [
+       {
+@@ -297,6 +311,7 @@
+     "points": 9,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "SLYPH_RESIST_COLD2" ],
+     "description": "The sylph is nearly immune to mundane cold and heavily resistant to cold-based damage.",
+     "category": [ "SYLPH" ],
+@@ -318,6 +333,7 @@
+     "purifiable": false,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "The winds surge around the Sylph as they attack, guiding their projectiles to the target.  The range of the Sylph's weapons is increased.",
+     "prereqs": [ "SYLPH_SPEED_INCREASE", "SYLPH_SPEED_INCREASE2" ],
+     "enchantments": [ "sylph_wind_weapons" ],
+@@ -330,6 +346,7 @@
+     "points": 4,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "When outdoors, the Sylph moves 10% faster.",
+     "changes_to": "SYLPH_SPEED_INCREASE2",
+     "prereqs": [ "PUSHING_WIND" ],
+@@ -344,6 +361,7 @@
+     "points": 8,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "When outdoors, the Sylph moves 10% faster and has +10% increased speed.",
+     "prereqs": [ "SYLPH_SPEED_INCREASE" ],
+     "category": [ "SYLPH" ],
+@@ -362,6 +380,7 @@
+     "points": 5,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "The Sylph slips away from attacks as easily as the wind finds its way through cracks in a wall.  They gain +1 bonus dodge attempt per turn (+2 if they have the Sylph trait).",
+     "prereqs": [ "SYLPH_SPEED_INCREASE", "SYLPH_SPEED_INCREASE2" ],
+     "category": [ "SYLPH" ],
+@@ -376,6 +395,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "prereqs": [ "PUSHING_WIND" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Upon gaining this ability the Sylph gains the ability to grow a goblin fruit when outdoors and the wind is blowing strongly.",
+     "category": [ "SYLPH" ],
+     "purifiable": false,
+@@ -391,6 +411,7 @@
+     "description": "The Sylph learns how to use the wind to push their opponents.",
+     "category": [ "SYLPH" ],
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "spells_learned": [ [ "pushing_wind", 1 ] ]
+   },
+   {
+@@ -400,6 +421,7 @@
+     "points": 3,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "The Sylph learns how to surround a single target with buffeting winds, slowing their movements and knocking them off-balance.",
+     "prereqs": [ "PUSHING_WIND" ],
+     "category": [ "SYLPH" ],
+@@ -416,6 +438,7 @@
+     "description": "The Sylph can remove contaminants from the air such as smoke or pollen and leave only pure air behind.",
+     "prereqs": [ "SYLPH_PER_BONUS_1" ],
+     "prereqs2": [ "PUSHING_WIND" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "SYLPH" ],
+     "purifiable": false,
+     "spells_learned": [ [ "sylph_clear_the_air", 1 ] ]
+@@ -426,6 +449,7 @@
+     "name": { "str": "Electrical Emissions" },
+     "points": 3,
+     "visibility": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "ugliness": 0,
+     "description": "Sylphs often develop electrical emissions that can culminate in lightning bolts.",
+     "category": [ "SYLPH" ],
+@@ -440,6 +464,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Sylph gains the ability to summon electrical fields.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "SYLPH" ],
+     "purifiable": false,
+     "spells_learned": [ [ "electrical_field", 1 ] ]
+@@ -451,6 +476,7 @@
+     "points": 9,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Upon gaining this ability the Sylph gains the ability to call down the thunderstorm's judgement on a location while outdoors.",
+     "prereqs": [ "SYLPH_LIGHTNING_MELEE_ATTACKS" ],
+     "category": [ "SYLPH" ],
+@@ -464,6 +490,7 @@
+     "name": { "str": "Call the Children of the Winds" },
+     "points": 3,
+     "visibility": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Sylph gains the ability to summon an air sprite.",
+     "category": [ "SYLPH" ],
+@@ -478,6 +505,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "prereqs": [ "ELECTRICAL_EMISSIONS" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs2": [ "ELECTRICAL_FIELD" ],
+     "description": "At will, the Sylph may cause their attacks to carry a charge, whose power grows with their mastery of lightning.  Each attack costs mana while this trait is active.",
+     "category": [ "SYLPH" ],
+@@ -512,6 +540,7 @@
+     "ugliness": 0,
+     "changes_to": [ "SYLPH_DEX_BONUS_2" ],
+     "prereqs": [ "SYLPH_SPEED_INCREASE" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "The Sylph's moves like the wind.  +2 Dexterity.",
+     "category": [ "SYLPH" ],
+     "purifiable": false,
+@@ -526,6 +555,7 @@
+     "ugliness": 0,
+     "prereqs": [ "SYLPH_DEX_BONUS_1" ],
+     "prereqs2": [ "SYLPH_SPEED_INCREASE2" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "The Sylph's moves like a sudden burst of wind.  +5 Dexterity.",
+     "category": [ "SYLPH" ],
+     "purifiable": false,
+@@ -540,6 +570,7 @@
+     "ugliness": 0,
+     "changes_to": [ "SYLPH_INT_BONUS_2" ],
+     "prereqs": [ "SYLPH_SKIN_2", "SYLPH_SKIN_3" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "The Sylph's mind has the clarity of pure frozen water.  +2 Intelligence.",
+     "category": [ "SYLPH" ],
+     "purifiable": false,
+@@ -551,6 +582,7 @@
+     "name": { "str": "Lightning Mind" },
+     "points": 4,
+     "visibility": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "ugliness": 0,
+     "prereqs": [ "SYLPH_INT_BONUS_1" ],
+     "description": "The Sylph's thoughts move as quickly as a bolt of lightning.  +4 Intelligence.",
+@@ -570,7 +602,7 @@
+     "category": [ "SYLPH" ],
+     "purifiable": false,
+     "enchantments": [ { "values": [ { "value": "PERCEPTION", "add": 3 } ] } ],
+-    "flags": [ "ENHANCED_VISION" ]
++    "flags": [ "ENHANCED_VISION", "EXCLUDE_FROM_ANY" ]
+   },
+   {
+     "type": "mutation",
+@@ -579,6 +611,7 @@
+     "points": 7,
+     "description": "Like the blowing winds, the Sylph's mana races from of their body at their command.  -20% spell casting speed when outdoors.",
+     "prereqs": [ "SYLPH_INT_BONUS_2" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "changes_to": [ "SYLPH_FAST_CAST2" ],
+     "category": [ "SYLPH" ],
+     "purifiable": false,
+@@ -591,6 +624,7 @@
+     "points": 10,
+     "description": "The wind finds it way through any crack, and so does the Sylph's mana come to their call regardless of what movements they make.  -20% spell casting speed when outdoors and the Sylph no longer needs to gesture to use their magick.",
+     "prereqs": [ "SYLPH_FAST_CAST" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "SYLPH" ],
+     "purifiable": false,
+     "threshreq": [ "THRESH_SYLPH" ],
+@@ -604,6 +638,7 @@
+     "description": "Born of the winds, the Sylph can walk on them as easily as the ground.  While this trait is active, the Sylph will not fall and may walk on the air as they like.",
+     "prereqs": [ "SYLPH_JUMP_HIGH" ],
+     "category": [ "SYLPH" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "threshreq": [ "THRESH_SYLPH" ],
+     "active": true,
+@@ -627,6 +662,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Sylph gains the ability to travel along the blowing winds to another location they have previously been to.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "SYLPH" ],
+     "purifiable": false,
+     "threshreq": [ "THRESH_SYLPH" ],
+@@ -644,6 +680,7 @@
+     "purifiable": false,
+     "threshreq": [ "THRESH_SYLPH" ],
+     "active": true,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "activated_is_setup": true,
+     "mana": true,
+     "cost": 10,
+@@ -685,7 +722,7 @@
+         "ench_effects": [ { "effect": "effect_sylph_cannot_be_slowed", "intensity": 1 } ]
+       }
+     ],
+-    "flags": [ "STEADY", "SLUDGE_IMMUNE", "WEB_WALKER" ]
++    "flags": [ "STEADY", "SLUDGE_IMMUNE", "WEB_WALKER", "EXCLUDE_FROM_ANY" ]
+   },
+   {
+     "type": "mutation",
+@@ -698,6 +735,7 @@
+     "prereqs": [ "SYLPH_CANNOT_BE_SLOWED_OR_STOPPED" ],
+     "category": [ "SYLPH" ],
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "threshreq": [ "THRESH_SYLPH" ],
+     "enchantments": [
+       {
+diff --git a/data/mods/Xedra_Evolved/mutations/paraclesians/undine_mutations.json b/data/mods/Xedra_Evolved/mutations/paraclesians/undine_mutations.json
+index feeeabafeb0d..0d29f5d61688 100644
+--- a/data/mods/Xedra_Evolved/mutations/paraclesians/undine_mutations.json
++++ b/data/mods/Xedra_Evolved/mutations/paraclesians/undine_mutations.json
+@@ -7,6 +7,7 @@
+     "visibility": 2,
+     "ugliness": 0,
+     "description": "Your skin has turned the color of the Mediterranean Sea.  Your skin is now a brilliant turquoise color.  This has no gameplay effects.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "types": [ "skin_tone" ],
+     "leads_to": [ "UNDINE_SKIN_2" ],
+     "category": [ "UNDINE" ],
+@@ -22,6 +23,7 @@
+     "description": "Your skin has become vaguely gelatinous.  Provides some extra bash defense and immunity to wet effects.",
+     "types": [ "SKIN" ],
+     "category": [ "UNDINE" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "prereqs": [ "UNDINE_SKIN_1" ],
+     "changes_to": [ "UNDINE_SKIN_3" ],
+@@ -49,7 +51,7 @@
+     "mixed_effect": true,
+     "description": "Your skin is completely replaced by magickal water.  You have become immune to acid effects.",
+     "types": [ "SKIN" ],
+-    "flags": [ "ACID_IMMUNE", "BRUISE_IMMUNE" ],
++    "flags": [ "ACID_IMMUNE", "BRUISE_IMMUNE", "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "UNDINE_SKIN_2" ],
+     "threshreq": [ "THRESH_UNDINE" ],
+     "category": [ "UNDINE" ],
+@@ -78,6 +80,7 @@
+     "description": "Upon gaining this ability the Undine gains the ability to create a cloud of fog.",
+     "category": [ "UNDINE" ],
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "spells_learned": [ [ "create_fog", 1 ] ]
+   },
+   {
+@@ -88,6 +91,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Undine gains the ability to grant one person the ability to float and swim.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "UNDINE" ],
+     "purifiable": false,
+     "spells_learned": [ [ "grant_buoyancy", 1 ] ]
+@@ -100,6 +104,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Undine gains the ability to create an acidic mist that damages any creatures inside it.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "UNDINE" ],
+     "purifiable": false,
+     "spells_learned": [ [ "acidic_mist", 1 ] ]
+@@ -114,6 +119,7 @@
+     "description": "Upon gaining this ability the Undine gains the ability to weave an enchantment on an ally which will protect them from acid and causes anything who attacks that ally to be splashed with acid themselves.",
+     "prereqs": [ "ACIDIC_MIST" ],
+     "prereqs2": [ "RESIST_ACID" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "UNDINE" ],
+     "purifiable": false,
+     "spells_learned": [ [ "undine_acid_resist_ally_spell", 1 ] ]
+@@ -126,6 +132,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "prereqs": [ "SALTWATER_TO_FRESHWATER" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Upon gaining this ability the Undine gains the ability to grow a goblin fruit from a natural water source.",
+     "category": [ "UNDINE" ],
+     "purifiable": false,
+@@ -139,6 +146,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Undine learns how to convert salt water into freshwater and vice versa.  The undine may also manipulate liquids, no longer needing pots to boil or hold them while crafting.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "UNDINE" ],
+     "provided_qualities": { "BOIL": 2, "CONTAIN": 1, "CHEM": 1 },
+     "purifiable": false
+@@ -153,7 +161,7 @@
+     "description": "The Undine has gained the ability to breathe underwater.",
+     "category": [ "UNDINE" ],
+     "purifiable": false,
+-    "flags": [ "GILLS" ]
++    "flags": [ "GILLS", "EXCLUDE_FROM_ANY" ]
+   },
+   {
+     "type": "mutation",
+@@ -161,6 +169,7 @@
+     "name": { "str": "Cleansing the Poison Well" },
+     "points": 0,
+     "visibility": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Undine learns how to foul water, making it murky and possibly infested.  Conversely, the Undine can also cleanse water that is not already clean.",
+     "category": [ "UNDINE" ],
+@@ -171,6 +180,7 @@
+     "id": "LIQUID_TO_WATER",
+     "name": { "str": "Return to Primordial Waters" },
+     "points": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Undine learns how to convert various liquids into freshwater.",
+@@ -185,6 +195,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "You've gained a resistance to fire.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "UNDINE" ],
+     "purifiable": false,
+     "enchantments": [ "undine_resist_fire" ]
+@@ -195,6 +206,7 @@
+     "name": { "str": "Resist Acid" },
+     "points": 2,
+     "visibility": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "ugliness": 0,
+     "description": "You've gained a resistance to acid.",
+     "category": [ "UNDINE" ],
+@@ -210,6 +222,7 @@
+     "ugliness": 0,
+     "description": "The waves themselves answer your call and support you, allowing you to walk on the surface of the water.  Activate to walk on water.",
+     "category": [ "UNDINE" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "prereqs": [ "WATER_SEALED" ],
+     "prereqs2": [ "UNDINE_DEX_UP_1" ],
+@@ -227,7 +240,7 @@
+     "description": "As the Undine is one with the waters, so too is anything they carry.  Their gear is immune to being dissolved or broken by water.",
+     "category": [ "UNDINE" ],
+     "purifiable": false,
+-    "flags": [ "ITEM_WATERPROOFING" ]
++    "flags": [ "ITEM_WATERPROOFING", "EXCLUDE_FROM_ANY" ]
+   },
+   {
+     "type": "mutation",
+@@ -250,6 +263,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "Allows the Undine to summon fish and eventually charm them.  Practice this enough and you will be able to befriend sea monsters.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "UNDINE" ],
+     "purifiable": false,
+     "spells_learned": [ [ "summon_fish", 1 ] ]
+@@ -262,6 +276,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "Allows the Undine to slow and damage a single target, as though they were caught in the depths of the ocean.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "UNDINE" ],
+     "purifiable": false,
+     "prereqs": [ "WATER_SEALED" ],
+@@ -275,6 +290,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "Allows the Undine to force an entire group inward toward a central point, as though caught in a whirlpool.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "UNDINE" ],
+     "purifiable": false,
+     "prereqs": [ "UNDINE_BASH_AND_SLOW" ],
+@@ -286,6 +302,7 @@
+     "name": { "str": "Tidal Wave" },
+     "points": 2,
+     "visibility": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "ugliness": 0,
+     "description": "Allows the Undine to force an entire group inward toward a central point, as though caught in a whirlpool.",
+     "category": [ "UNDINE" ],
+@@ -300,6 +317,7 @@
+     "name": { "str": "Undine Eyes" },
+     "points": 1,
+     "visibility": 2,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Undine's eyes begin reflecting their mood with colors of the deep waters, pitch black when angry or sad and green-blue when pleased.  Glare no longer impacts them, and neither do light levels when trying to sleep.  They can also see without problem underwater and have better night vision in general.",
+     "category": [ "UNDINE" ],
+@@ -314,6 +332,7 @@
+     "visibility": 2,
+     "ugliness": 0,
+     "description": "The Undine's ears are longer and pointed, like a stream of water poured into a glass from on high.  This is purely cosmetic.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "UNDINE" ],
+     "purifiable": false
+   },
+@@ -324,6 +343,7 @@
+     "points": 0,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Allows the Undine to summon a minor water elemental to support them in the world for a short time.",
+     "category": [ "UNDINE" ],
+     "purifiable": false,
+@@ -337,6 +357,7 @@
+     "points": 1,
+     "description": "Surrounded by the waters, Undines find it easy to rest.  Falling asleep underwater is easy for you, and you spend less time asleep when you rest there.  You can also eat underwater, though you can't drink.",
+     "prereqs": [ "UNDINE_SKIN_2", "UNDINE_SKIN_3" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs2": [ "BREATH_UNDERWATER" ],
+     "category": [ "UNDINE" ],
+     "purifiable": false,
+@@ -359,6 +380,7 @@
+     "id": "UNDINE_ABSORB_WATER",
+     "name": { "str": "The Sea Sustains Me" },
+     "points": 4,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Undines are born of the flowing waters and the waters provide for their children.  While submerged in fresh water, any thirst you have will be slaked.",
+     "prereqs": [ "UNDINE_SLEEP_WATER" ],
+     "category": [ "UNDINE" ],
+@@ -371,6 +393,7 @@
+     "points": 2,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "With the Undine's more fluid skin has come more fluid motion.  Activate this trait to immediately escape a grab and suffer less damage from falls for a few seconds.",
+     "prereqs": [ "UNDINE_SKIN_2", "UNDINE_SKIN_3" ],
+     "category": [ "UNDINE" ],
+@@ -392,7 +415,7 @@
+     "prereqs": [ "BREATH_UNDERWATER" ],
+     "category": [ "UNDINE" ],
+     "purifiable": false,
+-    "flags": [ "WEBBED_FEET", "WEBBED_HANDS" ],
++    "flags": [ "WEBBED_FEET", "WEBBED_HANDS", "EXCLUDE_FROM_ANY" ],
+     "enchantments": [ { "values": [ { "value": "MOVECOST_SWIM_MOD", "multiply": -0.7 } ] } ]
+   },
+   {
+@@ -401,6 +424,7 @@
+     "name": { "str": "Crashing Waves" },
+     "points": 2,
+     "visibility": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "ugliness": 0,
+     "description": "The waters come to the Undine's defense.  When attacked, there is a chance that a burst of water will surge out and push their attackers back.",
+     "prereqs": [ "UNDINE_ESCAPE_GRABS" ],
+@@ -419,6 +443,7 @@
+     "category": [ "UNDINE" ],
+     "purifiable": false,
+     "active": true,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "thirst": true,
+     "cost": 1,
+     "time": 30,
+@@ -435,6 +460,7 @@
+     "ugliness": 0,
+     "category": [ "UNDINE" ],
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "UNDINE_EYES" ],
+     "prereqs2": [ "BREATH_UNDERWATER" ],
+     "active": true,
+@@ -448,6 +474,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "Even the weakest waves will erode the strongest rock, given enough time.  +1 Strength.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "UNDINE_WATER_PUSH_AWAY" ],
+     "changes_to": [ "UNDINE_STR_UP_2" ],
+     "category": [ "UNDINE" ],
+@@ -462,6 +489,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "Year by year, meter by meter, the waves gradually erode the beaches.  +3 Strength.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "UNDINE_STR_UP_1" ],
+     "category": [ "UNDINE" ],
+     "purifiable": false,
+@@ -474,6 +502,7 @@
+     "points": 2,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "The Undine's flexibility has increased, allowing them to move in increasingly more fluid ways.  +2 Dexterity.",
+     "prereqs": [ "UNDINE_SKIN_1" ],
+     "changes_to": [ "UNDINE_DEX_UP_2" ],
+@@ -489,6 +518,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "description": "Like the babbling brook, the Undine flows over everything in their way.  +4 Dexterity.  However, they must also drink 15% more water.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "UNDINE_DEX_UP_1" ],
+     "changes_to": [ "UNDINE_DEX_UP_3" ],
+     "category": [ "UNDINE" ],
+@@ -501,6 +531,7 @@
+     "name": { "str": "Grace of the River" },
+     "points": 6,
+     "visibility": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "ugliness": 0,
+     "description": "Like the flowing river, the Undine can twist back on themselves and pass through any obstacle.  +6 Dexterity.  However, they must also drink 25% more water.",
+     "prereqs": [ "UNDINE_DEX_UP_2" ],
+@@ -516,6 +547,7 @@
+     "points": 2,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "The Undine's senses take in their environment like a fisher gazing to the bottom of a clear pond.  +2 Perception.",
+     "prereqs": [ "UNDINE_RIVER_MAPPING" ],
+     "category": [ "UNDINE" ],
+@@ -530,6 +562,7 @@
+     "visibility": 0,
+     "ugliness": 0,
+     "prereqs": [ "UNDINE_ABSORB_WATER" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Though the ice over the top grows thick, the water below remains liquid.  The Undine is completely immune to cold temperatures when underwater.",
+     "category": [ "UNDINE" ],
+     "purifiable": false,
+@@ -542,6 +575,7 @@
+     "points": 4,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Even the Undine's internal organs are becoming more liquid.  Bashing and cutting damage is reduced even further, and ballistic damage is halved.  However, the Undine needs to drink more water.",
+     "prereqs": [ "UNDINE_SKIN_2", "UNDINE_SKIN_3" ],
+     "category": [ "UNDINE" ],
+@@ -553,6 +587,7 @@
+     "id": "UNDINE_MORE_MANA_REGEN",
+     "name": { "str": "Like the Flowing Fountain" },
+     "points": 4,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "visibility": 0,
+     "ugliness": 0,
+     "prereqs": [ "UNDINE_FAST_SWIM_SPEED" ],
+@@ -573,6 +608,7 @@
+     "name": { "str": "Like the Rushing Fountain" },
+     "points": 7,
+     "visibility": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "ugliness": 0,
+     "prereqs": [ "UNDINE_MORE_MANA_REGEN" ],
+     "prereqs2": [ "UNDINE_RIVER_MAPPING" ],
+@@ -594,6 +630,7 @@
+     "points": 10,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "UNDINE_MORE_MANA_REGEN_AND_MANA" ],
+     "description": "Like the fountain overflowing with water, the Undine's mana regenerates 50% faster, they have 50% more mana, and their stamina regenerates 100% faster while standing in or under water.",
+     "category": [ "UNDINE" ],
+@@ -622,6 +659,7 @@
+     "purifiable": false,
+     "threshreq": [ "THRESH_UNDINE" ],
+     "active": true,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "thirst": true,
+     "cost": 1,
+     "time": 3,
+@@ -676,6 +714,7 @@
+     "prereqs": [ "UNDINE_SKIN_3" ],
+     "prereqs2": [ "WATER_SEALED" ],
+     "category": [ "UNDINE" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "threshreq": [ "THRESH_UNDINE" ],
+     "integrated_armor": [ "item_undine_liquid_water_pocket" ]
+diff --git a/data/mods/Xedra_Evolved/mutations/playable_changeling.json b/data/mods/Xedra_Evolved/mutations/playable_changeling.json
+index df8cba1d0b60..fd8bece3d704 100644
+--- a/data/mods/Xedra_Evolved/mutations/playable_changeling.json
++++ b/data/mods/Xedra_Evolved/mutations/playable_changeling.json
+@@ -435,6 +435,7 @@
+     ],
+     "purifiable": false,
+     "active": true,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "activated_is_setup": true,
+     "activation_msg": "You get ready to rip as much power from mortal dreams as you can.",
+     "spells_learned": [ [ "changeling_gain_dreamdross_from_dreams", 1 ] ],
+@@ -452,6 +453,7 @@
+     "points": 2,
+     "description": "The end of winter brings hope for the coming of spring, and in the light of the candles lit at Imbolc the dust and gloom of the long nights end.",
+     "prereqs": [ "DISRESISTANT" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "FAIR_FOLK_NOBLE" ],
+     "purifiable": false,
+     "spells_learned": [ [ "changeling_noble_cure_bad_conditions_spell", 1 ] ]
+@@ -461,6 +463,7 @@
+     "id": "CHANGELING_NOBLE_BURNING_WEAPON",
+     "name": { "str": "Fires of Bealtaine" },
+     "points": 3,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "The bonfires of Bealtaine drive away evil and purify both man and beast.",
+     "prereqs": [ "PARACLESIAN_FAE_SIGHT_1", "PARACLESIAN_FAE_SIGHT_2" ],
+     "category": [ "FAIR_FOLK_NOBLE" ],
+@@ -474,6 +477,7 @@
+     "points": 4,
+     "description": "Lughnasadh is a time for bringing in the harvest and for contests of skill and stamina.",
+     "prereqs": [ "PARACLESIAN_STR_DEX_1", "PARACLESIAN_STR_DEX_2" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "FAIR_FOLK_NOBLE" ],
+     "purifiable": false,
+     "spells_learned": [ [ "changeling_noble_movement_buffs_spell", 1 ] ]
+@@ -484,6 +488,7 @@
+     "name": { "str": "Hosts of Samhain" },
+     "points": 8,
+     "description": "As the year dies and winter's winds begin to blow, the dead return for a short time to visit the living.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "CHANGELING_SUMMON_WILL_O_THE_WISPS", "CHANGELING_NOBLE_RIGHT_OF_PASSAGE" ],
+     "category": [ "FAIR_FOLK_NOBLE" ],
+     "purifiable": false,
+@@ -498,6 +503,7 @@
+     "prereqs": [ "PRETTY", "BEAUTIFUL", "BEAUTIFUL2", "BEAUTIFUL3" ],
+     "prereqs2": [ "CHANGELING_NOBLE_COMMAND_COMMMONERS" ],
+     "category": [ "FAIR_FOLK_NOBLE" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "active": true,
+     "activated_is_setup": true,
+@@ -521,6 +527,7 @@
+     "name": { "str": "Murmurs the Mighty One", "//~": "A reference to the A.E. poem 'A Call of the Sidhe' " },
+     "points": 3,
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "You are strong enough to defend a crossroads at twilight against all comers.  +3 Strength.",
+     "category": [ "FAIR_FOLK_NOBLE" ],
+     "enchantments": [ { "values": [ { "value": "STRENGTH", "add": 3 } ] } ]
+@@ -531,6 +538,7 @@
+     "name": { "str": "All Dancing with Delight", "//~": "A reference to the Rose Fyleman poem 'Alms in Autumn' " },
+     "points": 3,
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "You are graceful enough to dance the night away beneath a crystal dome on a floor of mirror-bright silver.  +3 Dexterity.",
+     "category": [ "FAIR_FOLK_NOBLE" ],
+     "enchantments": [ { "values": [ { "value": "DEXTERITY", "add": 3 } ] } ]
+@@ -542,6 +550,7 @@
+     "points": 3,
+     "purifiable": false,
+     "description": "Your reactions are inhumanly quick.  +15 Speed.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "FAIR_FOLK_NOBLE" ],
+     "threshreq": [ "DEX_UP_NOBLE" ],
+     "prereqs2": [ "PARACLESIAN_STR_DEX_1", "PARACLESIAN_STR_DEX_2" ],
+@@ -552,6 +561,7 @@
+     "id": "INT_UP_NOBLE",
+     "name": { "str": "Wisdom from the Well" },
+     "points": 3,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "description": "Like the legendary salmon who ate the nine acorns, you have gained a plethora of wisdom.  +3 Intelligence.",
+     "category": [ "FAIR_FOLK_NOBLE" ],
+@@ -564,6 +574,7 @@
+     "points": 3,
+     "purifiable": false,
+     "description": "You senses are far more attuned to your surroundings than previously.  +3 Perception.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "FAIR_FOLK_NOBLE" ],
+     "enchantments": [ { "values": [ { "value": "PERCEPTION", "add": 3 } ] } ]
+   },
+@@ -575,6 +586,7 @@
+     "purifiable": false,
+     "description": "From the dreams of mortals, you can spin remnants of fantasy into material substance.  When you sleep near mortals, you have a chance to awaken with some dreamdross nearby.",
+     "prereqs": [ "PARACLESIAN_FAE_SIGHT_1", "PARACLESIAN_FAE_SIGHT_2" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs2": [ "PER_UP_NOBLE" ],
+     "category": [ "FAIR_FOLK_NOBLE" ],
+     "//": "Ideally this would detect even non-allied NPCs nearby instead of just a location where NPCs are likely to be"
+@@ -585,6 +597,7 @@
+     "name": { "str": "Sovereign's Command" },
+     "points": 3,
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Invoke your rights as one of noble birth and exert your authority over the commoner fae, forcing them to obey your commands.  The glamour will only last a short time, and the target is under no obligation to look on your favorably afterwards.",
+     "category": [ "FAIR_FOLK_NOBLE" ],
+     "spells_learned": [ [ "changeling_noble_command_commoners_spell", 1 ] ]
+@@ -596,6 +609,7 @@
+     "points": 3,
+     "purifiable": false,
+     "description": "Glamour a human into defending you for a short period of time.  When the glamour ends, all effects end and the human will not be well-disposed toward you afterwards.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "BEAUTIFUL", "BEAUTIFUL2", "BEAUTIFUL3" ],
+     "prereqs2": [ "CHANGELING_NOBLE_COMMAND_COMMMONERS" ],
+     "category": [ "FAIR_FOLK_NOBLE" ],
+@@ -610,6 +624,7 @@
+     "description": "Your mindset is shifting to the alien morality of those from Under the Hill.  You can control this to some extent, though it may also overtake you in times of pain or stress.",
+     "prereqs": [ "CHANGELING_NOBLE_DREAMWALKER" ],
+     "prereqs2": [ "CHANGELING_NOBLE_CHARM_HUMANS" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "FAIR_FOLK_NOBLE" ],
+     "threshreq": [ "THRESH_FAIR_FOLK_NOBLE" ],
+     "active": true,
+@@ -638,6 +653,7 @@
+     "//": "This and the upgrades below should ideally require you to be unobserved, but having no one nearby will have to suffice for now.",
+     "description": "The brownies are the unassuming crafters of the Fair Folk, and it's easy for you to build and repair things, as long as no one is nearby to watch you do it.",
+     "points": 1,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "prereqs": [ "DEX_UP", "DEX_UP_2", "DEX_UP_3" ],
+     "category": [ "FAIR_FOLK_COMMONER_BROWNIE" ],
+@@ -663,6 +679,7 @@
+     "purifiable": false,
+     "prereqs": [ "BROWNIE_CRAFTING_BONUS" ],
+     "prereqs2": [ "DEX_UP_2", "DEX_UP_3" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "changes_to": [ "BROWNIE_CRAFTING_BONUS3" ],
+     "category": [ "FAIR_FOLK_COMMONER_BROWNIE" ],
+     "enchantments": [
+@@ -685,6 +702,7 @@
+     "points": 1,
+     "purifiable": false,
+     "prereqs": [ "BROWNIE_CRAFTING_BONUS2" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs2": [ "DEX_UP_3" ],
+     "category": [ "FAIR_FOLK_COMMONER_BROWNIE" ],
+     "threshreq": [ "THRESH_FAIR_FOLK_COMMONER_BROWNIE" ],
+@@ -707,6 +725,7 @@
+     "description": "Your appearance hasn't changed, but people don't seem to notice you as much as they used to.  As long as you don't engage in combat, you're easy to overlook.",
+     "points": 3,
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "CHANGELING_INVISIBILITY" ],
+     "changes_to": [ "BROWNIE_EASY_OVERLOOK2" ],
+     "category": [ "FAIR_FOLK_COMMONER_BROWNIE" ],
+@@ -725,6 +744,7 @@
+     "points": 6,
+     "purifiable": false,
+     "prereqs": [ "CHANGELING_INVISIBILITY" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "FAIR_FOLK_COMMONER_BROWNIE" ],
+     "threshreq": [ "THRESH_FAIR_FOLK_COMMONER_BROWNIE" ],
+     "enchantments": [
+@@ -742,6 +762,7 @@
+     "points": 2,
+     "purifiable": false,
+     "changes_to": [ "BROWNIE_COLD_TOLERANCE2" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "FAIR_FOLK_COMMONER_BROWNIE" ],
+     "enchantments": [ { "values": [ { "value": "CLIMATE_CONTROL_HEAT", "add": 25 } ] } ]
+   },
+@@ -753,6 +774,7 @@
+     "points": 4,
+     "purifiable": false,
+     "prereqs": [ "PARACLESIAN_STR_DEX_1" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs2": [ "HIRSUTE_BROWNIE", "BROWNIE_FUR" ],
+     "changes_to": [ "BROWNIE_COLD_TOLERANCE3" ],
+     "category": [ "FAIR_FOLK_COMMONER_BROWNIE" ],
+@@ -765,6 +787,7 @@
+     "description": "Legends say that brownies went about naked clad only in their almost-furry coat, and while you wouldn't go that far, you could wear a swimsuit in a blizzard without much trouble.",
+     "points": 8,
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "PARACLESIAN_STR_DEX_2" ],
+     "prereqs2": [ "BROWNIE_FUR" ],
+     "category": [ "FAIR_FOLK_COMMONER_BROWNIE" ],
+@@ -775,6 +798,7 @@
+     "type": "mutation",
+     "id": "BROWNIE_MAKE_CHEESE_AND_BUTTER",
+     "name": { "str": "Churning As Quick as a Wink" },
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "points": 1,
+     "purifiable": false,
+     "description": "Brownies are famous for their ability to do household chores, and you now have an instinctive understanding of making milk and cheese.",
+@@ -786,6 +810,7 @@
+     "name": { "str": "Threshing through the Night" },
+     "points": 1,
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Brownies are famous for their ability to do household chores, and you now have an instinctive understanding of threshing corn and wheat with only their hands.",
+     "category": [ "FAIR_FOLK_COMMONER_BROWNIE" ]
+   },
+@@ -794,6 +819,7 @@
+     "id": "HIRSUTE_BROWNIE",
+     "copy-from": "HIRSUTE",
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "changes_to": [ "BROWNIE_FUR" ],
+     "category": [ "FAIR_FOLK_COMMONER_BROWNIE" ]
+   },
+@@ -805,6 +831,7 @@
+     "points": 2,
+     "visibility": 6,
+     "ugliness": 2,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "prereqs": [ "HIRSUTE_BROWNIE" ],
+     "category": [ "FAIR_FOLK_COMMONER_BROWNIE" ],
+@@ -814,6 +841,7 @@
+     "type": "mutation",
+     "id": "PER_UP_BROWNIE",
+     "name": { "str": "Seneschal's Gaze" },
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "points": 3,
+     "purifiable": false,
+     "description": "With a few quick glances you can take in the contents of an entire room.  +3 Perception.",
+@@ -826,6 +854,7 @@
+     "id": "INT_UP_BROWNIE",
+     "name": { "str": "Chatelain's Mind" },
+     "points": 2,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "description": "It takes a keen mind to keep a household running smoothly.  +2 Intelligence.",
+     "prereqs": [ "PARACLESIAN_INT_PER_1", "PARACLESIAN_INT_PER_2" ],
+@@ -840,6 +869,7 @@
+     "points": 6,
+     "purifiable": false,
+     "prereqs": [ "BROWNIE_EASY_OVERLOOK" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs2": [ "BROWNIE_CRAFTING_BONUS2", "BROWNIE_CRAFTING_BONUS3" ],
+     "category": [ "FAIR_FOLK_COMMONER_BROWNIE" ],
+     "enchantments": [ { "values": [ { "value": "SPEED", "add": { "math": [ "u_brownie_homebody_speed_bonus" ] } } ] } ]
+@@ -852,6 +882,7 @@
+     "points": 8,
+     "purifiable": false,
+     "prereqs": [ "BROWNIE_HOMEBODY" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "FAIR_FOLK_COMMONER_BROWNIE" ],
+     "threshreq": [ "THRESH_FAIR_FOLK_COMMONER_BROWNIE" ],
+     "enchantments": [
+@@ -880,6 +911,7 @@
+     "name": { "str": "Slip Through the Cracks" },
+     "points": 4,
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "You can tell every nook and cranny of indoor spaces, and know how to quickly get from one place to another.",
+     "prereqs": [ "BROWNIE_HOMEBODY" ],
+     "category": [ "FAIR_FOLK_COMMONER_BROWNIE" ],
+@@ -891,6 +923,7 @@
+     "name": { "str": "Hurry Home" },
+     "points": 8,
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "You can return home from anywhere, as quick as a wink.",
+     "prereqs": [ "BROWNIE_BLINK_INDOORS" ],
+     "category": [ "FAIR_FOLK_COMMONER_BROWNIE" ],
+@@ -905,6 +938,7 @@
+     "purifiable": false,
+     "description": "You are close enough to the birds and beasts that you can speak their language and ask them for aid.",
+     "prereqs": [ "ANIMALEMPATH2" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "FAIR_FOLK_COMMONER_POOKA" ],
+     "spells_learned": [ [ "changeling_pooka_charm_animals_spell", 1 ] ]
+   },
+@@ -917,6 +951,7 @@
+     "description": "Grow an impressive rack of antlers, allowing you to make a headbutt attack but preventing you from wearing a helmet.",
+     "category": [ "FAIR_FOLK_COMMONER_POOKA" ],
+     "active": true,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "activated_is_setup": true,
+     "activated_eocs": [ "EOC_POOKA_ANTLERS_ON" ],
+     "processed_eocs": [ "EOC_POOKA_SHAPESHIFTING_MANA_CHECK" ],
+@@ -928,6 +963,7 @@
+     "name": { "str": "Curled Horns (Shapeshift)" },
+     "points": 2,
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Grow a set of spiraling curled horns, allowing you to make a headbutt attack but preventing you from wearing a helmet.",
+     "category": [ "FAIR_FOLK_COMMONER_POOKA" ],
+     "active": true,
+@@ -944,6 +980,7 @@
+     "purifiable": false,
+     "description": "Grow a set of sharp fangs, allowing you to make a bite attack.",
+     "category": [ "FAIR_FOLK_COMMONER_POOKA" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "changes_to": [ "POOKA_SABER_TEETH" ],
+     "active": true,
+     "activated_is_setup": true,
+@@ -957,6 +994,7 @@
+     "name": { "str": "Vicious Fangs (Shapeshift)" },
+     "points": 2,
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Grow a set of long, saber-like fangs, preventing you from wearing mouth gear but allowing you to make rending bite attacks.",
+     "category": [ "FAIR_FOLK_COMMONER_POOKA" ],
+     "prereqs": [ "POOKA_FANGS" ],
+@@ -974,6 +1012,7 @@
+     "purifiable": false,
+     "description": "Change your ears into the ears of a wolf, granting you increased hearing.",
+     "category": [ "FAIR_FOLK_COMMONER_POOKA" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "active": true,
+     "activated_is_setup": true,
+     "activated_eocs": [ "EOC_POOKA_WOLF_EARS_ON" ],
+@@ -989,6 +1028,7 @@
+     "description": "Change your ears into the ears of a great cat, granting you increased hearing.",
+     "category": [ "FAIR_FOLK_COMMONER_POOKA" ],
+     "active": true,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "activated_is_setup": true,
+     "activated_eocs": [ "EOC_POOKA_FELINE_EARS_ON" ],
+     "processed_eocs": [ "EOC_POOKA_SHAPESHIFTING_MANA_CHECK" ],
+@@ -1004,6 +1044,7 @@
+     "category": [ "FAIR_FOLK_COMMONER_POOKA" ],
+     "changes_to": [ "POOKA_STAINLESS_CLAWS" ],
+     "active": true,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "activated_is_setup": true,
+     "activated_eocs": [ "EOC_POOKA_CLAWS_ON" ],
+     "processed_eocs": [ "EOC_POOKA_SHAPESHIFTING_MANA_CHECK" ],
+@@ -1018,6 +1059,7 @@
+     "description": "Grow a powerful set of claws, nearly as hard as steel, greatly improving your unarmed damage if you aren't wearing gloves.",
+     "category": [ "FAIR_FOLK_COMMONER_POOKA" ],
+     "prereqs": [ "POOKA_CLAWS" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "active": true,
+     "activated_is_setup": true,
+     "activated_eocs": [ "EOC_POOKA_STAINLESS_CLAWS_ON" ],
+@@ -1034,6 +1076,7 @@
+     "category": [ "FAIR_FOLK_COMMONER_POOKA" ],
+     "active": true,
+     "activated_is_setup": true,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "activated_eocs": [ "EOC_POOKA_BIRD_WINGS_ON" ],
+     "processed_eocs": [ "EOC_POOKA_SHAPESHIFTING_MANA_CHECK" ],
+     "deactivated_eocs": [ "EOC_POOKA_BIRD_WINGS_OFF" ]
+@@ -1044,6 +1087,7 @@
+     "name": { "str": "Thick Fur (Shapeshift)" },
+     "points": 2,
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Grow a coat of thick fur, keeping you warm in the winter and protecting you from attacks.",
+     "category": [ "FAIR_FOLK_COMMONER_POOKA" ],
+     "active": true,
+@@ -1057,6 +1101,7 @@
+     "id": "POOKA_CHITIN",
+     "name": { "str": "Chitin Carapace (Shapeshift)" },
+     "points": 2,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "description": "Grow an armored suit of chitin, protecting you and making your punches hit harder.",
+     "category": [ "FAIR_FOLK_COMMONER_POOKA" ],
+@@ -1075,6 +1120,7 @@
+     "description": "Grow paws and animal-like legs, allowing you to run much faster on all fours, but preventing you from wearing shoes or gloves.",
+     "category": [ "FAIR_FOLK_COMMONER_POOKA" ],
+     "active": true,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "activated_is_setup": true,
+     "activated_eocs": [ "EOC_POOKA_QUADRUPED_ON" ],
+     "processed_eocs": [ "EOC_POOKA_SHAPESHIFTING_MANA_CHECK" ],
+@@ -1086,6 +1132,7 @@
+     "id": "POOKA_QUADRUPED_TRAITS",
+     "name": { "str": "Quadruped" },
+     "points": 2,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "visibility": 8,
+     "ugliness": 6,
+@@ -1120,6 +1167,7 @@
+     "description": "Grow strong frog- or cat-like legs, allowing you to leap great distances.",
+     "category": [ "FAIR_FOLK_COMMONER_POOKA" ],
+     "active": true,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "activated_is_setup": true,
+     "activated_eocs": [ "EOC_POOKA_LEAPING_LEGS_ON" ],
+     "processed_eocs": [ "EOC_POOKA_SHAPESHIFTING_MANA_CHECK" ],
+@@ -1135,6 +1183,7 @@
+     "category": [ "FAIR_FOLK_COMMONER_POOKA" ],
+     "active": true,
+     "activated_is_setup": true,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "activated_eocs": [ "EOC_POOKA_SKUNK_TAIL_ON" ],
+     "processed_eocs": [ "EOC_POOKA_SHAPESHIFTING_MANA_CHECK" ],
+     "deactivated_eocs": [ "EOC_POOKA_SKUNK_TAIL_OFF" ]
+@@ -1165,6 +1214,7 @@
+     "purifiable": false,
+     "description": "Grow the tail of a wolf, making it harder to wear pants but improving your balance.",
+     "category": [ "FAIR_FOLK_COMMONER_POOKA" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "active": true,
+     "activated_is_setup": true,
+     "activated_eocs": [ "EOC_POOKA_WOLF_TAIL_ON" ],
+@@ -1178,6 +1228,7 @@
+     "points": 2,
+     "purifiable": false,
+     "description": "Grow the tail of a cat, making it harder to wear pants but improving your balance.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "FAIR_FOLK_COMMONER_POOKA" ],
+     "active": true,
+     "activated_is_setup": true,
+@@ -1191,6 +1242,7 @@
+     "name": { "str": "Spiked Tail (Shapeshift)" },
+     "points": 2,
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Grow the tail of a scorpion, making it harder to wear pants but allowing you to attack with the stinger.",
+     "category": [ "FAIR_FOLK_COMMONER_POOKA" ],
+     "active": true,
+@@ -1206,6 +1258,7 @@
+     "points": 2,
+     "purifiable": false,
+     "description": "Even when not shapeshifted you can bring part of a wild animal's strength to bear.  +2 Strength.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "PARACLESIAN_STR_DEX_1", "PARACLESIAN_STR_DEX_2" ],
+     "category": [ "FAIR_FOLK_COMMONER_POOKA" ],
+     "enchantments": [ { "values": [ { "value": "STRENGTH", "add": 2 } ] } ]
+@@ -1219,6 +1272,7 @@
+     "description": "You have the quick reactions of a wild animal.  +3 Dexterity.",
+     "prereqs": [ "PARACLESIAN_STR_DEX_1", "PARACLESIAN_STR_DEX_2" ],
+     "category": [ "FAIR_FOLK_COMMONER_POOKA" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "enchantments": [ { "values": [ { "value": "DEXTERITY", "add": 3 } ] } ]
+   },
+   {
+@@ -1227,6 +1281,7 @@
+     "name": { "str": "Initiate of Forms" },
+     "points": 2,
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "You are getting better at shapeshifting and are able to maintain one more simultaneous shapeshift without drawing on your mana.",
+     "changes_to": [ "POOKA_SHAPESHIFT_GOOD2" ],
+     "category": [ "FAIR_FOLK_COMMONER_POOKA" ]
+@@ -1238,6 +1293,7 @@
+     "points": 4,
+     "purifiable": false,
+     "description": "You are getting much better at shapeshifting and are able to maintain two more simultaneous shapeshifts without drawing on your mana.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "POOKA_SHAPESHIFT_GOOD" ],
+     "changes_to": [ "POOKA_SHAPESHIFT_GOOD3" ],
+     "category": [ "FAIR_FOLK_COMMONER_POOKA" ]
+@@ -1249,6 +1305,7 @@
+     "points": 6,
+     "purifiable": false,
+     "description": "You are a master of shapeshifting and are able to maintain four more simultaneous shapeshifts without drawing on your mana.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "POOKA_SHAPESHIFT_GOOD2" ],
+     "category": [ "FAIR_FOLK_COMMONER_POOKA" ],
+     "threshreq": [ "THRESH_FAIR_FOLK_COMMONER_POOKA" ]
+@@ -1260,6 +1317,7 @@
+     "points": 6,
+     "purifiable": false,
+     "description": "This gives you access to the full shapeshift traits.  You should never seen it.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "POOKA_SHAPESHIFT_GOOD2", "POOKA_SHAPESHIFT_GOOD3" ],
+     "player_display": false,
+     "category": [ "FAIR_FOLK_COMMONER_POOKA" ],
+@@ -1356,6 +1414,7 @@
+     "points": 3,
+     "purifiable": false,
+     "description": "You're getting used to moving and reacting like an animal.  When without weapons or armor and using your gifts of shapeshifting, your natural attacks do more damage.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "POOKA_ANTLERS", "POOKA_HORNS", "POOKA_FANGS", "POOKA_SABER_TEETH" ],
+     "prereqs2": [ "POOKA_CLAWS", "POOKA_STAINLESS_CLAWS", "POOKA_TAIL_STING" ],
+     "category": [ "FAIR_FOLK_COMMONER_POOKA" ],
+@@ -1399,6 +1458,7 @@
+     "purifiable": false,
+     "description": "The best defense is not getting hit, especially if you're a wild animal.  When using your shapeshifting and not wearing armor or using a weapon, you gain a bonus to your dodging.",
+     "prereqs": [ "POOKA_UNARMED_ATTACK_BONUSES" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "FAIR_FOLK_COMMONER_POOKA" ],
+     "enchantments": [
+       {
+@@ -1514,6 +1574,7 @@
+     "points": 3,
+     "purifiable": false,
+     "description": "Your movements are graceful whether on land or in the water.  +3 Dexterity.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "PARACLESIAN_STR_DEX_1", "PARACLESIAN_STR_DEX_2" ],
+     "prereqs2": [ "SELKIE_WATERMOVE" ],
+     "category": [ "FAIR_FOLK_COMMONER_SELKIE" ],
+@@ -1526,6 +1587,7 @@
+     "points": 3,
+     "purifiable": false,
+     "description": "Your sight is keen whether in or out of the water.  +2 Perception.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "PARACLESIAN_INT_PER_1", "PARACLESIAN_INT_PER_2" ],
+     "category": [ "FAIR_FOLK_COMMONER_SELKIE" ],
+     "enchantments": [ { "values": [ { "value": "PERCEPTION", "add": 2 } ] } ]
+@@ -1536,6 +1598,7 @@
+     "name": { "str": "Thoughts like Clear Water" },
+     "points": 2,
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Your mind flows easily from topic to topic while remembering the important details.  +2 Intelligence.",
+     "prereqs": [ "PARACLESIAN_INT_PER_1", "PARACLESIAN_INT_PER_2" ],
+     "category": [ "FAIR_FOLK_COMMONER_SELKIE" ],
+@@ -1546,6 +1609,7 @@
+     "id": "SELKIE_BEGUILMENT",
+     "name": { "str": "Beguilement" },
+     "points": 3,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "description": "Glamour a human into defending you for a short period of time.  When the glamour ends, all effects end and the human will not be well-disposed toward you afterwards.",
+     "prereqs": [ "BEAUTIFUL", "BEAUTIFUL2", "BEAUTIFUL3" ],
+@@ -1557,6 +1621,7 @@
+     "id": "SELKIE_FOG_CLOAK",
+     "name": { "str": "Cloak of Fog" },
+     "points": 2,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "description": "Surround yourself with a thick fog, obscuring your position.",
+     "category": [ "FAIR_FOLK_COMMONER_SELKIE" ],
+@@ -1571,6 +1636,7 @@
+     "description": "Call up a thick mist, shrouding the nearby landscape.",
+     "prereqs": [ "SELKIE_FOG_CLOAK" ],
+     "prereqs2": [ "PARACLESIAN_INT_PER_1", "PARACLESIAN_INT_PER_2" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "FAIR_FOLK_COMMONER_SELKIE" ],
+     "spells_learned": [ [ "selkie_change_weather_dense_fog_spell", 1 ] ]
+   },
+@@ -1579,6 +1645,7 @@
+     "id": "SELKIE_CHANGE_WEATHER_RAIN",
+     "name": { "str": "Aria of the Droplets" },
+     "points": 3,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "description": "Call a rain shower, letting the rains water the earth.",
+     "prereqs": [ "SELKIE_CHANGE_WEATHER_DENSE_FOG" ],
+@@ -1591,6 +1658,7 @@
+     "id": "SELKIE_CHANGE_WEATHER_RAINSTORM",
+     "name": { "str": "Canticle of Rainstorms" },
+     "points": 3,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "description": "Call a heavy rainstorm, soaking everything.",
+     "prereqs": [ "SELKIE_CHANGE_WEATHER_RAIN" ],
+@@ -1607,6 +1675,7 @@
+     "prereqs": [ "SELKIE_CHANGE_WEATHER_RAINSTORM" ],
+     "category": [ "FAIR_FOLK_COMMONER_SELKIE" ],
+     "threshreq": [ "THRESH_FAIR_FOLK_COMMONER_SELKIE" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "spells_learned": [ [ "selkie_change_weather_lightningstorm_spell", 1 ] ]
+   },
+   {
+@@ -1619,7 +1688,7 @@
+     "category": [ "FAIR_FOLK_COMMONER_SELKIE" ],
+     "changes_to": [ "SELKIE_BREATHING_WATER2" ],
+     "types": [ "GILLS" ],
+-    "flags": [ "GILLS" ]
++    "flags": [ "GILLS", "EXCLUDE_FROM_ANY" ]
+   },
+   {
+     "type": "mutation",
+@@ -1631,7 +1700,7 @@
+     "prereqs": [ "SELKIE_BREATHING_WATER" ],
+     "category": [ "FAIR_FOLK_COMMONER_SELKIE" ],
+     "types": [ "GILLS" ],
+-    "flags": [ "GILLS" ],
++    "flags": [ "GILLS", "EXCLUDE_FROM_ANY" ],
+     "wet_protection": [
+       { "part": "torso", "good": 10 },
+       { "part": "head", "good": 10 },
+@@ -1654,6 +1723,7 @@
+     "purifiable": false,
+     "description": "Falling asleep underwater is easy for you, and you spend less time asleep when you rest there.",
+     "prereqs2": [ "DEX_UP_SELKIE" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "FAIR_FOLK_COMMONER_SELKIE" ],
+     "comfort": [
+       {
+@@ -1683,7 +1753,7 @@
+     "description": "Your hands and feet haven't changed at all, but they seem to be much better at swimming than before.  You gain a speed bonus when in water, increased when not wearing shoes.",
+     "prereqs": [ "SELKIE_BREATHING_WATER", "SELKIE_BREATHING_WATER2" ],
+     "category": [ "FAIR_FOLK_COMMONER_SELKIE" ],
+-    "flags": [ "WEBBED_HANDS", "WEBBED_FEET" ]
++    "flags": [ "WEBBED_HANDS", "WEBBED_FEET", "EXCLUDE_FROM_ANY" ]
+   },
+   {
+     "type": "mutation",
+@@ -1694,6 +1764,7 @@
+     "description": "You are a master of meteorological enchantments, and your weather manipulations will last much longer.",
+     "prereqs": [ "SELKIE_CHANGE_WEATHER_RAINSTORM" ],
+     "prereqs2": [ "PARACLESIAN_INT_PER_1", "PARACLESIAN_INT_PER_2" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "FAIR_FOLK_COMMONER_SELKIE" ],
+     "threshreq": [ "THRESH_FAIR_FOLK_COMMONER_SELKIE" ]
+   },
+@@ -1703,6 +1774,7 @@
+     "name": { "str": "The One Who Knocks" },
+     "points": 3,
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Create a loud knocking sound within the glamour's range, to distract or lure your enemies away.",
+     "category": [ "FAIR_FOLK_COMMONER_TROW" ],
+     "spells_learned": [ [ "trow_make_noise_spell", 1 ] ]
+@@ -1712,6 +1784,7 @@
+     "id": "TROW_STONE_FISTS",
+     "name": { "str": "Fists of Stone" },
+     "points": 4,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "visibility": 0,
+     "ugliness": 0,
+@@ -1726,6 +1799,7 @@
+     "id": "TROW_LESS_METABOLISM_UNDERGROUND",
+     "name": { "str": "Stone-Eater" },
+     "points": 4,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "visibility": 0,
+     "ugliness": 0,
+     "purifiable": false,
+@@ -1750,6 +1824,7 @@
+     "name": { "str": "Deep-Delver" },
+     "points": 4,
+     "visibility": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "ugliness": 0,
+     "purifiable": false,
+     "description": "Once you begin mining, you can do it for hours without rest or sleep.  You need neither food nor drink nor rest for as long as you continue mining.",
+@@ -1766,6 +1841,7 @@
+     "purifiable": false,
+     "description": "While on rock or underground, you seem to subtly blend into your surroundings.  You are harder to spot on rocks or underground.",
+     "prereqs": [ "IERDE_SKIN_2" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "FAIR_FOLK_COMMONER_TROW" ],
+     "enchantments": [
+       {
+@@ -1800,6 +1876,7 @@
+     "name": { "str": "Resilience of the Stones" },
+     "points": 4,
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "You are as hardy as the rock.  When underground, you suffer much less pain.",
+     "types": [ "PAIN" ],
+     "prereqs": [ "PAINRESIST" ],
+@@ -1819,6 +1896,7 @@
+     "name": { "str": "Shaping the Tears" },
+     "points": 4,
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "You have learned the secrets of forging moon's tears.  Sometimes in your dreams, a new recipe might be revealed to you.",
+     "prereqs2": [ "STR_UP_2", "STR_UP_3", "STR_UP_4" ],
+     "category": [ "FAIR_FOLK_COMMONER_TROW" ]
+@@ -1833,6 +1911,7 @@
+     "prereqs": [ "PAINRESIST_TROW" ],
+     "prereqs2": [ "STR_UP_3", "STR_UP_4" ],
+     "category": [ "FAIR_FOLK_COMMONER_TROW" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "threshreq": [ "THRESH_FAIR_FOLK_COMMONER_TROW" ],
+     "enchantments": [
+       {
+@@ -1849,6 +1928,7 @@
+     "points": 2,
+     "purifiable": false,
+     "description": "Your sharp eyes can pierce the darkness.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "changes_to": [ "FAE_NIGHTVISION2" ],
+     "category": [
+       "FAIR_FOLK_NOBLE",
+@@ -1865,6 +1945,7 @@
+     "name": { "str": "Pierce the Shadows" },
+     "points": 2,
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Whether woods under trees or the cavern depths, you can see through the murk.",
+     "prereqs": [ "FAE_NIGHTVISION" ],
+     "category": [ "FAIR_FOLK_COMMONER_POOKA", "FAIR_FOLK_COMMONER_TROW" ],
+@@ -1876,6 +1957,7 @@
+     "id": "CHANGELING_DISGUISE_AS_NATURE",
+     "name": { "str": "None Here but the Stones" },
+     "points": 2,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "description": "The Fair Folk can remain hidden among rocks or trees or whispers of wind, and now you can too.",
+     "category": [
+@@ -1894,6 +1976,7 @@
+     "points": 6,
+     "purifiable": false,
+     "description": "Like the Fair Folk of legend, you can remain unseen when you wish.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "CHANGELING_DISGUISE_AS_NATURE" ],
+     "category": [
+       "FAIR_FOLK_NOBLE",
+@@ -1918,6 +2001,7 @@
+     "points": 8,
+     "purifiable": false,
+     "description": "The Fair Folk dance across realities, avoiding the notice of the vast and timeless forces that overshadow existence.  This glamour will protect you from a variety of deleterious otherworldly afflictions.  It must be applied before exposure.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "CHANGELING_INVISIBILITY" ],
+     "category": [
+       "FAIR_FOLK_NOBLE",
+@@ -1939,6 +2023,7 @@
+     "type": "mutation",
+     "id": "CHANGELING_SUMMON_WILL_O_THE_WISPS",
+     "name": { "str": "Call Will o' the Wisp" },
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "points": 2,
+     "purifiable": false,
+     "description": "You can conjure up bobbing lights in the distance that will lead your enemies astray.",
+@@ -1975,7 +2060,7 @@
+       "THRESH_FAIR_FOLK_COMMONER_SELKIE",
+       "THRESH_FAIR_FOLK_COMMONER_TROW"
+     ],
+-    "flags": [ "MEND_ALL" ]
++    "flags": [ "MEND_ALL", "EXCLUDE_FROM_ANY" ]
+   },
+   {
+     "type": "mutation",
+@@ -1985,6 +2070,7 @@
+     "purifiable": false,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Upon gaining this ability the Selkie gains the ability to grow a goblin fruit when near water or under the rain.",
+     "category": [ "FAIR_FOLK_COMMONER_SELKIE" ],
+     "spells_learned": [ [ "selkie_cultivate_goblin_fruit", 1 ] ]
+@@ -1997,6 +2083,7 @@
+     "purifiable": false,
+     "visibility": 0,
+     "ugliness": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Upon gaining this ability the Brownie gains the ability to grow a goblin fruit when indoors and unobserved.",
+     "category": [ "FAIR_FOLK_COMMONER_BROWNIE" ],
+     "spells_learned": [ [ "brownie_cultivate_goblin_fruit", 1 ] ]
+@@ -2011,6 +2098,7 @@
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Pooka gains the ability to grow a goblin fruit when near animals.",
+     "category": [ "FAIR_FOLK_COMMONER_POOKA" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "spells_learned": [ [ "pooka_cultivate_goblin_fruit", 1 ] ]
+   },
+   {
+@@ -2020,6 +2108,7 @@
+     "points": 3,
+     "purifiable": false,
+     "visibility": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Trow gains the ability to grow a goblin fruit when underground or at night.",
+     "category": [ "FAIR_FOLK_COMMONER_TROW" ],
+@@ -2032,6 +2121,7 @@
+     "points": 3,
+     "purifiable": false,
+     "visibility": 0,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "ugliness": 0,
+     "description": "Upon gaining this ability the Noble gains the ability to grow a goblin fruit when near humans or Fae.",
+     "category": [ "FAIR_FOLK_NOBLE" ],
+diff --git a/data/mods/Xedra_Evolved/mutations/temporary.json b/data/mods/Xedra_Evolved/mutations/temporary.json
+index e1d11129c024..2d42fd3b3a3d 100644
+--- a/data/mods/Xedra_Evolved/mutations/temporary.json
++++ b/data/mods/Xedra_Evolved/mutations/temporary.json
+@@ -8,6 +8,7 @@
+     "visibility": 10,
+     "ugliness": 8,
+     "mixed_effect": true,
++    "valid": false,
+     "description": "Eating that goblin fruit has made you grow to enormous size!",
+     "flags": [ "TEMPORARY_SHAPESHIFT", "SHAPESHIFT_SIZE_HUGE" ],
+     "restricts_gear": [ "torso", "leg_l", "leg_r", "arm_l", "arm_r", "hand_l", "hand_r", "head", "foot_l", "foot_r" ],
+diff --git a/data/mods/Xedra_Evolved/mutations/xe_lilin.json b/data/mods/Xedra_Evolved/mutations/xe_lilin.json
+index 48df3e62aa33..c031c3231baa 100644
+--- a/data/mods/Xedra_Evolved/mutations/xe_lilin.json
++++ b/data/mods/Xedra_Evolved/mutations/xe_lilin.json
+@@ -81,6 +81,7 @@
+     "starting_trait": false,
+     "purifiable": false,
+     "prereqs": [ "LILIN_DRAIN_RUACH_MELEE" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "changes_to": [ "LILIN_DRAIN_RUACH_LONG_DISTANCE" ],
+     "category": [ "LILIN" ],
+     "spells_learned": [ [ "lilin_drain_ruach_short_ranged_spell", 1 ], [ "lilin_drain_ruach_melee_spell", 1 ] ]
+@@ -94,6 +95,7 @@
+     "starting_trait": false,
+     "purifiable": false,
+     "prereqs": [ "LILIN_DRAIN_RUACH_DISTANCE" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "LILIN" ],
+     "threshreq": [ "THRESH_LILIN" ],
+     "spells_learned": [ [ "lilin_drain_ruach_long_ranged_spell", 1 ], [ "lilin_drain_ruach_melee_spell", 1 ] ]
+@@ -105,6 +107,7 @@
+     "points": 2,
+     "purifiable": false,
+     "description": "In sleep, a person's defenses are down and it is easier for the things in the night to prey upon them.  You gain additional ruach from sleeping targets.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "LILIN_SLEEP_EASY_DURING_DAY" ],
+     "prereqs2": [ "LILIN_ATTRIBUTE_BONUSES_PERCEPTION" ],
+     "category": [ "LILIN" ]
+@@ -115,6 +118,7 @@
+     "name": { "//~": "This is a reference to Job 22:14", "str": "Thick Clouds A Covering" },
+     "points": 2,
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Call up thick clouds of fog, allowing you to hide from your enemies.  This power <color_green>lasts longer</color> when closer to the new moon.",
+     "category": [ "LILIN" ],
+     "spells_learned": [ [ "lilin_change_weather_fog_spell", 1 ] ]
+@@ -128,7 +132,7 @@
+     "description": "With a baleful gaze and a heart full of malice, curse a single target with misfortune.",
+     "category": [ "LILIN" ],
+     "spells_learned": [ [ "lilin_evil_eye_spell", 1 ] ],
+-    "flags": [ "EVIL_EYE_IMMUNE" ]
++    "flags": [ "EVIL_EYE_IMMUNE", "EXCLUDE_FROM_ANY" ]
+   },
+   {
+     "type": "mutation",
+@@ -138,6 +142,7 @@
+     "purifiable": false,
+     "description": "Let out a piercing cry, disorienting both enemies and allies nearby.",
+     "prereqs": [ "LILIN_THE_EVIL_EYE" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs2": [ "LILIN_NIGHT_VISION", "LILIN_NIGHT_VISION_UPGRADE" ],
+     "category": [ "LILIN" ],
+     "spells_learned": [ [ "lilin_aoe_daze_spell", 1 ] ]
+@@ -151,6 +156,7 @@
+     "starting_trait": false,
+     "purifiable": false,
+     "active": true,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "activated_is_setup": true,
+     "prereqs": [ "LILIN_HOLD_MORE_RUACH_2", "LILIN_HOLD_MORE_RUACH_3" ],
+     "prereqs2": [ "LILIN_AVOID_SLEEP" ],
+@@ -164,6 +170,7 @@
+     "id": "LILIN_SILENT_AT_NIGHT",
+     "name": { "//~": "This is a reference to Samuel 2:9", "str": "Silent in Darkness" },
+     "description": "When shrouded in shadows, you make as little noise as one.  Your movement is fully silent at night unless you're out of ruach.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "points": 2,
+     "starting_trait": false,
+     "purifiable": false,
+@@ -181,6 +188,7 @@
+     "purifiable": false,
+     "name": { "//~": "This is a reference to Genesis 1:5", "str": "And There Was Evening" },
+     "points": 2,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "You were born to walk the night, and have a much easier time sleeping during the day.",
+     "category": [ "LILIN" ],
+     "enchantments": [ { "condition": "is_day", "values": [ { "value": "SLEEPY", "add": 50 } ] } ]
+@@ -189,6 +197,7 @@
+     "type": "mutation",
+     "id": "LILIN_AVOID_SLEEP",
+     "name": { "//~": "This is a reference to Psalms 121:4", "str": "Neither Sleep Nor Slumber" },
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "points": 4,
+     "purifiable": false,
+     "description": "While sleep is restful, the ruach you gain fills you with more energy than even a good night's rest.  You may spend ruach to alleviate your sleepiness.",
+@@ -201,6 +210,7 @@
+     "id": "LILIN_BONUS_PERSUASION",
+     "name": { "//~": "This is a reference to Proverbs 5:3", "str": "Smoother than Oil" },
+     "points": 2,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "description": "Your presence is intoxicating, and humans have a hard time resisting your charms.  You gain a bonus to your persuasion chance as long as you aren't empty of ruach.",
+     "prereqs": [ "PRETTY", "BEAUTIFUL" ],
+@@ -218,6 +228,7 @@
+     "name": { "//~": "This is a reference to Exodus 20:16", "str": "The False Witness" },
+     "points": 2,
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "You have a much easier time spinning lies and making people believe them.  You gain a bonus to your lying chance as long as you aren't empty of ruach.",
+     "prereqs": [ "PRETTY", "BEAUTIFUL" ],
+     "category": [ "LILIN" ],
+@@ -236,6 +247,7 @@
+     "purifiable": false,
+     "description": "You can temporarily beguile a single human, fey, or avian target, causing them to stand senseless or wander in a daze.  Any damage will bring the target out of their trance.",
+     "prereqs": [ "LILIN_BONUS_PERSUASION" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs2": [ "LILIN_TEMPORARY_GLORIOUS", "LILIN_TEMPORARY_GLORIOUS_2" ],
+     "category": [ "LILIN" ],
+     "spells_learned": [ [ "lilin_mesmerize_target_spell", 1 ] ]
+@@ -250,7 +262,7 @@
+     "description": "Your body has now stopped aging, massively extending your longevity.  You can still be killed but as long as your body can heal, all your wounds will eventually fully heal no matter how severe they are.",
+     "prereqs": [ "LILIN_DRAIN_RUACH_DISTANCE", "LILIN_DRAIN_RUACH_LONG_DISTANCE" ],
+     "category": [ "LILIN" ],
+-    "flags": [ "MEND_ALL" ]
++    "flags": [ "MEND_ALL", "EXCLUDE_FROM_ANY" ]
+   },
+   {
+     "type": "mutation",
+@@ -261,6 +273,7 @@
+     "description": "With eternal youth comes the strength to endure past anything one could face.  Your speed won't be lower than its default as long as you have some ruach in you.",
+     "prereqs": [ "LILIN_ETERNAL_YOUTH" ],
+     "category": [ "LILIN" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "enchantments": [
+       {
+         "condition": { "math": [ "u_vitamin('lilin_ruach_vitamin')", ">=", "1" ] },
+@@ -274,6 +287,7 @@
+     "name": { "str": "Unleash the Night-Wind" },
+     "points": 4,
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "You may unleash a foul miasma on your enemies, sickening them.",
+     "prereqs": [ "DISRESISTANT", "DISIMMUNE" ],
+     "prereqs2": [ "LILIN_DRAIN_RUACH_DISTANCE", "LILIN_DRAIN_RUACH_LONG_DISTANCE" ],
+@@ -292,6 +306,7 @@
+     "purifiable": false,
+     "description": "With your power over plague comes the ability to alleviate sickness as well.  You may touch a target and cure minor illnesses as well as pause any infections they have in their tracks.  While this power is in effect, the target gains a bonus to their chance of recovery.",
+     "prereqs": [ "LILIN_AOE_LINE_DISEASE" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "LILIN" ],
+     "spells_learned": [ [ "lilin_resist_infections_spell", 1 ] ]
+   },
+@@ -304,6 +319,7 @@
+     "mixed_effect": true,
+     "description": "You may greatly enhance the power of the miasma from Unleash the Night-Wind, doing serious damage and crippling your target.  However, mortals who spend too long in your presence have a chance of falling ill.",
+     "prereqs": [ "LILIN_AOE_LINE_DISEASE" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs2": [ "LILIN_STEALTH_MODIFIER_IN_DARKNESS" ],
+     "category": [ "LILIN" ],
+     "spells_learned": [ [ "lilin_aoe_line_disease_spell", 1 ], [ "lilin_disease_enhancement_damage_spell", 1 ] ]
+@@ -314,6 +330,7 @@
+     "name": { "str": "Dwelling in Deep Darkness" },
+     "points": 4,
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "You may cut a single target off from light, completely blinding them.  You may only do this at night, and only indoors or out in the wilderness.",
+     "prereqs": [ "LILIN_THE_EVIL_EYE" ],
+     "category": [ "LILIN" ],
+@@ -330,6 +347,7 @@
+     "prereqs2": [ "LILIN_BONUS_PERSUASION" ],
+     "category": [ "LILIN" ],
+     "changes_to": [ "LILIN_TEMPORARY_GLORIOUS_2" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "active": true,
+     "activated_is_setup": true,
+     "activation_msg": "",
+@@ -348,6 +366,7 @@
+     "prereqs2": [ "LILIN_LIMB_SCORE_BONUSES_AT_NIGHT" ],
+     "category": [ "LILIN" ],
+     "threshreq": [ "THRESH_LILIN" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "active": true,
+     "activated_is_setup": true,
+     "activation_msg": "",
+@@ -361,6 +380,7 @@
+     "name": { "str": "Might of the Nephilim" },
+     "description": "Like the monstrous children of angels and humans, your prowess surpasses mortal limits.  Activate this trait to empower yourself.",
+     "points": 4,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "category": [ "LILIN" ],
+     "active": true,
+@@ -376,6 +396,7 @@
+     "description": "Adds a Strength Bonus to Might of the Nephilim.  Should not be player-visible.",
+     "points": 2,
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "player_display": false,
+     "prereqs": [ "LILIN_ATTRIBUTE_BONUSES" ],
+     "category": [ "LILIN" ]
+@@ -388,6 +409,7 @@
+     "points": 3,
+     "purifiable": false,
+     "prereqs": [ "LILIN_ATTRIBUTE_BONUSES_STRENGTH" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs2": [ "LILIN_DRAIN_RUACH_DISTANCE", "LILIN_DRAIN_RUACH_LONG_DISTANCE" ],
+     "category": [ "LILIN" ],
+     "//": "Use a more appropriate damage type once enchantments support custom damage types. Also, a light level check wound be better than is_day/is_outside",
+@@ -478,6 +500,7 @@
+     "id": "LILIN_ATTRIBUTE_BONUSES_DEXTERITY",
+     "name": { "str": "The Leaping Faun" },
+     "description": "Adds a Dexterity/Dodge Bonus to Might of the Nephilim.  Should not be player-visible.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "points": 2,
+     "purifiable": false,
+     "player_display": false,
+@@ -491,6 +514,7 @@
+     "description": "With an expenditure of ruach you can drastically enhance your speed for a short period of time.",
+     "points": 4,
+     "starting_trait": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "prereqs": [ "LILIN_ATTRIBUTE_BONUSES_DEXTERITY" ],
+     "prereqs2": [ "DEFT" ],
+@@ -502,6 +526,7 @@
+     "id": "LILIN_UNCANNY_DODGE_WHILE_REAPING",
+     "name": { "str": "From Shadow to Shadow" },
+     "description": "You can leap away from attacks like shadows dancing in candlelight.  You gain Uncanny Dodge while under the effects of Reaping the Whirlwind.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "points": 6,
+     "starting_trait": false,
+     "purifiable": false,
+@@ -515,6 +540,7 @@
+     "name": { "str": "And All the People Saw the Sounds" },
+     "description": "Adds a Perception Bonus to Might of the Nephilim.  Should not be player-visible.",
+     "points": 2,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "player_display": false,
+     "prereqs": [ "LILIN_ATTRIBUTE_BONUSES" ],
+@@ -527,6 +553,7 @@
+     "description": "Your eyes have adapted to the darkness of the night, allowing you to see further through the shadows.  This is most effective out under the moon but still has an effect indoors.",
+     "points": 3,
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "changes_to": [ "LILIN_NIGHT_VISION_UPGRADE" ],
+     "prereqs": [ "LILIN_ATTRIBUTE_BONUSES_PERCEPTION" ],
+     "prereqs2": [ "LILIN_THE_EVIL_EYE" ],
+@@ -553,6 +580,7 @@
+     "description": "The owl is a symbol of wisdom in culture after culture, and you are the heir to that wisdom.  You find it easier to learn things, and even easier the more ruach you're holding on to.",
+     "points": 1,
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "LILIN_SLEEP_EASY_DURING_DAY" ],
+     "category": [ "LILIN" ],
+     "enchantments": [
+@@ -580,6 +608,7 @@
+     "purifiable": false,
+     "prereqs": [ "LILIN_GAIN_MORE_FOCUS" ],
+     "prereqs2": [ "LILIN_NIGHT_VISION", "LILIN_NIGHT_VISION_UPGRADE" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "LILIN" ],
+     "enchantments": [
+       {
+@@ -595,6 +624,7 @@
+     "description": "You are at home in the darkness and it clings to you to cover your movements.  In a half- or smaller moon, and when out of the daylight, it is harder for your enemies to spots you.  However, infused with plague as you are, mortals who spend too long in your presence have a chance of falling ill.",
+     "points": 3,
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "mixed_effect": true,
+     "prereqs": [ "LILIN_AVOID_SLEEP" ],
+     "category": [ "LILIN" ],
+@@ -637,6 +667,7 @@
+     "id": "LILIN_RESIST_COLD",
+     "name": { "//~": "This is a reference to Psalm 147:17", "str": "Stand Before the Cold" },
+     "description": "As a hunter in the night, you are well-conditioned to the cold after the sun goes down.  You are resistant to chill temperatures, and more so the more ruach you have.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "points": 2,
+     "starting_trait": false,
+     "purifiable": false,
+@@ -657,6 +688,7 @@
+     "starting_trait": false,
+     "purifiable": false,
+     "mixed_effect": true,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "changes_to": [ "LILIN_REDUCED_NEEDS_WITH_RUACH_AND_KCAL_DRAIN" ],
+     "prereqs": [ "LILIN_ATTRIBUTE_BONUSES" ],
+     "prereqs2": [ "LILIN_DRAIN_RUACH_DISTANCE", "LILIN_DRAIN_RUACH_LONG_DISTANCE" ],
+@@ -681,6 +713,7 @@
+     "points": 3,
+     "starting_trait": false,
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "LILIN_SLEEP_EASY_DURING_DAY" ],
+     "category": [ "LILIN" ],
+     "enchantments": [
+@@ -701,6 +734,7 @@
+     "points": 5,
+     "starting_trait": false,
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "active": true,
+     "activated_is_setup": true,
+     "prereqs": [ "LILIN_BONUS_HEALING" ],
+@@ -718,6 +752,7 @@
+     "points": 2,
+     "starting_trait": false,
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "LILIN_GAIN_MORE_FOCUS" ],
+     "changes_to": [ "LILIN_HOLD_MORE_RUACH_2" ],
+     "category": [ "LILIN" ]
+@@ -728,6 +763,7 @@
+     "name": { "str": "Ruach Well" },
+     "description": "Your powers have expanded and you are now capable of holding even more ruach.",
+     "points": 6,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "starting_trait": false,
+     "purifiable": false,
+     "prereqs": [ "LILIN_HOLD_MORE_RUACH" ],
+@@ -742,6 +778,7 @@
+     "description": "Your powers have expanded and you are now capable of holding an enormous amount of ruach.",
+     "points": 10,
+     "starting_trait": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "prereqs": [ "LILIN_HOLD_MORE_RUACH_2" ],
+     "category": [ "LILIN" ],
+@@ -754,6 +791,7 @@
+     "description": "You've learned how to more efficiently use your ruach, greedily keeping some behind for yourself when you activate your powers.  Powers that cost ruach have their initial and periodic costs reduced by 15%.  This does not reduce the continual ruach cost of staying alive.",
+     "points": 5,
+     "starting_trait": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "prereqs": [ "LILIN_HOLD_MORE_RUACH", "LILIN_HOLD_MORE_RUACH_2", "LILIN_HOLD_MORE_RUACH_3" ],
+     "prereqs2": [ "LILIN_GAIN_MORE_FOCUS" ],
+@@ -770,6 +808,7 @@
+     "purifiable": false,
+     "prereqs": [ "LILIN_TEMPORARY_GLORIOUS_2" ],
+     "prereqs2": [ "LILIN_RUACH_EFFICIENCY" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "LILIN" ],
+     "threshreq": [ "THRESH_LILIN" ]
+   },
+@@ -783,7 +822,7 @@
+     "prereqs": [ "LILIN_NIGHT_VISION" ],
+     "category": [ "LILIN" ],
+     "threshreq": [ "THRESH_LILIN" ],
+-    "flags": [ "CRAFT_IN_DARKNESS", "READ_IN_DARKNESS" ]
++    "flags": [ "CRAFT_IN_DARKNESS", "READ_IN_DARKNESS", "EXCLUDE_FROM_ANY" ]
+   },
+   {
+     "type": "mutation",
+@@ -804,7 +843,7 @@
+         "values": [ { "value": "OVERMAP_SIGHT", "add": { "math": [ "6 + u_val('perception')" ] } } ]
+       }
+     ],
+-    "flags": [ "MYOPIC_IN_LIGHT_SUPERNATURAL" ]
++    "flags": [ "MYOPIC_IN_LIGHT_SUPERNATURAL", "EXCLUDE_FROM_ANY" ]
+   },
+   {
+     "type": "mutation",
+@@ -814,6 +853,7 @@
+     "points": 3,
+     "purifiable": false,
+     "//": "prerequisites are having at least one power amplified by the moon.  As this is written, only one such power exists.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "LILIN_UNARMED_EXTRA_DAMAGE" ],
+     "category": [ "LILIN" ],
+     "threshreq": [ "THRESH_LILIN" ]
+@@ -827,6 +867,7 @@
+     "purifiable": false,
+     "prereqs": [ "LILIN_TURN_INTO_OWL" ],
+     "prereqs2": [ "LILIN_UNCANNY_DODGE_WHILE_REAPING" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "LILIN" ],
+     "threshreq": [ "THRESH_LILIN" ]
+   },
+@@ -839,6 +880,7 @@
+     "starting_trait": false,
+     "purifiable": false,
+     "prereqs": [ "LILIN_UNARMED_EXTRA_DAMAGE", "LILIN_SPEED_DODGE_BOOST" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs2": [ "LILIN_READ_CRAFT_IN_DARKNESS" ],
+     "category": [ "LILIN" ],
+     "threshreq": [ "THRESH_LILIN" ],
+@@ -856,6 +898,7 @@
+     "points": 10,
+     "description": "You can combine your forms, transforming into a large owl-human hybrid with wings, rending talons, and a deadly beak.  You won't be able to drain ruach while you are in this form.",
+     "starting_trait": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "active": true,
+     "activated_is_setup": true,
+@@ -887,6 +930,7 @@
+     "points": 6,
+     "starting_trait": false,
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "mixed_effect": true,
+     "prereqs": [ "LILIN_REDUCED_NEEDS_WITH_RUACH" ],
+     "prereqs2": [ "LILIN_BONUS_HEALING_ACTIVE" ],
+@@ -912,6 +956,7 @@
+     "points": 10,
+     "purifiable": false,
+     "mixed_effect": true,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "LILIN_DISEASE_ENHANCEMENT_DAMAGE" ],
+     "category": [ "LILIN" ],
+     "threshreq": [ "THRESH_LILIN" ]
+@@ -925,6 +970,7 @@
+     "starting_trait": false,
+     "purifiable": false,
+     "prereqs": [ "LILIN_SPEED_DODGE_BOOST" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs2": [ "LILIN_LIMB_SCORE_BONUSES_AT_NIGHT" ],
+     "category": [ "LILIN" ],
+     "threshreq": [ "THRESH_LILIN" ],
+@@ -943,6 +989,7 @@
+     "points": 9,
+     "purifiable": false,
+     "description": "At night, under the moonlight, you can knit grievous wounds together in seconds with a great expenditure of ruach.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "prereqs": [ "LILIN_LIMB_SCORE_BONUSES_AT_NIGHT" ],
+     "prereqs2": [ "LILIN_BONUS_HEALING_ACTIVE" ],
+     "category": [ "LILIN" ],
+@@ -955,6 +1002,7 @@
+     "name": { "//~": "This is a reference to Isaiah 66:24", "str": "Their Worm Shall Not Die" },
+     "points": 15,
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "When taking fatal damage, instead of dying you assume the form of an owl, allowing you to fly away from danger and recover.  This does not function during the day, if you are out of ruach, or if you are killed by fire.",
+     "prereqs": [ "LILIN_INSTANT_HEAL" ],
+     "prereqs2": [ "LILIN_OWL_FORM_PASS_THROUGH_WALLS" ],
+diff --git a/data/mods/Xedra_Evolved/mutations/xe_playable_gracken.json b/data/mods/Xedra_Evolved/mutations/xe_playable_gracken.json
+index 9be2969bd3a2..c76ff5878829 100644
+--- a/data/mods/Xedra_Evolved/mutations/xe_playable_gracken.json
++++ b/data/mods/Xedra_Evolved/mutations/xe_playable_gracken.json
+@@ -77,6 +77,7 @@
+     "mixed_effect": true,
+     "points": 1,
+     "visibility": 4,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "ugliness": 1,
+     "category": [ "GRACKEN" ],
+     "threshreq": [ "THRESH_SPECIES_GRACKEN" ],
+@@ -95,6 +96,7 @@
+     "types": [ "SIZE" ],
+     "purifiable": false,
+     "mixed_effect": true,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "points": 1,
+     "visibility": 4,
+     "ugliness": 1,
+@@ -112,6 +114,7 @@
+     "types": [ "LEGS" ],
+     "purifiable": false,
+     "mixed_effect": true,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "points": 1,
+     "visibility": 4,
+     "ugliness": 1,
+@@ -126,6 +129,7 @@
+     "//": "This is the first stage short legs mutation.",
+     "types": [ "LEGS" ],
+     "enchantments": [ { "values": [ { "value": "DEXTERITY", "add": 1 } ] } ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "mixed_effect": true,
+     "points": 1,
+@@ -142,6 +146,7 @@
+     "//": "This is the first stage long legs mutation.",
+     "types": [ "LEGS" ],
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "mixed_effect": true,
+     "points": 1,
+     "visibility": 4,
+@@ -164,7 +169,7 @@
+     "ugliness": 1,
+     "category": [ "GRACKEN" ],
+     "threshreq": [ "THRESH_SPECIES_GRACKEN" ],
+-    "flags": [ "TOUGH_FEET" ]
++    "flags": [ "TOUGH_FEET", "EXCLUDE_FROM_ANY" ]
+   },
+   {
+     "type": "mutation",
+@@ -175,6 +180,7 @@
+     "types": [ "ARMS" ],
+     "purifiable": false,
+     "mixed_effect": true,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "points": 1,
+     "visibility": 4,
+     "ugliness": 1,
+@@ -189,6 +195,7 @@
+     "//": "This is the first stage strong arms mutation.",
+     "types": [ "ARMS" ],
+     "enchantments": [ { "values": [ { "value": "STRENGTH", "add": 1 } ] } ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "purifiable": false,
+     "mixed_effect": true,
+     "points": 1,
+@@ -207,6 +214,7 @@
+     "purifiable": false,
+     "mixed_effect": true,
+     "points": 1,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "visibility": 4,
+     "ugliness": 1,
+     "category": [ "GRACKEN" ],
+@@ -224,6 +232,7 @@
+     "types": [ "HANDS" ],
+     "purifiable": false,
+     "mixed_effect": true,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "points": 1,
+     "visibility": 4,
+     "ugliness": 1,
+@@ -241,6 +250,7 @@
+     "mixed_effect": true,
+     "points": 1,
+     "visibility": 4,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "ugliness": 1,
+     "enchantments": [ { "condition": { "not": "u_has_weapon" }, "melee_damage_bonus": [ { "type": "cut", "add": 2 } ] } ],
+     "category": [ "GRACKEN" ],
+@@ -256,6 +266,7 @@
+     "purifiable": false,
+     "mixed_effect": true,
+     "points": 1,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "visibility": 4,
+     "ugliness": 1,
+     "enchantments": [ { "values": [ { "value": "CRAFTING_SPEED_MULTIPLIER", "multiply": 0.1 } ] } ],
+@@ -270,6 +281,7 @@
+     "//": "This is the baseline Gracken skin mutation.",
+     "types": [ "SKIN" ],
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "mixed_effect": true,
+     "points": 1,
+     "category": [ "GRACKEN" ],
+@@ -294,6 +306,7 @@
+         ]
+       }
+     ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "category": [ "GRACKEN" ],
+     "threshreq": [ "THRESH_SPECIES_GRACKEN" ]
+   },
+@@ -305,6 +318,7 @@
+     "//": "This is one path of Gracken stomach mutations.",
+     "types": [ "DIET" ],
+     "purifiable": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "mixed_effect": true,
+     "points": 1,
+     "category": [ "GRACKEN" ],
+@@ -322,7 +336,7 @@
+     "points": 1,
+     "category": [ "GRACKEN" ],
+     "threshreq": [ "THRESH_SPECIES_GRACKEN" ],
+-    "flags": [ "CARNIVORE_DIET" ],
++    "flags": [ "CARNIVORE_DIET", "EXCLUDE_FROM_ANY" ],
+     "enchantments": [
+       {
+         "values": [
+@@ -345,7 +359,7 @@
+     "mixed_effect": true,
+     "points": 1,
+     "category": [ "GRACKEN" ],
+-    "flags": [ "HERBIVORE_DIET" ],
++    "flags": [ "HERBIVORE_DIET", "EXCLUDE_FROM_ANY" ],
+     "enchantments": [
+       {
+         "values": [
+@@ -375,6 +389,7 @@
+     "points": 3,
+     "purifiable": false,
+     "vitamin_cost": 160,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "description": "Your system has adapted to radiation.  While irradiated, you will convert the radiation into calories.",
+     "category": [ "GRACKEN" ],
+     "threshreq": [ "THRESH_SPECIES_GRACKEN" ]
+diff --git a/src/mutation_data.cpp b/src/mutation_data.cpp
+index 17749d978c26..d247602f22ff 100644
+--- a/src/mutation_data.cpp
++++ b/src/mutation_data.cpp
+@@ -30,6 +30,7 @@
+ #include "weighted_list.h"
+ 
+ static const json_character_flag json_flag_ATTUNEMENT( "ATTUNEMENT" );
++static const json_character_flag json_flag_EXCLUDE_FROM_ANY( "EXCLUDE_FROM_ANY" );
+ static const json_character_flag json_flag_HERITAGE( "HERITAGE" );
+ static const json_character_flag json_flag_PERK( "PERK" );
+ 
+@@ -983,7 +984,7 @@ void mutation_branch::finalize_all()
+         }
+         // Don't include dummy mutations for the ANY category, since they have a very specific use case
+         // Otherwise, the system will prioritize them
+-        if( !branch.dummy ) {
++        if( !branch.dummy && !branch.flags.count( json_flag_EXCLUDE_FROM_ANY ) ) {
+             mutations_category[mutation_category_ANY].emplace_back( branch.id );
+         }
+     }
