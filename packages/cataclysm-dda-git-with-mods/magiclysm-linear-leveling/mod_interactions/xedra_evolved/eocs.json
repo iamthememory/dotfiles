@@ -1,0 +1,28 @@
+[
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_XE_CASTED_A_SPELL_LEARN_BOOST",
+    "eoc_type": "EVENT",
+    "required_event": "character_casts_spell",
+    "condition": {
+      "and": [
+        {
+          "or": [
+            { "compare_string": [ "DREAMER", { "context_val": "school" } ] },
+            { "compare_string": [ "EATER", { "context_val": "school" } ] },
+            { "compare_string": [ "DREAMSMITH", { "context_val": "school" } ] },
+            { "compare_string": [ "INVENTOR", { "context_val": "school" } ] }
+          ]
+        },
+        { "math": [ "u_spell_difficulty(_spell) >= u_skill('deduction')" ] }
+      ]
+    },
+    "effect": [
+      {
+        "math": [
+          "u_skill_exp('deduction', 'format': 'percentage') += 1"
+        ]
+      }
+    ]
+  }
+]
