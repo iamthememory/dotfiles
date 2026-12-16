@@ -5,7 +5,7 @@
     "condition": "ALWAYS",
     "values": [
       { "value": "MAX_MANA", "add": { "math": [ "u_skill('deduction')*150" ] } },
-      { "value": "REGEN_MANA", "multiply": -0.4 }
+      { "value": "REGEN_MANA", "multiply": -0.25 }
     ]
   },
   {
@@ -15,7 +15,7 @@
     "type": "enchantment",
     "has": "HELD",
     "condition": { "and": [ { "math": [ "u_morale('raw': true) >= -15" ] }, { "math": [ "u_morale('raw': true) <= 15" ] } ] },
-    "values": [ { "value": "REGEN_MANA", "multiply": -0.4 } ]
+    "values": [ { "value": "REGEN_MANA", "multiply": -0.25 } ]
   },
   {
     "id": "dreamer_regen_yes",
