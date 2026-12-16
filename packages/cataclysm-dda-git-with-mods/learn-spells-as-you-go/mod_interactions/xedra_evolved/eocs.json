@@ -21,6 +21,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_XE_VITADJUST_0",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24" ] }
             ]
           }
@@ -50,6 +51,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_XE_VITADJUST_1",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 48" ] }
             ]
           }
@@ -80,6 +82,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_XE_VITADJUST_2",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 72" ] }
             ]
           }
@@ -111,6 +114,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_XE_VITADJUST_3",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 96" ] }
             ]
           }
@@ -147,6 +151,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_XE_VITADJUST_4",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 120" ] }
             ]
           }
@@ -179,6 +184,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_XE_VITADJUST_5",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 144" ] }
             ]
           }
@@ -211,6 +217,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_XE_VITADJUST_6",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 168" ] }
             ]
           }
@@ -247,6 +254,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_XE_VITADJUST_7",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 192" ] }
             ]
           }
@@ -281,6 +289,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_XE_VITADJUST_8",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 216" ] }
             ]
           }
@@ -312,6 +321,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_XE_VITADJUST_9",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 240" ] }
             ]
           }
@@ -344,6 +354,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_XE_VITADJUST_10",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 264" ] }
             ]
           }

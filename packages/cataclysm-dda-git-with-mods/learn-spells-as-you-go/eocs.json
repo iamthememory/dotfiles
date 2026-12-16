@@ -21,6 +21,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_ANIMIST_0",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 0 + 4 )" ] }
             ]
           }
@@ -53,6 +54,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_ANIMIST_1",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 1 + 4 )" ] }
             ]
           }
@@ -85,6 +87,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_ANIMIST_2",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 2 + 4 )" ] }
             ]
           }
@@ -123,6 +126,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_ANIMIST_3",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 3 + 4 )" ] }
             ]
           }
@@ -156,6 +160,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_ANIMIST_4",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 4 + 4 )" ] }
             ]
           }
@@ -192,6 +197,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_ANIMIST_5",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 5 + 4 )" ] }
             ]
           }
@@ -225,6 +231,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_ANIMIST_6",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 6 + 4 )" ] }
             ]
           }
@@ -257,6 +264,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_ANIMIST_8",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 8 + 4 )" ] }
             ]
           }
@@ -289,6 +297,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_ANIMIST_9",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 9 + 4 )" ] }
             ]
           }
@@ -320,6 +329,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_ANIMIST_10",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 10 + 4 )" ] }
             ]
           }
@@ -351,6 +361,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_ANIMIST_15",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 15 + 4 )" ] }
             ]
           }
@@ -382,6 +393,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_BIOMANCER_2",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 2 + 4 )" ] }
             ]
           }
@@ -415,6 +427,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_BIOMANCER_3",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 3 + 4 )" ] }
             ]
           }
@@ -454,6 +467,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_BIOMANCER_4",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 4 + 4 )" ] }
             ]
           }
@@ -486,6 +500,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_BIOMANCER_5",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 5 + 4 )" ] }
             ]
           }
@@ -520,6 +535,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_BIOMANCER_6",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 6 + 4 )" ] }
             ]
           }
@@ -551,6 +567,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_BIOMANCER_7",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 7 + 4 )" ] }
             ]
           }
@@ -582,6 +599,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_BIOMANCER_8",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 8 + 4 )" ] }
             ]
           }
@@ -613,6 +631,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_BIOMANCER_9",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 9 + 4 )" ] }
             ]
           }
@@ -645,6 +664,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_BIOMANCER_10",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 10 + 4 )" ] }
             ]
           }
@@ -676,6 +696,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_BIOMANCER_12",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 12 + 4 )" ] }
             ]
           }
@@ -707,6 +728,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_DRUID_1",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 1 + 4 )" ] }
             ]
           }
@@ -739,6 +761,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_DRUID_2",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 2 + 4 )" ] }
             ]
           }
@@ -771,6 +794,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_DRUID_3",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 3 + 4 )" ] }
             ]
           }
@@ -812,6 +836,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_DRUID_4",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 4 + 4 )" ] }
             ]
           }
@@ -849,6 +874,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_DRUID_5",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 5 + 4 )" ] }
             ]
           }
@@ -884,6 +910,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_DRUID_6",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 6 + 4 )" ] }
             ]
           }
@@ -917,6 +944,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_DRUID_8",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 8 + 4 )" ] }
             ]
           }
@@ -949,6 +977,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_DRUID_9",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 9 + 4 )" ] }
             ]
           }
@@ -981,6 +1010,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_DRUID_10",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 10 + 4 )" ] }
             ]
           }
@@ -1012,6 +1042,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_DRUID_12",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 12 + 4 )" ] }
             ]
           }
@@ -1042,6 +1073,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_EARTHSHAPER_1",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 1 + 4 )" ] }
             ]
           }
@@ -1077,6 +1109,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_EARTHSHAPER_2",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 2 + 4 )" ] }
             ]
           }
@@ -1111,6 +1144,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_EARTHSHAPER_3",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 3 + 4 )" ] }
             ]
           }
@@ -1149,6 +1183,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_EARTHSHAPER_4",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 4 + 4 )" ] }
             ]
           }
@@ -1182,6 +1217,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_EARTHSHAPER_5",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 5 + 4 )" ] }
             ]
           }
@@ -1215,6 +1251,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_EARTHSHAPER_6",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 6 + 4 )" ] }
             ]
           }
@@ -1247,6 +1284,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_EARTHSHAPER_7",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 7 + 4 )" ] }
             ]
           }
@@ -1280,6 +1318,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_EARTHSHAPER_8",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 8 + 4 )" ] }
             ]
           }
@@ -1311,6 +1350,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_EARTHSHAPER_9",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 9 + 4 )" ] }
             ]
           }
@@ -1340,6 +1380,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_KELVINIST_0",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 0 + 4 )" ] }
             ]
           }
@@ -1372,6 +1413,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_KELVINIST_1",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 1 + 4 )" ] }
             ]
           }
@@ -1406,6 +1448,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_KELVINIST_2",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 2 + 4 )" ] }
             ]
           }
@@ -1438,6 +1481,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_KELVINIST_3",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 3 + 4 )" ] }
             ]
           }
@@ -1475,6 +1519,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_KELVINIST_4",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 4 + 4 )" ] }
             ]
           }
@@ -1508,6 +1553,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_KELVINIST_5",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 5 + 4 )" ] }
             ]
           }
@@ -1540,6 +1586,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_KELVINIST_6",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 6 + 4 )" ] }
             ]
           }
@@ -1571,6 +1618,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_KELVINIST_7",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 7 + 4 )" ] }
             ]
           }
@@ -1603,6 +1651,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_KELVINIST_8",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 8 + 4 )" ] }
             ]
           }
@@ -1634,6 +1683,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_KELVINIST_15",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 15 + 4 )" ] }
             ]
           }
@@ -1665,6 +1715,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_MAGUS_1",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 1 + 4 )" ] }
             ]
           }
@@ -1700,6 +1751,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_MAGUS_2",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 2 + 4 )" ] }
             ]
           }
@@ -1732,6 +1784,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_MAGUS_3",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 3 + 4 )" ] }
             ]
           }
@@ -1764,6 +1817,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_MAGUS_4",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 4 + 4 )" ] }
             ]
           }
@@ -1801,6 +1855,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_MAGUS_5",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 5 + 4 )" ] }
             ]
           }
@@ -1833,6 +1888,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_MAGUS_6",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 6 + 4 )" ] }
             ]
           }
@@ -1864,6 +1920,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_MAGUS_7",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 7 + 4 )" ] }
             ]
           }
@@ -1899,6 +1956,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_MAGUS_8",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 8 + 4 )" ] }
             ]
           }
@@ -1931,6 +1989,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_MAGUS_10",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 10 + 4 )" ] }
             ]
           }
@@ -1963,6 +2022,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_NONE_1",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 1 + 4 )" ] }
             ]
           }
@@ -1996,6 +2056,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_NONE_2",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 2 + 4 )" ] }
             ]
           }
@@ -2031,6 +2092,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_NONE_3",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 3 + 4 )" ] }
             ]
           }
@@ -2062,6 +2124,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_NONE_4",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 4 + 4 )" ] }
             ]
           }
@@ -2093,6 +2156,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_NONE_5",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 5 + 4 )" ] }
             ]
           }
@@ -2128,6 +2192,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_NONE_6",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 6 + 4 )" ] }
             ]
           }
@@ -2161,6 +2226,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_NONE_9",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 9 + 4 )" ] }
             ]
           }
@@ -2193,6 +2259,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_NONE_10",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 10 + 4 )" ] }
             ]
           }
@@ -2224,6 +2291,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_NONE_15",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 15 + 4 )" ] }
             ]
           }
@@ -2254,6 +2322,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_STORMSHAPER_0",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 0 + 4 )" ] }
             ]
           }
@@ -2288,6 +2357,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_STORMSHAPER_1",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 1 + 4 )" ] }
             ]
           }
@@ -2320,6 +2390,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_STORMSHAPER_2",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 2 + 4 )" ] }
             ]
           }
@@ -2354,6 +2425,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_STORMSHAPER_3",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 3 + 4 )" ] }
             ]
           }
@@ -2389,6 +2461,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_STORMSHAPER_4",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 4 + 4 )" ] }
             ]
           }
@@ -2422,6 +2495,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_STORMSHAPER_5",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 5 + 4 )" ] }
             ]
           }
@@ -2457,6 +2531,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_STORMSHAPER_6",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 6 + 4 )" ] }
             ]
           }
@@ -2489,6 +2564,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_STORMSHAPER_7",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 7 + 4 )" ] }
             ]
           }
@@ -2520,6 +2596,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_STORMSHAPER_8",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 8 + 4 )" ] }
             ]
           }
@@ -2551,6 +2628,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_STORMSHAPER_9",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 9 + 4 )" ] }
             ]
           }
@@ -2583,6 +2661,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_TECHNOMANCER_1",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 1 + 4 )" ] }
             ]
           }
@@ -2615,6 +2694,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_TECHNOMANCER_2",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 2 + 4 )" ] }
             ]
           }
@@ -2647,6 +2727,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_TECHNOMANCER_3",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 3 + 4 )" ] }
             ]
           }
@@ -2681,6 +2762,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_TECHNOMANCER_4",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 4 + 4 )" ] }
             ]
           }
@@ -2722,6 +2804,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_TECHNOMANCER_5",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 5 + 4 )" ] }
             ]
           }
@@ -2757,6 +2840,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_TECHNOMANCER_6",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 6 + 4 )" ] }
             ]
           }
@@ -2791,6 +2875,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_TECHNOMANCER_7",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 7 + 4 )" ] }
             ]
           }
@@ -2822,6 +2907,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_TECHNOMANCER_8",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 8 + 4 )" ] }
             ]
           }
@@ -2853,6 +2939,7 @@
           {
             "id": "EOC_LEARN_AS_YOU_GO_MAGICLYSM_VITADJUST_TECHNOMANCER_12",
             "effect": [
+              { "u_message": "You learn a new spell.", "popup": true },
               { "math": [ "u_vitamin('learn_as_you_go_exhaustion') += 24 * ( 2 * 12 + 4 )" ] }
             ]
           }
