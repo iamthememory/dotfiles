@@ -1,0 +1,29 @@
+[
+  {
+    "type": "effect_type",
+    "id": "effect_telepathic_learning_bonus",
+    "name": [ "Trance State" ],
+    "desc": [ "You are in a focused mental state, increasing the ease of learning." ],
+    "apply_message": "",
+    "remove_message": "You shake your head as you become aware of the outside world again.",
+    "decay_messages": [
+      [ "Your enhanced concentration is fading like a dream.", "bad" ],
+      [ "The outside world is impinging itself on your awareness.", "bad" ]
+    ],
+    "rating": "good",
+    "max_duration": "7 days",
+    "max_intensity": 100,
+    "enchantments": [
+      {
+        "values": [
+          {
+            "value": "LEARNING_FOCUS",
+            "add": { "math": [ "min( ( u_spell_level('telepathic_concentration') * 2.5) * psionic_power_modifiers(), 40 )" ] }
+          },
+          { "value": "MOVE_COST", "multiply": 3 }
+        ]
+      }
+    ],
+    "flags": [ "MYOPIC" ]
+  }
+]
