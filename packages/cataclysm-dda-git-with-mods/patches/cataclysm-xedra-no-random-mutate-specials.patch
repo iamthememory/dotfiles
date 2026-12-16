@@ -15,7 +15,7 @@ index ee98619cb335..d1696fa32f34 100644
      "id": "BLOCK_HUGE_ATTACKS",
      "type": "json_flag",
 diff --git a/data/mods/Magiclysm/mutations/mutation_paths/fantasy_species.json b/data/mods/Magiclysm/mutations/mutation_paths/fantasy_species.json
-index acc76255f305..5fe0b67913b4 100644
+index acc76255f305..3d5859b4e22c 100644
 --- a/data/mods/Magiclysm/mutations/mutation_paths/fantasy_species.json
 +++ b/data/mods/Magiclysm/mutations/mutation_paths/fantasy_species.json
 @@ -14,7 +14,7 @@
@@ -27,14 +27,7 @@ index acc76255f305..5fe0b67913b4 100644
    },
    {
      "type": "mutation_category",
-@@ -24,12 +24,14 @@
-     "mutagen_message": "Your heart beats in time with the rhythm of the Earth.",
-     "vitamin": "mutagen_species_dwarf",
-     "memorial_message": "Entered the halls of the King Under the Mountain.",
-+    "flags": [ "EXCLUDE_FROM_ANY" ],
-     "base_removal_chance": 0
-   },
-   {
+@@ -30,6 +30,7 @@
      "type": "mutation",
      "id": "THRESH_SPECIES_DWARF",
      "name": { "str": "Child of the Stone" },
@@ -42,15 +35,7 @@ index acc76255f305..5fe0b67913b4 100644
      "points": 1,
      "description": "Trust the humans to make a mess of the world.  Trust a dwarf to rebuild it better than they found it.",
      "valid": false,
-@@ -52,6 +54,7 @@
-     "id": "SPECIES_ELF",
-     "name": "Elf",
-     "threshold_mut": "THRESH_SPECIES_ELF",
-+    "flags": [ "EXCLUDE_FROM_ANY" ],
-     "mutagen_message": "You hear the songs of nature.",
-     "vitamin": "mutagen_species_elf",
-     "memorial_message": "Passed into the West.",
-@@ -61,6 +64,7 @@
+@@ -61,6 +62,7 @@
      "type": "mutation",
      "id": "THRESH_SPECIES_ELF",
      "name": { "str": "Firstborn" },
@@ -58,15 +43,7 @@ index acc76255f305..5fe0b67913b4 100644
      "points": 1,
      "description": "The first elves sprang forth from magic and moonlight before the ancestors of humanity stopped scurrying through the underbrush to avoid the dinosaurs.  You won't let that legacy die with you.",
      "valid": false,
-@@ -83,6 +87,7 @@
-     "id": "SPECIES_GOBLIN",
-     "name": "Goblin",
-     "threshold_mut": "THRESH_SPECIES_GOBLIN",
-+    "flags": [ "EXCLUDE_FROM_ANY" ],
-     "mutagen_message": "You feel the urge to steal a baby or two.",
-     "vitamin": "mutagen_species_goblin",
-     "memorial_message": "Went full goblin mode.",
-@@ -93,6 +98,7 @@
+@@ -93,6 +95,7 @@
      "id": "THRESH_SPECIES_GOBLIN",
      "name": { "str": "Night Stalker" },
      "points": 1,
@@ -74,15 +51,7 @@ index acc76255f305..5fe0b67913b4 100644
      "description": "Long ago, the others feared your people as hunters in the night.  In this new world, it's time to revive that legacy.",
      "valid": false,
      "purifiable": false,
-@@ -115,6 +121,7 @@
-     "name": "Lizardfolk",
-     "threshold_mut": "THRESH_SPECIES_LIZARDFOLK",
-     "mutagen_message": "You remember the warmth of your home swamps.",
-+    "flags": [ "EXCLUDE_FROM_ANY" ],
-     "vitamin": "mutagen_species_lizardfolk",
-     "memorial_message": "Returned to the World Egg.",
-     "base_removal_chance": 0
-@@ -125,6 +132,7 @@
+@@ -125,6 +128,7 @@
      "name": { "str": "Scaled One" },
      "points": 1,
      "description": "The old world was nothing like your home swamps, but this new world is something you understand.",
@@ -90,15 +59,7 @@ index acc76255f305..5fe0b67913b4 100644
      "valid": false,
      "purifiable": false,
      "threshold": true
-@@ -145,6 +153,7 @@
-     "id": "SPECIES_RAVENFOLK",
-     "name": "Ravenfolk",
-     "threshold_mut": "THRESH_SPECIES_RAVENFOLK",
-+    "flags": [ "EXCLUDE_FROM_ANY" ],
-     "mutagen_message": "You feel the call of the sky.  There are treasures out there to collect.",
-     "vitamin": "mutagen_species_ravenfolk",
-     "memorial_message": "Fell from your perch on the World Tree.",
-@@ -153,6 +162,7 @@
+@@ -153,6 +157,7 @@
    {
      "type": "mutation",
      "id": "THRESH_SPECIES_RAVENFOLK",
@@ -106,7 +67,7 @@ index acc76255f305..5fe0b67913b4 100644
      "name": { "str": "Thought and Memory" },
      "points": 1,
      "description": "In the ruins of the old world, you're sure there are plenty of new places to go and new things to find.",
-@@ -195,7 +205,7 @@
+@@ -195,7 +200,7 @@
          ]
        }
      ],
@@ -115,7 +76,7 @@ index acc76255f305..5fe0b67913b4 100644
    },
    {
      "type": "mutation",
-@@ -207,13 +217,14 @@
+@@ -207,13 +212,14 @@
      "purifiable": false,
      "category": [ "SPECIES_DWARF" ],
      "enchantments": [ { "values": [ { "value": "CRAFTING_SPEED_MULTIPLIER", "multiply": 0.1 } ] } ],
@@ -131,7 +92,7 @@ index acc76255f305..5fe0b67913b4 100644
      "points": 5,
      "starting_trait": false,
      "purifiable": false,
-@@ -346,7 +357,7 @@
+@@ -346,7 +352,7 @@
          "mutations": [ "DISIMMUNE" ]
        }
      ],
@@ -140,7 +101,7 @@ index acc76255f305..5fe0b67913b4 100644
    },
    {
      "type": "mutation",
-@@ -356,6 +367,7 @@
+@@ -356,6 +362,7 @@
      "points": 4,
      "visibility": 8,
      "ugliness": -8,
@@ -148,7 +109,7 @@ index acc76255f305..5fe0b67913b4 100644
      "description": "The elves are often called the \"Fair Folk\" due to their preternatural beauty, and you are no exception to this custom.",
      "types": [ "ATTRACTIVENESS" ],
      "category": [ "SPECIES_ELF" ],
-@@ -366,6 +378,7 @@
+@@ -366,6 +373,7 @@
      "id": "ELVEN_SIGHT",
      "name": { "str": "Elvensight" },
      "points": 2,
@@ -156,7 +117,7 @@ index acc76255f305..5fe0b67913b4 100644
      "description": "Like a cat, elven eyes are well-attuned to low levels of light, able to pick up even the slightest glimmer.  You have greatly-enhanced night vision.  However, you have no additional vision while in complete darkness.",
      "types": [ "EYES" ],
      "category": [ "SPECIES_ELF" ],
-@@ -413,7 +426,7 @@
+@@ -413,7 +421,7 @@
      "description": "Your delicate pointed ears allow you to hear all the sounds of the world.",
      "types": [ "HEARING" ],
      "category": [ "SPECIES_ELF" ],
@@ -165,7 +126,7 @@ index acc76255f305..5fe0b67913b4 100644
      "enchantments": [ { "values": [ { "value": "HEARING_MULT", "multiply": 2 } ] } ]
    },
    {
-@@ -425,7 +438,7 @@
+@@ -425,7 +433,7 @@
      "purifiable": false,
      "types": [ "SLEEP" ],
      "category": [ "SPECIES_ELF" ],
@@ -174,7 +135,7 @@ index acc76255f305..5fe0b67913b4 100644
      "enchantments": [ { "values": [ { "value": "SLEEPINESS_REGEN", "multiply": 1 }, { "value": "SLEEPINESS", "multiply": -0.166667 } ] } ]
    },
    {
-@@ -433,6 +446,7 @@
+@@ -433,6 +441,7 @@
      "id": "WILDWALKER",
      "name": { "str": "Natural Stride" },
      "purifiable": false,
@@ -182,7 +143,7 @@ index acc76255f305..5fe0b67913b4 100644
      "points": 3,
      "description": "The elves were born of nature and the elements, and long ages under the trees allow them to quickly pass through their forest homes.",
      "//": "terrains below copied from the druid caster level boost.",
-@@ -467,6 +481,7 @@
+@@ -467,6 +476,7 @@
      "name": { "str": "The Longing" },
      "points": -4,
      "description": "Elves are tied to the wilderness in a literal sense, and being away from the wilds too long makes them weak and frail.  Spending too long underground, indoors, or in the remnants of the cities will reduce your health stat; spending time in the wilderness will restore it.  Being indoors in magically-created natural buildings or in public parks can hold the Longing at bay, but it is no substitute for the wilderness.",
@@ -190,7 +151,7 @@ index acc76255f305..5fe0b67913b4 100644
      "purifiable": false,
      "category": [ "SPECIES_ELF" ],
      "enchantments": [
-@@ -620,7 +635,7 @@
+@@ -620,7 +630,7 @@
          ]
        }
      ],
@@ -199,7 +160,7 @@ index acc76255f305..5fe0b67913b4 100644
    },
    {
      "type": "mutation",
-@@ -632,7 +647,7 @@
+@@ -632,7 +642,7 @@
      "description": "Your people have always had an easier time operating at night, away from the hated light of the sun.",
      "mixed_effect": true,
      "valid": false,
@@ -208,7 +169,7 @@ index acc76255f305..5fe0b67913b4 100644
      "category": [ "SPECIES_GOBLIN" ],
      "enchantments": [
        {
-@@ -653,6 +668,7 @@
+@@ -653,6 +663,7 @@
      "points": 2,
      "visibility": 2,
      "ugliness": 2,
@@ -216,7 +177,7 @@ index acc76255f305..5fe0b67913b4 100644
      "description": "Your teeth are longer and more pointed than not.  Before the Cataclysm it was considered extremely gauche to bite anything in a fight; it was a mark of the goblins' uncivilized past.  But, needs must.",
      "types": [ "TEETH" ],
      "category": [ "SPECIES_GOBLIN" ],
-@@ -670,7 +686,7 @@
+@@ -670,7 +681,7 @@
      "description": "While your reddish eyes have been known to give other people a start, they help you see in the dark.  You have much better night vision than a human, even being able to craft in the dark.",
      "category": [ "SPECIES_GOBLIN" ],
      "enchantments": [ { "condition": "ALWAYS", "modified_bodyparts": [ { "lose": "eyes" }, { "gain": "eyes_goblin" } ] } ],
@@ -225,7 +186,7 @@ index acc76255f305..5fe0b67913b4 100644
    },
    {
      "type": "mutation",
-@@ -722,7 +738,7 @@
+@@ -722,7 +733,7 @@
          ]
        }
      ],
@@ -234,7 +195,7 @@ index acc76255f305..5fe0b67913b4 100644
    },
    {
      "type": "mutation",
-@@ -734,7 +750,7 @@
+@@ -734,7 +745,7 @@
      "description": "Your feet are heavily webbed, with three large scaled toes and a dewclaw in the back, allowing you to swim faster.  However, your feet are not designed for human footwear.",
      "category": [ "SPECIES_LIZARDFOLK" ],
      "restricts_gear": [ "foot_l", "foot_r" ],
@@ -243,7 +204,7 @@ index acc76255f305..5fe0b67913b4 100644
      "wet_protection": [ { "part": "foot_l", "good": 6 }, { "part": "foot_r", "good": 6 } ]
    },
    {
-@@ -746,7 +762,7 @@
+@@ -746,7 +757,7 @@
    {
      "type": "mutation",
      "id": "COLDBLOOD4_LIZ",
@@ -252,7 +213,7 @@ index acc76255f305..5fe0b67913b4 100644
      "name": { "str": "Ectothermia" },
      "points": -3,
      "description": "Your body has become permanently cold-blooded.  Your speed lowers or raises 1% for every 2 (1.1) degrees below or above 65 F (18.3 C).  All this and you need even more food to maintain your energy.",
-@@ -771,7 +787,7 @@
+@@ -771,7 +782,7 @@
      "purifiable": false,
      "category": [ "SPECIES_LIZARDFOLK" ],
      "types": [ "PREDATION" ],
@@ -261,7 +222,7 @@ index acc76255f305..5fe0b67913b4 100644
      "enchantments": [ { "condition": "ALWAYS", "values": [ { "value": "COMBAT_CATCHUP", "multiply": 1.5 } ] } ]
    },
    {
-@@ -815,6 +831,7 @@
+@@ -815,6 +826,7 @@
      "description": "Your face and jaws are those of a predatory lizard, with a set of sharp teeth to go with them.  They look NASTY--as do the bite wounds they can inflict--but prevent wearing mouthgear.",
      "types": [ "TEETH" ],
      "prereqs": [ "SNOUT" ],
@@ -269,7 +230,7 @@ index acc76255f305..5fe0b67913b4 100644
      "restricts_gear": [ "mouth" ],
      "social_modifiers": { "intimidate": 10 },
      "integrated_armor": [ "integrated_lizardfolk_teeth" ],
-@@ -846,7 +863,7 @@
+@@ -846,7 +858,7 @@
      "category": [ "SPECIES_RAVENFOLK" ],
      "enchantments": [ { "values": [ { "value": "WEIGHT", "multiply": -0.25 } ] } ],
      "empathize_with": [ "GOBLIN", "RAVENFOLK", "LIZARDFOLK", "ELF", "DWARF", "HUMAN" ],
@@ -278,7 +239,7 @@ index acc76255f305..5fe0b67913b4 100644
    },
    {
      "type": "mutation",
-@@ -858,6 +875,7 @@
+@@ -858,6 +870,7 @@
      "purifiable": false,
      "extend": { "prereqs": [ "RAVEN_BONES" ] },
      "threshreq": [ "THRESH_SPECIES_RAVENFOLK" ],
@@ -286,7 +247,7 @@ index acc76255f305..5fe0b67913b4 100644
      "restricts_gear": [ "foot_l", "foot_r" ],
      "activation_msg": "",
      "enchantments": [
-@@ -876,6 +894,7 @@
+@@ -876,6 +889,7 @@
      "types": [ "EYES" ],
      "prereqs": [ "PER_UP_3" ],
      "points": 5,
@@ -294,7 +255,7 @@ index acc76255f305..5fe0b67913b4 100644
      "vitamin_cost": 210,
      "visibility": 1,
      "enchantments": [
-@@ -896,6 +915,7 @@
+@@ -896,6 +910,7 @@
      "category": [ "SPECIES_RAVENFOLK" ],
      "types": [ "WINGS" ],
      "strict_threshreq": true,
@@ -302,7 +263,7 @@ index acc76255f305..5fe0b67913b4 100644
      "restricts_gear": [ "torso" ],
      "allowed_items": [ "ALLOWS_WINGS" ],
      "enchantments": [ { "condition": "ALWAYS", "modified_bodyparts": [ { "gain": "wing_ravenfolk_l" }, { "gain": "wing_ravenfolk_r" } ] } ],
-@@ -916,6 +936,7 @@
+@@ -916,6 +931,7 @@
      "purifiable": false,
      "types": [ "TEETH", "MUZZLE" ],
      "cancels": [ "MOUTH_TENTACLES" ],
@@ -310,7 +271,7 @@ index acc76255f305..5fe0b67913b4 100644
      "category": [ "SPECIES_RAVENFOLK" ],
      "wet_protection": [ { "part": "mouth", "ignored": 2 } ],
      "restricts_gear": [ "mouth" ],
-@@ -930,6 +951,7 @@
+@@ -930,6 +946,7 @@
      "type": "mutation",
      "id": "RAVEN_BONES",
      "copy-from": "HOLLOW_BONES",
@@ -318,7 +279,7 @@ index acc76255f305..5fe0b67913b4 100644
      "description": "Your bones are nearly hollow, a remnant of your people's past as creatures of the air.  Your body is very light as a result, enabling you to move and attack 20% faster, but also frail; you can carry 40% less, and bashing attacks injure you more.",
      "category": [ "SPECIES_RAVENFOLK" ]
    },
-@@ -945,6 +967,7 @@
+@@ -945,6 +962,7 @@
      "name": { "str": "Chrysophilia" },
      "points": -3,
      "//": "Name just means 'lover of gold' but at least it fits the format of other negative traits",
@@ -326,7 +287,7 @@ index acc76255f305..5fe0b67913b4 100644
      "description": "You need to have shiny objects on your person or you just can't concentrate very well.  You suffer a morale penalty unless you're wearing at least six items made of gold or silver.",
      "purifiable": false,
      "category": [ "SPECIES_RAVENFOLK", "DRAGON_BLACK" ]
-@@ -962,6 +985,7 @@
+@@ -962,6 +980,7 @@
      "description": "Dark feathers cover your entire body, providing a marginal protection against attacks and minor protection from cold.  They also provide a natural waterproofing.",
      "category": [ "SPECIES_RAVENFOLK" ],
      "types": [ "SKIN" ],
