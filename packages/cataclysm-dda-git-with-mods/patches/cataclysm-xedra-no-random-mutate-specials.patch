@@ -295,6 +295,95 @@ index acc76255f305..3d5859b4e22c 100644
      "prereqs": [ "SKIN_ROUGH" ],
      "leads_to": [ "DOWN" ],
      "points": 2,
+diff --git a/data/mods/XedraWood/mutations/nonhuman_species.json b/data/mods/XedraWood/mutations/nonhuman_species.json
+index 3a214084dbc6..98c4f76c9574 100644
+--- a/data/mods/XedraWood/mutations/nonhuman_species.json
++++ b/data/mods/XedraWood/mutations/nonhuman_species.json
+@@ -23,7 +23,7 @@
+       }
+     ],
+     "vitamin_rates": [ [ "vitC", -1200 ] ],
+-    "flags": [ "HERITAGE", "CARNIVORE_DIET", "LARGE" ]
++    "flags": [ "HERITAGE", "CARNIVORE_DIET", "LARGE", "EXCLUDE_FROM_ANY" ]
+   },
+   {
+     "type": "mutation",
+@@ -34,6 +34,7 @@
+     "purifiable": false,
+     "player_display": false,
+     "mixed_effect": true,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "cancels": [
+       "hair_beaded",
+       "hair_body_length",
+@@ -101,7 +102,7 @@
+     "types": [ "FEET" ],
+     "description": "Your feet are heavily webbed, with three large scaled toes and a dewclaw in the back, allowing you to swim faster.  However, your feet are not designed for human footwear.",
+     "restricts_gear": [ "foot_l", "foot_r" ],
+-    "flags": [ "WEBBED_FEET", "TOUGH_FEET" ],
++    "flags": [ "WEBBED_FEET", "TOUGH_FEET", "EXCLUDE_FROM_ANY" ],
+     "wet_protection": [ { "part": "foot_l", "good": 6 }, { "part": "foot_r", "good": 6 } ]
+   },
+   {
+@@ -115,7 +116,7 @@
+     "vitamin_cost": 60,
+     "visibility": 3,
+     "ugliness": 2,
+-    "flags": [ "WEBBED_HANDS" ],
++    "flags": [ "WEBBED_HANDS", "EXCLUDE_FROM_ANY" ],
+     "encumbrance_covered": [ [ "hand_l", 50 ], [ "hand_r", 50 ] ],
+     "wet_protection": [ { "part": "hand_l", "good": 3 }, { "part": "hand_r", "good": 3 } ]
+   },
+@@ -127,13 +128,14 @@
+     "types": [ "ACCLIMATIZATION" ],
+     "points": 3,
+     "valid": false,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "vitamin_cost": 160,
+     "enchantments": [ { "condition": "ALWAYS", "values": [ { "value": "CLIMATE_CONTROL_CHILL", "add": 25 } ] } ]
+   },
+   {
+     "type": "mutation",
+     "id": "COLDBLOOD4_LIZ",
+-    "flags": [ "ECTOTHERM" ],
++    "flags": [ "ECTOTHERM", "EXCLUDE_FROM_ANY" ],
+     "name": { "str": "Ectothermia" },
+     "points": -3,
+     "description": "Your body is permanently cold-blooded.  Your speed lowers or raises 1% for every 2 (1.1) degrees below or above 65 F (18.3 C).  All this and you need even more food to maintain your energy.",
+@@ -155,6 +157,7 @@
+     "description": "Your eyes are capable of sensing the heat of your prey.  And anyone else, if necessary.",
+     "points": 5,
+     "vitamin_cost": 210,
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "enchantments": [ "THERMAL_VISION_GOOD_PASSIVE" ]
+   },
+   {
+@@ -165,7 +168,7 @@
+     "points": 2,
+     "purifiable": false,
+     "types": [ "PREDATION" ],
+-    "flags": [ "PRED2" ],
++    "flags": [ "PRED2", "EXCLUDE_FROM_ANY" ],
+     "enchantments": [ { "condition": "ALWAYS", "values": [ { "value": "COMBAT_CATCHUP", "multiply": 1.5 } ] } ]
+   },
+   {
+@@ -179,6 +182,7 @@
+     "description": "Your face and jaws are those of a predatory lizard, with a set of sharp teeth to go with them.  They look NASTY--as do the bite wounds they can inflict--but prevent wearing mouthgear.",
+     "types": [ "MUZZLE" ],
+     "restricts_gear": [ "mouth" ],
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "social_modifiers": { "intimidate": 10 },
+     "enchantments": [ { "condition": "ALWAYS", "modified_bodyparts": [ { "lose": "mouth" }, { "gain": "muzzle_long" } ] } ]
+   },
+@@ -191,7 +195,7 @@
+     "points": 5,
+     "purifiable": false,
+     "vitamin_cost": 210,
+-    "flags": [ "MEND_ALL" ],
++    "flags": [ "MEND_ALL", "EXCLUDE_FROM_ANY" ],
+     "enchantments": [
+       {
+         "values": [
 diff --git a/data/mods/Xedra_Evolved/mutations/mutations.json b/data/mods/Xedra_Evolved/mutations/mutations.json
 index 000735a79d79..965f690dc2b4 100644
 --- a/data/mods/Xedra_Evolved/mutations/mutations.json
