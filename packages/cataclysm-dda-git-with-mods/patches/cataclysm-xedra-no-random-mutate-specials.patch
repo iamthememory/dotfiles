@@ -14,6 +14,18 @@ index ee98619cb335..d1696fa32f34 100644
    {
      "id": "BLOCK_HUGE_ATTACKS",
      "type": "json_flag",
+diff --git a/data/mods/Magiclysm/migration_and_obsoletion/mutations.json b/data/mods/Magiclysm/migration_and_obsoletion/mutations.json
+index c94e5f77f09e..08a72c970880 100644
+--- a/data/mods/Magiclysm/migration_and_obsoletion/mutations.json
++++ b/data/mods/Magiclysm/migration_and_obsoletion/mutations.json
+@@ -4,6 +4,7 @@
+     "id": "FOREST_STEALTH",
+     "name": { "str": "Cloak of Elvenkind: Forest Stealth" },
+     "description": "You have a much easier time hiding in the forest.",
++    "flags": [ "EXCLUDE_FROM_ANY" ],
+     "points": 2
+   },
+   {
 diff --git a/data/mods/Magiclysm/mutations/mutation_paths/fantasy_species.json b/data/mods/Magiclysm/mutations/mutation_paths/fantasy_species.json
 index acc76255f305..3d5859b4e22c 100644
 --- a/data/mods/Magiclysm/mutations/mutation_paths/fantasy_species.json
