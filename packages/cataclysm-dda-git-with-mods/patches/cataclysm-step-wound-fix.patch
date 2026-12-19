@@ -1,33 +1,24 @@
-diff --git a/src/game.cpp b/src/game.cpp
-index 886527d34b2e..af218b7a8e8d 100644
---- a/src/game.cpp
-+++ b/src/game.cpp
-@@ -8194,19 +8194,15 @@ point_rel_sm game::place_player( const tripoint_bub_ms &dest_loc, bool quick )
-     // TODO: Move the stuff below to a Character method so that NPCs can reuse it
-     if( here.has_flag( ter_furn_flag::TFLAG_ROUGH, dest_loc ) && ( !u.in_vehicle ) &&
-         ( !u.is_mounted() ) && !u.has_flag( json_flag_ALL_TERRAIN_NAVIGATION ) ) {
--        if( one_in( 5 ) && u.get_armor_type( damage_bash, bodypart_id( "foot_l" ) ) < rng( 2, 5 ) ) {
--            add_msg( m_bad, _( "You hurt your left foot on the %s!" ),
--                     here.has_flag_ter( ter_furn_flag::TFLAG_ROUGH,
--                                        dest_loc ) ? here.tername( dest_loc ) : here.furnname(
--                         dest_loc ) );
--            u.deal_damage( nullptr, bodypart_id( "foot_l" ), damage_instance( damage_cut, 1 ) );
--        }
--        if( one_in( 5 ) && u.get_armor_type( damage_bash, bodypart_id( "foot_r" ) ) < rng( 2, 5 ) ) {
--            add_msg( m_bad, _( "You hurt your right foot on the %s!" ),
--                     here.has_flag_ter( ter_furn_flag::TFLAG_ROUGH,
--                                        dest_loc ) ? here.tername( dest_loc ) : here.furnname(
--                         dest_loc ) );
--            u.deal_damage( nullptr, bodypart_id( "foot_l" ), damage_instance( damage_cut, 1 ) );
-+        for( const bodypart_id &hit_part : u.get_all_body_parts_of_type( bp_type::foot ) ) {
-+            if( one_in( 5 ) && u.get_armor_type( damage_bash, hit_part ) < rng( 2, 5 ) ) {
-+                add_msg( m_bad, _( "You hurt your %s on the %s!" ),
-+                        body_part_name_accusative( hit_part ),
-+                         here.has_flag_ter( ter_furn_flag::TFLAG_ROUGH,
-+                                            dest_loc ) ? here.tername( dest_loc ) : here.furnname(
-+                             dest_loc ) );
-+                u.deal_damage( nullptr, hit_part, damage_instance( damage_cut, 1 ) );
-+            }
-         }
-     }
-     ///\EFFECT_DEX increases chance of avoiding cuts on sharp terrain
+diff --git a/src/character_health.cpp b/src/character_health.cpp
+index 4556712b79c9..8733963f86e3 100644
+--- a/src/character_health.cpp
++++ b/src/character_health.cpp
+@@ -2590,15 +2590,15 @@ const std::vector<wound> &Character::wounds_on( const bodypart_str_id &part ) co
+ 
+ void Character::apply_wound( bodypart_id bp, wound_type_id wd, dealt_damage_instance &ddi )
+ {
+-    bodypart &body_bp = body.at( bp.id() );
+-    body_bp.add_or_worsen_wound( wd, this, ddi );
++    bodypart *body_bp = get_part( bp.id() );
++    body_bp->add_or_worsen_wound( wd, this, ddi );
+     morale->on_stat_change( "perceived_pain", get_perceived_pain() );
+ }
+ 
+ void Character::apply_wound( bodypart_id bp, const wound &wd, dealt_damage_instance &ddi )
+ {
+-    bodypart &body_bp = body.at( bp.id() );
+-    body_bp.add_or_worsen_wound( wd, this, ddi );
++    bodypart *body_bp = get_part( bp.id() );
++    body_bp->add_or_worsen_wound( wd, this, ddi );
+     morale->on_stat_change( "perceived_pain", get_perceived_pain() );
+ }
+ 
