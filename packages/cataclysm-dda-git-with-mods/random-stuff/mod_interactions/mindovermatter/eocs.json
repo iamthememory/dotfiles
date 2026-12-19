@@ -40,5 +40,31 @@
         ]
       }
     ]
+  },
+  {
+    "type": "effect_on_condition",
+    "id": "EOC_PSI_RESEARCH_LEARN_TORRENTIAL_CHANNELING",
+    "eoc_type": "EVENT",
+    "required_event": "spellcasting_finish",
+    "condition": {
+      "and": [
+        { "test_eoc": "EOC_CONDITION_SPELLCASTING_FINISH_TRAIT_AND_SCHOOL_LIST" },
+        { "not": { "u_has_trait": "PSI_TORRENTIAL_CHANNELING" } },
+        { "not": { "u_know_recipe": "psi_research_torrential_channeling" } },
+        { "math": [ "u_vitamin('vitamin_psionic_drain') >= 135" ] },
+        {
+          "x_in_y_chance": {
+            "x": 1,
+            "y": {
+              "math": [
+                "clamp( ( (1000 - (u_skill('metaphysics') * 50) - (u_val('intelligence') * 25) ) * (1 - (clamp( ( (u_vitamin('vitamin_psionic_drain') - 155) / 200 ),0, 0.5 ) ) ) ),1,10)"
+              ]
+            }
+          }
+        },
+        { "math": [ "_success != false" ] }
+      ]
+    },
+    "effect": [ { "run_eocs": "EOC_PSI_RESEARCH_LEARN_TORRENTIAL_CHANNELING_TRIGGER", "time_in_future": [ "6 hours", "24 hours" ] } ]
   }
 ]
