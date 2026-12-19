@@ -11,6 +11,7 @@
     "id": "f_fvat_empty",
     "copy-from": "f_fvat_empty",
     "looks_like": "f_standing_tank",
+    "extend": { "flags": [ "LIQUIDCONT" ] },
     "deconstruct": {
       "items": [
         { "item": "2x4", "count": 14 },
@@ -25,6 +26,7 @@
     "id": "f_fvat_full",
     "copy-from": "f_fvat_full",
     "looks_like": "f_fvat_empty",
+    "extend": { "flags": [ "LIQUIDCONT" ] },
     "deconstruct": {
       "items": [
         { "item": "2x4", "count": 14 },
@@ -39,6 +41,7 @@
     "id": "f_fvat_wood_empty",
     "copy-from": "f_fvat_wood_empty",
     "looks_like": "f_fvat_empty",
+    "extend": { "flags": [ "LIQUIDCONT" ] },
     "deconstruct": {
       "items": [
         { "item": "2x4", "count": 14 },
@@ -53,6 +56,7 @@
     "id": "f_fvat_wood_full",
     "copy-from": "f_fvat_wood_full",
     "looks_like": "f_fvat_wood_empty",
+    "extend": { "flags": [ "LIQUIDCONT" ] },
     "deconstruct": {
       "items": [
         { "item": "2x4", "count": 14 },
