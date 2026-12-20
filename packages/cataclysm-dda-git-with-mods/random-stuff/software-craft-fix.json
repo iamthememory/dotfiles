@@ -1,0 +1,76 @@
+[
+  {
+    "//2": "Remove software requirements from recipes until they work again.",
+    "type": "recipe",
+    "result": "crafting_assistant",
+    "copy-from": "crafting_assistant",
+    "using": [ [ "soldering_standard", 40 ], [ "welding_standard", 200 ] ],
+    "//": "The laptop is used to create the AI and the welding supplies are here to build the robot.",
+    "qualities": [
+      { "id": "SAW_M", "level": 2 },
+      { "id": "SAW_M_FINE", "level": 1 },
+      { "id": "GRIND", "level": 1 },
+      { "id": "WRENCH", "level": 1 },
+      { "id": "AI_TOOL", "level": 1 }
+    ],
+    "tools": [ [ [ "laptop", 400 ] ] ],
+    "components": [
+      [ [ "scrap_aluminum", 500 ] ],
+      [ [ "cable", 67 ] ],
+      [ [ "motor_micro", 10 ] ],
+      [ [ "pipe", 6 ] ],
+      [ [ "scrap", 50 ] ],
+      [ [ "nuts_bolts", 25 ] ],
+      [ [ "e_scrap", 15 ] ],
+      [ [ "power_supply", 6 ] ],
+      [ [ "ai_module_advanced", 1 ] ],
+      [ [ "RAM", 10 ] ],
+      [ [ "processor", 10 ] ],
+      [ [ "camera_pro", 2 ] ]
+    ]
+  },
+  {
+    "id": "inventor_research_base_3",
+    "copy-from": "inventor_research_base_3",
+    "name": "difficult research",
+    "type": "recipe",
+    "tools": [ [ [ "laptop", 60 ] ] ]
+  },
+  {
+    "id": "inventor_research_bionic",
+    "copy-from": "inventor_research_bionic",
+    "name": "bionic research",
+    "type": "recipe",
+    "tools": [ [ [ "laptop", 60 ] ] ]
+  },
+  {
+    "id": "inventor_research_energy_1",
+    "copy-from": "inventor_research_energy_1",
+    "name": "novice energy research",
+    "type": "recipe",
+    "tools": [ [ [ "laptop", 20 ] ] ]
+  },
+  {
+    "id": "inventor_research_energy_2",
+    "copy-from": "inventor_research_energy_2",
+    "name": "intermediate energy research",
+    "type": "recipe",
+    "tools": [ [ [ "laptop", 40 ] ] ]
+  },
+  {
+    "id": "inventor_research_energy_3",
+    "copy-from": "inventor_research_energy_3",
+    "name": "difficult energy research",
+    "type": "recipe",
+    "qualities": [ { "id": "AI_TOOL", "level": 1 } ],
+    "tools": [ [ [ "laptop", 60 ] ] ]
+  },
+  {
+    "id": "inventor_research_ai_1",
+    "copy-from": "inventor_research_ai_1",
+    "name": "intelligent agent research",
+    "type": "recipe",
+    "qualities": [ { "id": "AI_TOOL", "level": 1 } ],
+    "tools": [ [ [ "laptop", 40 ] ] ]
+  }
+]
